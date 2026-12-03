@@ -101,12 +101,12 @@ function updateSourceBanner() {
 
   if (state.view === 'renaturer') {
     banner.className = 'bg-amber-50 border-b border-amber-200 px-4 py-1.5 text-xs text-amber-950 flex flex-wrap items-center justify-between gap-2 shrink-0';
-    txt.innerHTML = `<strong>Transparence :</strong> chiffres Cerema / OCS GE / Géorisques officiels · zones vertes de désimperméabilisation = <strong>exemples démonstratifs</strong>.`;
+    txt.innerHTML = `<strong>Transparence :</strong> chiffres Cerema / OCS GE officiels · zones vertes de désimperméabilisation = <strong>exemples démonstratifs</strong>.`;
     return;
   }
 
   banner.className = 'bg-slate-100 border-b border-slate-200 px-4 py-1.5 text-xs text-slate-700 flex flex-wrap items-center justify-between gap-2 shrink-0';
-  txt.innerHTML = `<strong>Sources officielles :</strong> Cerema (2011–2021), OCS GE (2021), Cartofriches (1 002 sites) &amp; Géorisques · IGN Géoplateforme.`;
+  txt.innerHTML = `<strong>Sources officielles :</strong> Cerema (2011–2021), OCS GE (2021) et Cartofriches (1 002 sites) · IGN Géoplateforme.`;
 }
 
 function populateEpciDropdown() {
@@ -440,32 +440,6 @@ function renderDiagnostics() {
     }
   } else {
     popBadge.classList.add('hidden');
-  }
-
-  // Live Géorisques Flood Risk (for communes)
-  const geoBox = $('georisques-box');
-  if (geoBox) {
-    if (p.isRegional || p.isEpci) {
-      geoBox.className = 'rounded-lg bg-slate-50 border border-slate-200 p-2.5 text-xs text-slate-700';
-      geoBox.innerHTML = 'Passez en vue <strong>Par commune</strong> et cliquez sur une commune pour consulter en direct son risque d\'inondation officiel (<strong>API Géorisques</strong>).';
-    } else {
-      const targetCode = p.code_insee;
-      geoBox.className = 'rounded-lg bg-slate-50 border border-slate-200 p-2.5 text-xs text-slate-600';
-      geoBox.textContent = 'Vérification des risques d\'inondation en cours (API Géorisques)...';
-      dataService.fetchGeorisquesFloodRisks(targetCode).then((risk) => {
-        if (getActiveProps().code_insee !== targetCode) return;
-        if (!risk.available) {
-          geoBox.className = 'rounded-lg bg-slate-50 border border-slate-200 p-2.5 text-xs text-slate-600';
-          geoBox.textContent = 'Service Géorisques momentanément indisponible.';
-        } else if (risk.hasFlood) {
-          geoBox.className = 'rounded-lg bg-amber-50 border border-amber-300 p-2.5 text-xs text-amber-950';
-          geoBox.innerHTML = `<strong>Risque inondation / ruissellement recensé (Géorisques) :</strong> ${risk.floodLabels.join(' · ')}. Désimperméabiliser aide directement à absorber les pluies.`;
-        } else {
-          geoBox.className = 'rounded-lg bg-emerald-50 border border-emerald-200 p-2.5 text-xs text-emerald-950';
-          geoBox.innerHTML = `<strong>Géorisques :</strong> aucun aléa d'inondation majeur déclaré sur cette commune (${risk.totalRisks} risque(s) naturel(s) au total).`;
-        }
-      });
-    }
   }
 
   // Rural guarantee (only for individual rural communes)

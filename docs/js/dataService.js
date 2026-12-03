@@ -153,36 +153,6 @@ export class DataService {
     };
   }
 
-  /**
-   * Interroge en direct l'API publique officielle Géorisques (Ministère de la Transition écologique)
-   * pour savoir si la commune est concernée par un risque d'inondation / ruissellement.
-   */
-  async fetchGeorisquesFloodRisks(codeInsee) {
-    const code = String(codeInsee).padStart(5, '0');
-    if (!this._riskCache) this._riskCache = new Map();
-    if (this._riskCache.has(code)) return this._riskCache.get(code);
-
-    try {
-      const url = `https://georisques.gouv.fr/api/v1/gaspar/risques?code_insee=${encodeURIComponent(code)}`;
-      const res = await fetch(url);
-      if (!res.ok) return { available: false, risks: [], hasFlood: false };
-      const json = await res.json();
-      const raw = json?.data?.[0]?.risques_detail || [];
-      const labels = [...new Set(raw.map((r) => r.libelle_risque_long).filter(Boolean))];
-      const floodLabels = labels.filter((l) => /inondation|crue|ruissellement|nappe|submersion/i.test(l));
-      const result = {
-        available: true,
-        hasFlood: floodLabels.length > 0,
-        floodLabels: floodLabels.slice(0, 4),
-        totalRisks: labels.length
-      };
-      this._riskCache.set(code, result);
-      return result;
-    } catch {
-      return { available: false, risks: [], hasFlood: false };
-    }
-  }
-
   getRegionalSummary() {
     const totalConso = this.communes.reduce((s, f) => s + (Number(f.properties.conso_11_21_ha) || 0), 0);
     const totalHab = this.communes.reduce((s, f) => s + (Number(f.properties.conso_hab_11_21_ha) || 0), 0);
