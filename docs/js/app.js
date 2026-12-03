@@ -88,11 +88,11 @@ function renderPilotButtons() {
   container.innerHTML = dataService.pilots.map((pilot) => {
     const active = state.selectedFeature?.properties?.code_insee === pilot.code_insee;
     return `<button type="button" data-pilot="${pilot.code_insee}"
-      class="text-left rounded-lg border px-2.5 py-2 transition ${active
-        ? 'bg-[#1B4332] border-[#1B4332] text-white'
-        : 'bg-white border-slate-200 hover:border-slate-400 text-slate-800'}">
-      <div class="text-xs font-semibold leading-tight">${pilot.nom_commune}</div>
-      <div class="text-[10.5px] mt-0.5 ${active ? 'text-emerald-100' : 'text-slate-500'}">${pilot.profil}</div>
+      class="text-left rounded-lg border-2 px-2.5 py-2 transition ${active
+        ? 'bg-[#14532D] border-[#14532D] text-white'
+        : 'bg-white border-slate-400 hover:border-[#14532D] text-slate-950'}">
+      <div class="text-xs font-bold leading-tight">${pilot.nom_commune}</div>
+      <div class="text-[11px] font-medium mt-0.5 ${active ? 'text-emerald-100' : 'text-slate-700'}">${pilot.profil.split(' ')[0]}</div>
     </button>`;
   }).join('');
 
@@ -127,18 +127,20 @@ function updateViewTabs() {
 function updateModeUI() {
   const isExpert = state.mode === 'expert';
   $('btn-mode-citoyen').className = !isExpert
-    ? 'px-3 py-1.5 text-xs font-semibold rounded-md bg-[#1B4332] text-white shadow-2xs transition'
-    : 'px-3 py-1.5 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition';
+    ? 'px-3 py-1.5 text-xs font-bold rounded-md bg-[#14532D] text-white transition'
+    : 'px-3 py-1.5 text-xs font-bold rounded-md text-slate-800 hover:text-slate-950 transition';
   $('btn-mode-expert').className = isExpert
-    ? 'px-3 py-1.5 text-xs font-semibold rounded-md bg-[#1E293B] text-white shadow-2xs transition'
-    : 'px-3 py-1.5 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition';
+    ? 'px-3 py-1.5 text-xs font-bold rounded-md bg-[#0F172A] text-white transition'
+    : 'px-3 py-1.5 text-xs font-bold rounded-md text-slate-800 hover:text-slate-950 transition';
 
   document.querySelectorAll('.expert-only').forEach((el) => {
     el.classList.toggle('hidden', !isExpert);
   });
-  document.querySelectorAll('.citoyen-only').forEach((el) => {
-    el.classList.toggle('hidden', isExpert);
-  });
+
+  const chartsDetails = $('details-charts');
+  const simDetails = $('details-simulator');
+  if (chartsDetails) chartsDetails.open = isExpert;
+  if (simDetails && isExpert) simDetails.open = true;
 
   if (isExpert) {
     renderExpertCharts();

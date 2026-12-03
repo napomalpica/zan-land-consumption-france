@@ -1,13 +1,13 @@
 :root {
-  --forest: #1B4332;
-  --forest-light: #2D6A4F;
-  --forest-soft: #E9F5EE;
-  --slate-dark: #1E293B;
-  --slate-muted: #64748B;
+  --forest: #14532D;
+  --forest-hover: #166534;
+  --forest-soft: #DCFCE7;
+  --ink: #0F172A;
+  --ink-secondary: #334155;
   --bg-page: #F8FAFC;
-  --amber: #D97706;
-  --coral: #DC2626;
-  --border: #E2E8F0;
+  --amber: #B45309;
+  --coral: #B91C1C;
+  --border: #CBD5E1;
 }
 
 * {
@@ -20,11 +20,10 @@ html, body {
   padding: 0;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background-color: var(--bg-page);
-  color: var(--slate-dark);
+  color: var(--ink);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Main workspace fills exact viewport below header */
 .app-shell {
   display: flex;
   flex-direction: column;
@@ -40,14 +39,13 @@ html, body {
   overflow: hidden;
 }
 
-/* Fullscreen map stage */
 .map-stage {
   position: relative;
   flex: 1 1 auto;
   min-width: 0;
   min-height: 0;
   height: 100%;
-  background: #E2E8F0;
+  background: #CBD5E1;
 }
 
 #map {
@@ -60,20 +58,19 @@ html, body {
 
 .leaflet-container {
   font-family: 'Inter', sans-serif;
-  background: #E5EDF1;
+  background: #E2E8F0;
 }
 
-/* Desktop side panel / Mobile bottom sheet */
 .side-panel {
-  width: 440px;
-  max-width: 46vw;
+  width: 420px;
+  max-width: 45vw;
   height: 100%;
   background: #FFFFFF;
-  border-right: 1px solid var(--border);
+  border-right: 2px solid var(--border);
   display: flex;
   flex-direction: column;
   z-index: 20;
-  transition: transform 0.25s ease, width 0.25s ease;
+  transition: transform 0.25s ease;
 }
 
 .side-panel-scroll {
@@ -82,7 +79,6 @@ html, body {
   overscroll-behavior: contain;
 }
 
-/* Mobile bottom sheet behavior */
 @media (max-width: 1023px) {
   .workspace {
     display: block;
@@ -102,10 +98,10 @@ html, body {
     max-width: 100%;
     height: 76dvh;
     border-right: none;
-    border-top: 1px solid var(--border);
+    border-top: 2px solid var(--border);
     border-radius: 18px 18px 0 0;
-    box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.14);
-    transform: translateY(calc(100% - 116px));
+    box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.2);
+    transform: translateY(calc(100% - 108px));
   }
   .side-panel.sheet-open {
     transform: translateY(0);
@@ -124,9 +120,9 @@ html, body {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 3px;
+  width: 4px;
   background: #FFFFFF;
-  box-shadow: 0 0 10px rgba(15, 23, 42, 0.45);
+  box-shadow: 0 0 12px rgba(15, 23, 42, 0.7);
   transform: translateX(-50%);
   pointer-events: auto;
   cursor: ew-resize;
@@ -137,13 +133,13 @@ html, body {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: 9999px;
   background: var(--forest);
   color: #FFFFFF;
   border: 3px solid #FFFFFF;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.35);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -155,97 +151,91 @@ html, body {
 .swipe-pill {
   position: absolute;
   top: 14px;
-  padding: 5px 11px;
+  padding: 6px 12px;
   border-radius: 9999px;
-  background: rgba(15, 23, 42, 0.84);
+  background: #0F172A;
   color: #FFFFFF;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+  font-weight: 700;
   pointer-events: none;
-  backdrop-filter: blur(4px);
 }
 
-.swipe-pill-left {
-  left: 56px;
-}
+.swipe-pill-left { left: 56px; }
+.swipe-pill-right { right: 14px; }
 
-.swipe-pill-right {
-  right: 14px;
-}
-
-/* Floating map legend */
+/* High-contrast map legend */
 .map-legend {
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(4px);
-  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  border: 2px solid #334155;
   border-radius: 10px;
   padding: 10px 12px;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.1);
-  font-size: 11px;
-  color: #334155;
-  line-height: 1.45;
-  max-width: 240px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+  font-size: 12px;
+  color: #0F172A;
+  line-height: 1.5;
+  max-width: 260px;
 }
 
-/* Interactive Glossary Term */
+/* Glossary term with strong contrast */
 .glossary-term {
   display: inline;
-  border-bottom: 1.5px dashed var(--forest-light);
+  border-bottom: 2px dotted var(--forest);
   color: var(--forest);
-  font-weight: 600;
+  font-weight: 700;
   cursor: help;
-  padding: 0 1px;
-  background: transparent;
+  padding: 0 2px;
+  background: #ECFDF5;
+  border-radius: 3px;
 }
 
 .glossary-term:hover,
 .glossary-term:focus {
-  background: var(--forest-soft);
-  border-radius: 3px;
+  background: var(--forest);
+  color: #FFFFFF;
   outline: none;
 }
 
 .glossary-popover {
   position: fixed;
   z-index: 1200;
-  max-width: 310px;
+  max-width: 320px;
   background: #0F172A;
-  color: #F8FAFC;
+  color: #FFFFFF;
+  border: 1.5px solid #475569;
   border-radius: 10px;
-  padding: 11px 13px;
-  font-size: 12px;
-  line-height: 1.45;
-  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.28);
+  padding: 12px 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.38);
   pointer-events: auto;
 }
 
-/* Guided 4-tab switcher */
+/* 4 Guided Tabs — high contrast */
 .view-tab {
-  border: 1px solid var(--border);
+  border: 1.5px solid #94A3B8;
   background: #FFFFFF;
-  color: #334155;
+  color: #0F172A;
   transition: all 0.15s ease;
 }
 
 .view-tab:hover {
-  border-color: #94A3B8;
-  background: #F8FAFC;
+  border-color: var(--forest);
+  background: #F0FDF4;
 }
 
 .view-tab.active {
   background: var(--forest);
   border-color: var(--forest);
   color: #FFFFFF;
-  box-shadow: 0 2px 6px rgba(27, 67, 50, 0.25);
+  box-shadow: 0 2px 8px rgba(20, 83, 45, 0.3);
 }
 
-/* Custom range inputs */
 input[type="range"].zan-slider {
   accent-color: var(--forest);
+  height: 6px;
 }
 
-/* Dedicated 1-page printable Fiche Commune */
 #print-sheet {
   display: none;
 }

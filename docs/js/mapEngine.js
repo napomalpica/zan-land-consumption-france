@@ -1,10 +1,11 @@
 /**
  * Moteur cartographique Leaflet + Géoplateforme IGN WMTS.
- * - Plan IGN v2 (GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2)
- * - Orthophoto actuelle (ORTHOIMAGERY.ORTHOPHOTOS)
- * - Orthophoto historique (ORTHOIMAGERY.ORTHOPHOTOS2011-2015 / 2006-2010)
- * - Comparateur visuel Avant / Après (swipe fluide souris + tactile)
- * - 4 vues thématiques : Ce qui a changé, Budget sol 2031, Où reconstruire ?, Où renaturer ?
+ * Contraste élevé :
+ * - Vue "Budget sol" : fond gris neutre clair (Carto Positron) + choroplèthe bleu/indigo haute lisibilité
+ *   pour que chaque commune se distingue nettement sans conflit visuel avec les routes.
+ * - Vue "Avant / Après" : orthophotos IGN historiques (2011–2015 / 2006–2010) vs actuelle (Géoplateforme).
+ * - Vue "Terrains à réutiliser" : Plan IGN v2 + marqueurs Cartofriches contrastés.
+ * - Vue "Où renaturer" : orthophoto IGN actuelle + zones de désimperméabilisation et vigilance chaleur.
  */
 
 import { formatFr } from './zanMetrics.js';
@@ -17,12 +18,11 @@ export class MapEngine {
   constructor(containerId, callbacks = {}) {
     this.containerId = containerId;
     this.onSelectCommune = callbacks.onSelectCommune || (() => {});
-    this.currentView = 'budget'; // 'change' | 'budget' | 'friches' | 'renaturer'
+    this.currentView = 'budget';
     this.historicalPeriod = '2011-2015';
     this.envContextEnabled = false;
     this.swipeRatio = 0.5;
     this.selectedCode = null;
-    this.externalLayer = null;
 
     this.map = L.map(containerId, {
       zoomControl: true,
@@ -31,7 +31,12 @@ export class MapEngine {
       maxZoom: 18
     }).setView([48.72, 2.48], 9);
 
-    // Custom panes for clean visual hierarchy and smooth swipe clipping
+    this.map.createPane('neutralGrayPane');
+    this.map.getPane('neutralGrayPane').style.zIndex = 200;
+    this.map.getPane('neutralGrayPane').style.filter = 'grayscale(100%) contrast(0.92) brightness(1.08)';
+    this.map.getPane('neutralGrayPane').style.opacity = '0.68';
+    this.map.getPane('neutralGrayPane').style.pointerEvents = 'none';
+
     this.map.createPane('historicalOrthoPane');
     this.map.getPane('historicalOrthoPane').style.zIndex = 250;
     this.map.getPane('historicalOrthoPane').style.pointerEvents = 'none';
@@ -44,13 +49,21 @@ export class MapEngine {
     this.map.getPane('contextPane').style.pointerEvents = 'none';
 
     this.map.createPane('selectedOutlinePane');
-    this.map.getPane('selectedOutlinePane').style.zIndex = 390;
+    this.map.getPane('selectedOutlinePane').style.zIndex = 395;
     this.map.getPane('selectedOutlinePane').style.pointerEvents = 'none';
 
     this.map.createPane('markersPane');
-    this.map.getPane('markersPane').style.zIndex = 420;
+    this.map.getPane('markersPane').style.zIndex = 425;
 
-    // Official IGN Géoplateforme WMTS layers with clean fallback
+    // Neutral grayscale Plan IGN v2 (free, official, zero API key) so choropleth colors pop cleanly
+    this.neutralBaseLayer = L.tileLayer(ignWmtsUrl('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2', 'image/png'), {
+      pane: 'neutralGrayPane',
+      attribution: '&copy; IGN — Géoplateforme (Plan IGN v2)',
+      maxZoom: 18,
+      crossOrigin: true
+    });
+
+    // Official IGN Géoplateforme WMTS layers (full color)
     this.planIgnLayer = L.tileLayer(ignWmtsUrl('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2', 'image/png'), {
       attribution: '&copy; IGN — Géoplateforme (Plan IGN v2)',
       maxZoom: 18,
@@ -58,40 +71,26 @@ export class MapEngine {
     });
 
     this.orthoCurrentLayer = L.tileLayer(ignWmtsUrl('ORTHOIMAGERY.ORTHOPHOTOS', 'image/jpeg'), {
-      attribution: '&copy; IGN — Géoplateforme (BD ORTHO actuelle)',
+      attribution: '&copy; IGN — Géoplateforme (Photo aérienne actuelle)',
       maxZoom: 18,
       crossOrigin: true
     });
 
     this.orthoHist2011Layer = L.tileLayer(ignWmtsUrl('ORTHOIMAGERY.ORTHOPHOTOS2011-2015', 'image/jpeg'), {
       pane: 'historicalOrthoPane',
-      attribution: '&copy; IGN — Orthophoto historique 2011–2015',
+      attribution: '&copy; IGN — Photo aérienne 2011–2015',
       maxZoom: 18,
       crossOrigin: true
     });
 
     this.orthoHist2006Layer = L.tileLayer(ignWmtsUrl('ORTHOIMAGERY.ORTHOPHOTOS2006-2010', 'image/jpeg'), {
       pane: 'historicalOrthoPane',
-      attribution: '&copy; IGN — Orthophoto historique 2006–2010',
+      attribution: '&copy; IGN — Photo aérienne 2006–2010',
       maxZoom: 18,
       crossOrigin: true
     });
 
-    this.fallbackCartoLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
-      maxZoom: 18
-    });
-
-    // Graceful fallback if IGN tiles fail
-    let ignErrors = 0;
-    this.planIgnLayer.on('tileerror', () => {
-      ignErrors += 1;
-      if (ignErrors === 6 && !this.map.hasLayer(this.fallbackCartoLayer)) {
-        this.fallbackCartoLayer.addTo(this.map);
-      }
-    });
-
-    this.planIgnLayer.addTo(this.map);
+    this.neutralBaseLayer.addTo(this.map);
 
     this.communesLayer = null;
     this.selectedOutlineLayer = null;
@@ -121,7 +120,6 @@ export class MapEngine {
     if (!divider || !stage) return;
 
     let dragging = false;
-
     const updateFromClientX = (clientX) => {
       const rect = stage.getBoundingClientRect();
       const raw = (clientX - rect.left) / Math.max(rect.width, 1);
@@ -135,19 +133,11 @@ export class MapEngine {
       divider.setPointerCapture(e.pointerId);
       e.stopPropagation();
     });
-
     divider.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      updateFromClientX(e.clientX);
+      if (dragging) updateFromClientX(e.clientX);
     });
-
-    divider.addEventListener('pointerup', () => {
-      dragging = false;
-    });
-
-    divider.addEventListener('pointercancel', () => {
-      dragging = false;
-    });
+    divider.addEventListener('pointerup', () => { dragging = false; });
+    divider.addEventListener('pointercancel', () => { dragging = false; });
   }
 
   applySwipeClip() {
@@ -164,13 +154,14 @@ export class MapEngine {
     pane.style.clip = `rect(${nw.y}px, ${clipX}px, ${se.y}px, ${nw.x}px)`;
   }
 
+  // Colorblind-safe, high-contrast sequential palette (white-mint -> teal -> blue -> deep navy)
   getChoroplethColor(val) {
     if (val === null || val === undefined || Number.isNaN(Number(val))) return '#E2E8F0';
-    return val > 50 ? '#7C2D12' :
-           val > 30 ? '#C2410C' :
-           val > 15 ? '#EA580C' :
-           val > 5  ? '#F59E0B' :
-           val > 1  ? '#FDE68A' : '#ECFDF5';
+    return val > 50 ? '#1E1B4B' :
+           val > 30 ? '#1D4ED8' :
+           val > 15 ? '#2563EB' :
+           val > 5  ? '#38BDF8' :
+           val > 1  ? '#BAE6FD' : '#F1F5F9';
   }
 
   loadCommunes(features) {
@@ -183,14 +174,14 @@ export class MapEngine {
       onEachFeature: (feat, layer) => {
         const p = feat.properties;
         layer.bindTooltip(
-          `<div class="text-xs"><strong>${p.nom_commune} (${p.code_dep})</strong><br>` +
-          `ENAF 2011–2021 : <strong>${formatFr(p.conso_11_21_ha, 1)} ha</strong><br>` +
-          `Artificialisation 2021 (OCS GE) : ${formatFr(p.artif_ocsge_2021_pct, 1)} %</div>`,
-          { sticky: true, direction: 'top', opacity: 0.96 }
+          `<div class="text-xs text-slate-900"><strong>${p.nom_commune} (${p.code_dep})</strong><br>` +
+          `Terres consommées (2011–2021) : <strong>${formatFr(p.conso_11_21_ha, 1)} ha</strong><br>` +
+          `Sol déjà artificialisé : ${formatFr(p.artif_ocsge_2021_pct, 1)} %</div>`,
+          { sticky: true, direction: 'top', opacity: 0.98 }
         );
         layer.on('mouseover', () => {
           if (this.currentView === 'budget') {
-            layer.setStyle({ weight: 1.8, color: '#0F172A', fillOpacity: 0.78 });
+            layer.setStyle({ weight: 2.2, color: '#0F172A', fillOpacity: 0.92 });
           }
         });
         layer.on('mouseout', () => {
@@ -212,10 +203,10 @@ export class MapEngine {
       pane: 'contextPane',
       style: {
         color: '#DC2626',
-        weight: 1.2,
-        fillColor: '#DC2626',
-        fillOpacity: 0.24,
-        dashArray: '4 3'
+        weight: 1.8,
+        fillColor: '#EF4444',
+        fillOpacity: 0.30,
+        dashArray: '5 3'
       }
     }).addTo(this.envContextGroup);
   }
@@ -226,16 +217,15 @@ export class MapEngine {
     if (this.currentView === 'budget') {
       return {
         fillColor: this.getChoroplethColor(p.conso_11_21_ha),
-        weight: isSelected ? 2.4 : 0.55,
-        color: isSelected ? '#0F172A' : '#64748B',
-        fillOpacity: isSelected ? 0.72 : 0.52
+        weight: isSelected ? 3 : 0.7,
+        color: isSelected ? '#F59E0B' : '#475569',
+        fillOpacity: isSelected ? 0.92 : 0.78
       };
     }
-    // In change / friches / renaturer views, keep base map & aerial photography unobstructed
     return {
       fillColor: 'transparent',
-      weight: isSelected ? 2.5 : 0.45,
-      color: isSelected ? '#1B4332' : 'rgba(100,116,139,0.35)',
+      weight: isSelected ? 3 : 0.6,
+      color: isSelected ? '#FACC15' : 'rgba(15,23,42,0.35)',
       fillOpacity: 0
     };
   }
@@ -251,10 +241,6 @@ export class MapEngine {
       this.map.removeLayer(this.selectedOutlineLayer);
       this.selectedOutlineLayer = null;
     }
-    if (this.externalLayer) {
-      this.map.removeLayer(this.externalLayer);
-      this.externalLayer = null;
-    }
 
     if (!feature) {
       this.selectedCode = null;
@@ -267,8 +253,8 @@ export class MapEngine {
     if (this.communesLayer) this.communesLayer.setStyle((f) => this.styleCommune(f));
 
     const outlineStyle = this.currentView === 'change' || this.currentView === 'renaturer'
-      ? { color: '#FACC15', weight: 3, fillOpacity: 0, dashArray: '6 4' }
-      : { color: '#1B4332', weight: 3, fillOpacity: 0 };
+      ? { color: '#FACC15', weight: 3.5, fillOpacity: 0, dashArray: '7 4' }
+      : { color: '#DC2626', weight: 3.5, fillOpacity: 0 };
 
     this.selectedOutlineLayer = L.geoJSON(feature, {
       pane: 'selectedOutlinePane',
@@ -302,7 +288,7 @@ export class MapEngine {
   }
 
   applyBaseLayers() {
-    [this.planIgnLayer, this.orthoCurrentLayer, this.orthoHist2011Layer, this.orthoHist2006Layer].forEach((l) => {
+    [this.neutralBaseLayer, this.planIgnLayer, this.orthoCurrentLayer, this.orthoHist2011Layer, this.orthoHist2006Layer].forEach((l) => {
       if (this.map.hasLayer(l)) this.map.removeLayer(l);
     });
 
@@ -315,8 +301,10 @@ export class MapEngine {
       }
     } else if (this.currentView === 'renaturer') {
       this.orthoCurrentLayer.addTo(this.map);
-    } else {
+    } else if (this.currentView === 'friches') {
       this.planIgnLayer.addTo(this.map);
+    } else {
+      this.neutralBaseLayer.addTo(this.map);
     }
     this.applySwipeClip();
   }
@@ -325,7 +313,6 @@ export class MapEngine {
     this.currentView = viewName;
     this.applyBaseLayers();
 
-    // Toggle Swipe UI
     const swipeOverlay = document.getElementById('swipe-overlay');
     if (swipeOverlay) {
       swipeOverlay.classList.toggle('hidden', viewName !== 'change');
@@ -335,32 +322,28 @@ export class MapEngine {
       this.communesLayer.setStyle((f) => this.styleCommune(f));
     }
 
-    // Refresh outline color for high visibility over aerial imagery vs Plan IGN
     if (selectedFeature && this.selectedOutlineLayer) {
       const outlineStyle = viewName === 'change' || viewName === 'renaturer'
-        ? { color: '#FACC15', weight: 3, fillOpacity: 0, dashArray: '6 4' }
-        : { color: '#1B4332', weight: 3, fillOpacity: 0 };
+        ? { color: '#FACC15', weight: 3.5, fillOpacity: 0, dashArray: '7 4' }
+        : { color: '#DC2626', weight: 3.5, fillOpacity: 0 };
       this.selectedOutlineLayer.setStyle(outlineStyle);
     }
 
-    // Populate Friches layer when active
     this.frichesGroup.clearLayers();
     if (viewName === 'friches') {
       this.renderFriches(friches, selectedFeature?.properties?.code_insee || null);
     }
 
-    // Populate Renaturation demo layer when active
     this.renatGroup.clearLayers();
     if (viewName === 'renaturer') {
       this.renderRenaturationZones(renatZones);
     }
 
-    // Zoom closer automatically on Avant/Après if currently at regional zoom
     if (viewName === 'change' && this.map.getZoom() < 13) {
       if (selectedFeature) {
         this.focusCommune(selectedFeature, true);
       } else {
-        this.map.setView([48.987, 2.453], 14); // Gonesse (commune pilote périurbaine)
+        this.map.setView([48.987, 2.453], 14);
       }
     }
 
@@ -372,7 +355,6 @@ export class MapEngine {
     const list = focusInsee
       ? friches.filter((f) => f.properties.code_insee === focusInsee)
       : friches;
-
     const toDisplay = list.length > 0 ? list : friches;
 
     for (const f of toDisplay) {
@@ -380,28 +362,28 @@ export class MapEngine {
       const [lon, lat] = f.geometry.coordinates;
       const p = f.properties;
       const statutLow = (p.statut || '').toLowerCase();
-      const fill = statutLow.includes('avec projet') ? '#1B4332'
-        : statutLow.includes('reconvertie') ? '#0F766E'
-        : '#D97706';
+      const fill = statutLow.includes('avec projet') ? '#15803D'
+        : statutLow.includes('reconvertie') ? '#0284C7'
+        : '#DC2626';
 
       const marker = L.circleMarker([lat, lon], {
         pane: 'markersPane',
-        radius: focusInsee ? 8 : 5,
+        radius: focusInsee ? 9 : 6,
         color: '#FFFFFF',
-        weight: 1.6,
+        weight: 2.2,
         fillColor: fill,
-        fillOpacity: 0.92
+        fillOpacity: 0.95
       });
 
-      const surfText = p.surface_ha ? `${formatFr(p.surface_ha, 2)} ha` : 'Surface non renseignée';
+      const surfText = p.surface_ha ? `${formatFr(p.surface_ha, 2)} ha` : 'Surface non précisée';
       marker.bindPopup(`
-        <div class="text-xs leading-snug max-w-[230px]">
-          <div class="text-[10px] font-semibold uppercase tracking-wide text-emerald-800 mb-0.5">${p.source || 'Cartofriches (Cerema)'}</div>
-          <div class="font-bold text-slate-900 mb-1">${p.nom}</div>
+        <div class="text-xs leading-snug max-w-[230px] text-slate-900">
+          <div class="text-[10px] font-bold uppercase tracking-wide text-emerald-800 mb-0.5">${p.source || 'Cartofriches (Cerema)'}</div>
+          <div class="font-bold text-slate-950 mb-1">${p.nom}</div>
           <div><strong>Commune :</strong> ${p.commune || p.code_insee}</div>
           <div><strong>Type :</strong> ${p.type || 'Non précisé'}</div>
           <div><strong>Statut :</strong> ${p.statut || 'Non précisé'}</div>
-          <div><strong>Surface foncière :</strong> ${surfText}</div>
+          <div><strong>Surface :</strong> ${surfText}</div>
         </div>
       `);
       marker.addTo(this.frichesGroup);
@@ -413,19 +395,19 @@ export class MapEngine {
     for (const z of zones) {
       const circle = L.circle(z.coords, {
         pane: 'markersPane',
-        radius: Math.max(85, Math.sqrt((z.surface_ha || 1) * 10000 / Math.PI)),
-        color: '#0D9488',
-        weight: 2.2,
-        fillColor: '#14B8A6',
-        fillOpacity: 0.35
+        radius: Math.max(95, Math.sqrt((z.surface_ha || 1) * 10000 / Math.PI)),
+        color: '#10B981',
+        weight: 3,
+        fillColor: '#10B981',
+        fillOpacity: 0.42
       });
       circle.bindPopup(`
-        <div class="text-xs leading-snug max-w-[240px]">
-          <div class="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 mb-1">Zone démonstrative</div>
-          <div class="font-bold text-slate-900 mb-1">${z.nom}</div>
+        <div class="text-xs leading-snug max-w-[240px] text-slate-900">
+          <div class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 mb-1">Exemple démonstratif</div>
+          <div class="font-bold text-slate-950 mb-1">${z.nom}</div>
           <div><strong>Type :</strong> ${z.type}</div>
-          <div><strong>Surface illustrative :</strong> ${formatFr(z.surface_ha, 1)} ha</div>
-          <p class="text-[11px] text-slate-600 mt-1 mb-0">${z.note}</p>
+          <div><strong>Surface :</strong> ${formatFr(z.surface_ha, 1)} ha</div>
+          <p class="text-[11px] text-slate-700 mt-1 mb-0">${z.note}</p>
         </div>
       `);
       circle.addTo(this.renatGroup);
@@ -443,29 +425,28 @@ export class MapEngine {
       const div = L.DomUtil.create('div', 'map-legend');
       if (this.currentView === 'budget') {
         const grades = [
-          { label: '0 – 1 ha', color: '#ECFDF5' },
-          { label: '1 – 5 ha', color: '#FDE68A' },
-          { label: '5 – 15 ha', color: '#F59E0B' },
-          { label: '15 – 30 ha', color: '#EA580C' },
-          { label: '30 – 50 ha', color: '#C2410C' },
-          { label: '50 ha et +', color: '#7C2D12' }
+          { label: '0 – 1 ha (très faible)', color: '#F1F5F9' },
+          { label: '1 – 5 ha', color: '#BAE6FD' },
+          { label: '5 – 15 ha', color: '#38BDF8' },
+          { label: '15 – 30 ha', color: '#2563EB' },
+          { label: '30 – 50 ha', color: '#1D4ED8' },
+          { label: '50 ha et + (très élevé)', color: '#1E1B4B' }
         ];
-        div.innerHTML = `<div class="font-semibold text-slate-800 mb-1">Consommation ENAF 2011–2021</div>` +
-          grades.map((g) => `<div class="flex items-center gap-1.5"><span style="background:${g.color};width:12px;height:12px;display:inline-block;border:1px solid rgba(15,23,42,0.2);border-radius:2px;"></span><span>${g.label}</span></div>`).join('') +
-          `<div class="text-[10px] text-slate-400 mt-1">Fond : Plan IGN v2 · Cerema</div>`;
+        div.innerHTML = `<div class="font-bold text-slate-950 mb-1.5">Terres consommées (2011–2021)</div>` +
+          grades.map((g) => `<div class="flex items-center gap-2"><span style="background:${g.color};width:14px;height:14px;display:inline-block;border:1px solid #334155;border-radius:3px;"></span><span>${g.label}</span></div>`).join('');
       } else if (this.currentView === 'change') {
-        div.innerHTML = `<div class="font-semibold text-slate-800 mb-1">Comparateur IGN Avant / Après</div>
-          <div>Glissez la poignée centrale pour comparer l'orthophoto historique (${this.historicalPeriod}) et l'orthophoto actuelle.</div>`;
+        div.innerHTML = `<div class="font-bold text-slate-950 mb-1">Photo aérienne Avant / Après</div>
+          <div>Glissez la poignée verte au milieu de la carte pour comparer <strong>${this.historicalPeriod}</strong> et aujourd'hui.</div>`;
       } else if (this.currentView === 'friches') {
-        div.innerHTML = `<div class="font-semibold text-slate-800 mb-1">Friches recensées (Cartofriches)</div>
-          <div class="flex items-center gap-1.5"><span style="background:#1B4332;width:11px;height:11px;border-radius:999px;display:inline-block;"></span><span>Friche avec projet</span></div>
-          <div class="flex items-center gap-1.5"><span style="background:#D97706;width:11px;height:11px;border-radius:999px;display:inline-block;"></span><span>Friche potentielle / sans projet</span></div>
-          <div class="flex items-center gap-1.5"><span style="background:#0F766E;width:11px;height:11px;border-radius:999px;display:inline-block;"></span><span>Friche reconvertie</span></div>`;
+        div.innerHTML = `<div class="font-bold text-slate-950 mb-1.5">Friches (terrains à réutiliser)</div>
+          <div class="flex items-center gap-2"><span style="background:#15803D;width:12px;height:12px;border-radius:999px;display:inline-block;border:1.5px solid #0F172A;"></span><span>Projet en cours</span></div>
+          <div class="flex items-center gap-2"><span style="background:#DC2626;width:12px;height:12px;border-radius:999px;display:inline-block;border:1.5px solid #0F172A;"></span><span>Terrain disponible / sans projet</span></div>
+          <div class="flex items-center gap-2"><span style="background:#0284C7;width:12px;height:12px;border-radius:999px;display:inline-block;border:1.5px solid #0F172A;"></span><span>Déjà reconverti</span></div>`;
       } else {
-        div.innerHTML = `<div class="font-semibold text-slate-800 mb-1">Renaturation & contexte</div>
-          <div class="flex items-center gap-1.5"><span style="background:#14B8A6;width:11px;height:11px;border-radius:999px;display:inline-block;border:1px solid #0D9488;"></span><span>Zones démonstratives (pilotes)</span></div>` +
+        div.innerHTML = `<div class="font-bold text-slate-950 mb-1">Où remettre de la nature ?</div>
+          <div class="flex items-center gap-2"><span style="background:#10B981;width:12px;height:12px;border-radius:999px;display:inline-block;border:1.5px solid #065F46;"></span><span>Exemples à désimperméabiliser</span></div>` +
           (this.envContextEnabled
-            ? `<div class="flex items-center gap-1.5 mt-1"><span style="background:rgba(220,38,38,0.3);width:11px;height:11px;border:1px dashed #DC2626;display:inline-block;"></span><span>Forte imperméabilisation (OCS GE ≥ 70 % : vigilance ICU / ruissellement)</span></div>`
+            ? `<div class="flex items-center gap-2 mt-1"><span style="background:rgba(239,68,68,0.4);width:12px;height:12px;border:1.5px dashed #DC2626;display:inline-block;"></span><span>Communes très bétonnées (≥ 70 %)</span></div>`
             : '');
       }
       return div;
