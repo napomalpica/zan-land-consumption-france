@@ -4,11 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Observatoire ZAN — Île-de-France</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='11' fill='white'%3EZAN%3C/text%3E%3C/svg%3E">
   <meta name="description" content="Carte simple et ouverte pour comprendre la consommation de terres naturelles et agricoles en Île-de-France (loi ZAN 2031–2050).">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
@@ -20,16 +21,16 @@
 <body>
   <div class="app-shell">
     <!-- Top Header -->
-    <header class="bg-white border-b-2 border-slate-300 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 z-30 shrink-0">
+    <header class="bg-white border-b border-slate-200 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 z-30 shrink-0 shadow-2xs">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-lg bg-[#14532D] text-white flex items-center justify-center font-bold text-xs shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-[#0F766E] text-white flex items-center justify-center font-extrabold text-xs shrink-0 shadow-xs">
           ZAN
         </div>
         <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-bold text-slate-950 truncate leading-tight">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate leading-tight">
             Observatoire ZAN · Île-de-France
           </h1>
-          <p class="text-xs text-slate-700 hidden sm:block leading-tight">
+          <p class="text-xs text-slate-600 hidden sm:block leading-tight">
             Combien de terres naturelles sont urbanisées dans votre commune ?
           </p>
         </div>
@@ -38,38 +39,38 @@
       <!-- Central Search Bar -->
       <div class="relative flex-1 min-w-[220px] max-w-md order-3 sm:order-2">
         <div class="relative">
-          <svg class="w-4 h-4 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
           </svg>
           <input id="search-input" type="text" autocomplete="off"
                  placeholder="Tapez votre commune ou adresse (ex. Gonesse, Versailles)..."
                  aria-label="Rechercher une commune ou une adresse en France"
-                 class="w-full rounded-lg border-2 border-slate-400 bg-white pl-9 pr-3 py-1.5 text-xs sm:text-sm text-slate-950 placeholder:text-slate-500 focus:outline-none focus:border-[#14532D]">
+                 class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white pl-9 pr-3 py-1.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0F766E]/25 focus:border-[#0F766E]">
         </div>
-        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white border-2 border-slate-400 rounded-lg shadow-xl max-h-64 overflow-y-auto z-50"></div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white border border-slate-300 rounded-xl shadow-xl max-h-64 overflow-y-auto z-50"></div>
       </div>
 
-      <!-- Mode Citoyen / Expert Switch -->
+      <!-- Mode Switch -->
       <div class="flex items-center gap-2 order-2 sm:order-3">
-        <div class="inline-flex items-center rounded-lg bg-slate-200 p-0.5 border border-slate-300" role="group" aria-label="Mode d'affichage">
-          <button id="btn-mode-citoyen" type="button" class="px-3 py-1.5 text-xs font-bold rounded-md bg-[#14532D] text-white transition">
+        <div class="inline-flex items-center rounded-xl bg-slate-100 p-0.5 border border-slate-200" role="group" aria-label="Mode d'affichage">
+          <button id="btn-mode-citoyen" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#0F766E] text-white transition">
             Simple
           </button>
-          <button id="btn-mode-expert" type="button" class="px-3 py-1.5 text-xs font-bold rounded-md text-slate-800 hover:text-slate-950 transition">
+          <button id="btn-mode-expert" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-700 hover:text-slate-950 transition">
             Expert
           </button>
         </div>
         <a href="https://github.com/napomalpica/zan-land-consumption-france" target="_blank" rel="noopener noreferrer"
-           class="hidden md:inline-flex items-center text-xs font-semibold text-slate-800 hover:text-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-400 bg-white hover:bg-slate-100 transition">
+           class="hidden md:inline-flex items-center text-xs font-semibold text-slate-700 hover:text-slate-950 px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 transition">
           GitHub
         </a>
       </div>
     </header>
 
-    <!-- Transparent Provenance Banner -->
-    <div id="source-banner" class="bg-slate-100 border-b border-slate-300 px-4 py-1.5 text-xs text-slate-800 flex flex-wrap items-center justify-between gap-2 shrink-0">
+    <!-- Provenance Banner -->
+    <div id="source-banner" class="bg-slate-100 border-b border-slate-200 px-4 py-1.5 text-xs text-slate-700 flex flex-wrap items-center justify-between gap-2 shrink-0">
       <div id="source-banner-text">Chargement des données officielles...</div>
-      <div class="text-xs text-slate-700 hidden md:block">
+      <div class="text-xs text-slate-600 hidden md:block">
         Mots expliqués : <button type="button" class="glossary-term" data-glossary="ENAF">ENAF</button> · <button type="button" class="glossary-term" data-glossary="Friche">Friche</button> · <button type="button" class="glossary-term" data-glossary="Artificialisation">Artificialisation nette</button>
       </div>
     </div>
@@ -77,69 +78,84 @@
     <!-- Main Split Workspace -->
     <div class="workspace">
       <aside id="side-panel" class="side-panel">
-        <!-- Mobile Handle -->
-        <button id="mobile-sheet-toggle" type="button" class="lg:hidden w-full py-2.5 px-4 flex flex-col items-center border-b border-slate-200 bg-white rounded-t-[18px] shrink-0">
-          <span class="w-10 h-1.5 rounded-full bg-slate-400 mb-1.5"></span>
-          <span id="mobile-sheet-label" class="text-xs font-bold text-[#14532D]">Ouvrir les chiffres</span>
+        <!-- Mobile Drawer Handle -->
+        <button id="mobile-sheet-toggle" type="button" class="lg:hidden w-full py-2.5 px-4 flex flex-col items-center border-b border-slate-200 bg-white rounded-t-[20px] shrink-0">
+          <span class="w-10 h-1 rounded-full bg-slate-300 mb-1.5"></span>
+          <span id="mobile-sheet-label" class="text-xs font-bold text-[#0F766E]">Ouvrir les chiffres</span>
         </button>
 
-        <div class="side-panel-scroll p-4 space-y-4">
+        <div class="side-panel-scroll p-4 space-y-3.5">
           <!-- Territory Header -->
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
-              <span id="territory-badge" class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#14532D] border border-emerald-400">
+              <span id="territory-badge" class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#F0FDFA] text-[#0F766E] border border-[#99F6E4]">
                 Île-de-France
               </span>
-              <h2 id="territory-title" class="text-xl font-bold text-slate-950 mt-1 leading-tight">Île-de-France</h2>
-              <p id="territory-sub" class="text-xs font-medium text-slate-700 mt-0.5">Cliquez sur une commune sur la carte</p>
+              <h2 id="territory-title" class="text-xl font-extrabold text-slate-900 mt-1 leading-tight">Île-de-France</h2>
+              <p id="territory-sub" class="text-xs font-medium text-slate-600 mt-0.5">Cliquez sur une commune sur la carte</p>
             </div>
-            <button id="btn-reset-commune" type="button" class="hidden text-xs font-bold text-[#14532D] hover:underline shrink-0 mt-1">
+            <button id="btn-reset-commune" type="button" class="hidden text-xs font-semibold text-[#0F766E] hover:underline shrink-0 mt-1">
               Tout voir
             </button>
           </div>
 
+          <!-- EPCI (Intercommunalité) Governance Card (shown when a commune is selected) -->
+          <div id="epci-card" class="hidden ui-card p-3 bg-amber-50/70 border-amber-300">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold uppercase tracking-wide text-amber-900">Intercommunalité (EPCI)</div>
+                <div id="epci-name" class="text-xs font-bold text-slate-900 mt-0.5 truncate">—</div>
+                <div id="epci-stats" class="text-[11.5px] text-slate-700 mt-0.5">—</div>
+              </div>
+              <button id="btn-show-epci" type="button" class="shrink-0 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-semibold px-2.5 py-1.5 transition">
+                Voir l'EPCI
+              </button>
+            </div>
+          </div>
+
           <!-- 3 Pilot Examples -->
           <div>
-            <div class="text-xs font-bold text-slate-800 mb-1.5">
-              3 exemples pour comprendre vite :
+            <div class="text-[11px] font-bold uppercase tracking-wide text-slate-600 mb-1.5">
+              3 exemples pour comprendre vite
             </div>
             <div id="pilot-buttons" class="grid grid-cols-3 gap-2"></div>
           </div>
 
           <!-- 4 Simple Tabs -->
           <div class="grid grid-cols-2 gap-2" role="tablist" aria-label="Vues thématiques">
-            <button type="button" role="tab" data-view-tab="change" class="view-tab rounded-lg px-2.5 py-2 text-left text-xs font-bold">
+            <button type="button" role="tab" data-view-tab="change" class="view-tab rounded-xl px-2.5 py-2 text-left text-xs font-semibold">
               1. Avant / Après
             </button>
-            <button type="button" role="tab" data-view-tab="budget" class="view-tab active rounded-lg px-2.5 py-2 text-left text-xs font-bold">
+            <button type="button" role="tab" data-view-tab="budget" class="view-tab active rounded-xl px-2.5 py-2 text-left text-xs font-semibold">
               2. Budget sol 2031
             </button>
-            <button type="button" role="tab" data-view-tab="friches" class="view-tab rounded-lg px-2.5 py-2 text-left text-xs font-bold">
+            <button type="button" role="tab" data-view-tab="friches" class="view-tab rounded-xl px-2.5 py-2 text-left text-xs font-semibold">
               3. Terrains à réutiliser
             </button>
-            <button type="button" role="tab" data-view-tab="renaturer" class="view-tab rounded-lg px-2.5 py-2 text-left text-xs font-bold">
+            <button type="button" role="tab" data-view-tab="renaturer" class="view-tab rounded-xl px-2.5 py-2 text-left text-xs font-semibold">
               4. Remettre de la nature
             </button>
           </div>
 
-          <!-- 1-Sentence Plain Summary -->
-          <div class="rounded-xl bg-slate-100 border border-slate-300 p-3.5 text-sm text-slate-900 leading-relaxed">
+          <!-- Plain Summary + Population vs. Soil Insight -->
+          <div class="ui-card p-3.5 text-[13px] text-slate-800 leading-relaxed space-y-2">
             <p id="citizen-summary-text" class="m-0 font-medium"></p>
-            <div id="rural-guarantee-box" class="hidden mt-2.5 p-2.5 rounded-lg bg-[#DCFCE7] border border-emerald-500 text-xs text-slate-950 font-medium"></div>
+            <div id="pop-soil-badge" class="hidden rounded-lg px-2.5 py-2 text-xs font-semibold"></div>
+            <div id="rural-guarantee-box" class="hidden p-2.5 rounded-lg bg-[#F0FDFA] border border-[#5EEAD4] text-xs text-slate-900 font-medium"></div>
           </div>
 
           <!-- TAB 1: AVANT / APRÈS -->
           <section id="view-panel-change" class="hidden space-y-3">
-            <div class="rounded-xl border-2 border-slate-300 bg-white p-3.5 space-y-2.5">
-              <h3 class="text-sm font-bold text-slate-950">Voir l'évolution sur photo aérienne</h3>
-              <p class="text-xs text-slate-800 leading-relaxed m-0">
-                Déplacez le bouton vert au milieu de la carte : à gauche le passé, à droite aujourd'hui.
+            <div class="ui-card p-3.5 space-y-2.5">
+              <h3 class="text-sm font-bold text-slate-900">Voir l'évolution sur photo aérienne</h3>
+              <p class="text-xs text-slate-700 leading-relaxed m-0">
+                Glissez la poignée au centre de la carte : à gauche le passé, à droite aujourd'hui.
               </p>
               <div>
-                <label for="hist-period-select" class="block text-xs font-bold text-slate-800 mb-1">
+                <label for="hist-period-select" class="block text-xs font-semibold text-slate-800 mb-1">
                   Photo ancienne (à gauche) :
                 </label>
-                <select id="hist-period-select" class="w-full rounded-lg border-2 border-slate-400 bg-white px-2.5 py-2 text-xs font-semibold text-slate-950">
+                <select id="hist-period-select" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-900">
                   <option value="2011-2015">Photo IGN 2011–2015</option>
                   <option value="2006-2010">Photo IGN 2006–2010</option>
                 </select>
@@ -148,65 +164,65 @@
           </section>
 
           <!-- TAB 2: BUDGET SOL 2031 -->
-          <section id="view-panel-budget" class="space-y-3.5">
+          <section id="view-panel-budget" class="space-y-3">
             <!-- 3 High-Contrast Key Numbers -->
             <div class="grid grid-cols-3 gap-2">
-              <div class="rounded-xl border-2 border-slate-300 bg-white p-2.5">
-                <div class="text-[11px] font-bold text-slate-700 leading-tight">Pris 2011–2021</div>
-                <div id="kpi-ref" class="text-base font-extrabold text-slate-950 mt-1">—</div>
+              <div class="ui-card p-2.5">
+                <div class="text-[11px] font-semibold text-slate-600 leading-tight">Pris 2011–2021</div>
+                <div id="kpi-ref" class="text-base font-extrabold text-slate-900 mt-1">—</div>
                 <div class="text-[11px] text-slate-600">Terres naturelles</div>
               </div>
-              <div class="rounded-xl border-2 border-[#14532D] bg-[#DCFCE7] p-2.5">
-                <div class="text-[11px] font-bold text-[#14532D] leading-tight">Max 2021–2031</div>
-                <div id="kpi-budget" class="text-base font-extrabold text-[#14532D] mt-1">—</div>
-                <div id="kpi-budget-note" class="text-[11px] font-semibold text-emerald-950 leading-tight">Moitié moins (-50 %)</div>
+              <div class="rounded-xl border border-[#0F766E] bg-[#F0FDFA] p-2.5 shadow-2xs">
+                <div class="text-[11px] font-bold text-[#0F766E] leading-tight">Max 2021–2031</div>
+                <div id="kpi-budget" class="text-base font-extrabold text-[#0F766E] mt-1">—</div>
+                <div id="kpi-budget-note" class="text-[11px] font-semibold text-teal-900 leading-tight">Plafond -50 %</div>
               </div>
-              <div class="rounded-xl border-2 border-slate-300 bg-white p-2.5">
-                <div class="text-[11px] font-bold text-slate-700 leading-tight">Déjà bâti (2021)</div>
-                <div id="kpi-artif" class="text-base font-extrabold text-slate-950 mt-1">—</div>
+              <div class="ui-card p-2.5">
+                <div class="text-[11px] font-semibold text-slate-600 leading-tight">Déjà bâti (2021)</div>
+                <div id="kpi-artif" class="text-base font-extrabold text-slate-900 mt-1">—</div>
                 <div class="text-[11px] text-slate-600">
                   <button type="button" class="glossary-term text-[11px]" data-glossary="OCSGE">OCS GE</button>
                 </div>
               </div>
             </div>
 
-            <!-- Simple Countdown Bar -->
-            <div class="rounded-xl border-2 border-slate-300 bg-white p-3.5">
+            <!-- Countdown Bar -->
+            <div class="ui-card p-3.5">
               <div class="flex items-center justify-between mb-1.5">
-                <h3 class="text-xs font-bold text-slate-950">Jauge « Budget 2031 »</h3>
+                <h3 class="text-xs font-bold text-slate-900">Jauge « Budget 2031 »</h3>
                 <button type="button" class="glossary-term text-[11px]" data-glossary="GarantieRurale">Garantie 1 ha</button>
               </div>
-              <div class="w-full h-3.5 rounded-full bg-slate-200 overflow-hidden border border-slate-400">
-                <div id="gauge-fill" class="h-full bg-[#14532D] transition-all duration-200" style="width: 0%"></div>
+              <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
+                <div id="gauge-fill" class="h-full bg-[#0F766E] transition-all duration-200" style="width: 0%"></div>
               </div>
-              <p id="gauge-caption" class="text-xs text-slate-800 mt-2 mb-0 leading-snug font-medium"></p>
+              <p id="gauge-caption" class="text-xs text-slate-700 mt-2 mb-0 leading-snug font-medium"></p>
             </div>
 
             <!-- 3 Concrete Equivalences -->
-            <div class="rounded-xl border-2 border-slate-300 bg-white p-3.5">
-              <h3 class="text-xs font-bold text-slate-950 mb-2">En images simples (2011–2021)</h3>
+            <div class="ui-card p-3.5">
+              <h3 class="text-xs font-bold text-slate-900 mb-2">En images simples (2011–2021)</h3>
               <div class="grid grid-cols-3 gap-2 text-center">
-                <div class="rounded-lg bg-slate-100 p-2 border border-slate-300">
-                  <div id="eq-foot" class="text-sm font-extrabold text-[#14532D]">—</div>
-                  <div class="text-[11px] font-medium text-slate-800 leading-tight mt-0.5">terrains de foot</div>
+                <div class="rounded-lg bg-slate-50 p-2 border border-slate-200">
+                  <div id="eq-foot" class="text-sm font-extrabold text-[#0F766E]">—</div>
+                  <div class="text-[11px] font-medium text-slate-700 leading-tight mt-0.5">terrains de foot</div>
                 </div>
-                <div class="rounded-lg bg-slate-100 p-2 border border-slate-300">
-                  <div id="eq-m2hab" class="text-sm font-extrabold text-slate-950">—</div>
-                  <div class="text-[11px] font-medium text-slate-800 leading-tight mt-0.5">par habitant</div>
+                <div class="rounded-lg bg-slate-50 p-2 border border-slate-200">
+                  <div id="eq-m2hab" class="text-sm font-extrabold text-slate-900">—</div>
+                  <div class="text-[11px] font-medium text-slate-700 leading-tight mt-0.5">par habitant</div>
                 </div>
-                <div class="rounded-lg bg-amber-50 p-2 border border-amber-400">
-                  <div id="eq-rain" class="text-sm font-extrabold text-[#B45309]">—</div>
-                  <div class="text-[11px] font-medium text-slate-900 leading-tight mt-0.5">d'eau bloquée*</div>
+                <div class="rounded-lg bg-amber-50 p-2 border border-amber-200">
+                  <div id="eq-rain" class="text-sm font-extrabold text-amber-800">—</div>
+                  <div class="text-[11px] font-medium text-amber-950 leading-tight mt-0.5">d'eau bloquée*</div>
                 </div>
               </div>
-              <p class="text-[11px] text-slate-700 mt-2 mb-0 leading-snug">
-                * 1 terrain FIFA = 0,714 ha · 1 ha bétonné bloque ~300 m³ lors d'un orage de 30 mm.
+              <p class="text-[11px] text-slate-600 mt-2 mb-0 leading-snug">
+                * 1 terrain FIFA = 0,714 ha · 1 ha bétonné bloque ~300 m³ lors d'une pluie de 30 mm.
               </p>
             </div>
 
-            <!-- Collapsible Detailed Charts (keeps Simple Mode clean, always open in Expert) -->
-            <details id="details-charts" class="rounded-xl border-2 border-slate-300 bg-white p-3">
-              <summary class="text-xs font-bold text-slate-950 cursor-pointer select-none">
+            <!-- Collapsible Detailed Charts -->
+            <details id="details-charts" class="ui-card p-3">
+              <summary class="text-xs font-bold text-slate-900 cursor-pointer select-none">
                 Voir les graphiques (logement vs activités &amp; comparaison)
               </summary>
               <div class="mt-3 space-y-4">
@@ -224,40 +240,54 @@
 
           <!-- TAB 3: TERRAINS À RÉUTILISER (FRICHES) -->
           <section id="view-panel-friches" class="hidden space-y-3">
-            <div class="rounded-xl border-2 border-slate-300 bg-white p-3.5">
-              <h3 class="text-sm font-bold text-slate-950 mb-1">
+            <div class="ui-card p-3.5">
+              <h3 class="text-sm font-bold text-slate-900 mb-1">
                 Construire sur une <button type="button" class="glossary-term" data-glossary="Friche">friche</button> ne consomme pas la nature
               </h3>
-              <p id="friches-summary" class="text-xs text-slate-800 m-0 leading-relaxed font-medium"></p>
+              <p id="friches-summary" class="text-xs text-slate-700 m-0 leading-relaxed font-medium"></p>
             </div>
-            <div id="friches-list" class="rounded-xl border-2 border-slate-300 bg-white divide-y divide-slate-200 max-h-64 overflow-y-auto"></div>
+            <div id="friches-list" class="ui-card divide-y divide-slate-200 max-h-64 overflow-y-auto"></div>
           </section>
 
-          <!-- TAB 4: REMETTRE DE LA NATURE -->
+          <!-- TAB 4: REMETTRE DE LA NATURE + GÉORISQUES + LIEN ÎLOTS DE CHALEUR -->
           <section id="view-panel-renaturer" class="hidden space-y-3">
-            <div class="rounded-xl border-2 border-slate-300 bg-white p-3.5 space-y-2.5">
-              <h3 class="text-sm font-bold text-slate-950">
-                <button type="button" class="glossary-term" data-glossary="Desimpermeabilisation">Enlever du bitume</button> pour rafraîchir et laisser passer la pluie
+            <div class="ui-card p-3.5 space-y-2.5">
+              <h3 class="text-sm font-bold text-slate-900">
+                <button type="button" class="glossary-term" data-glossary="Desimpermeabilisation">Enlever du bitume</button> pour rafraîchir et limiter les inondations
               </h3>
-              <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-red-50 border border-red-300 cursor-pointer">
-                <input id="toggle-env-context" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#B91C1C]">
-                <span class="text-xs font-semibold text-slate-950 leading-snug">
-                  Afficher en rouge les communes très bétonnées (≥ 70 % — plus exposées à la chaleur et au ruissellement)
+
+              <!-- Live Géorisques Flood Risk Card -->
+              <div id="georisques-box" class="rounded-lg bg-slate-50 border border-slate-200 p-2.5 text-xs text-slate-800">
+                Sélectionnez une commune pour consulter en direct son exposition aux risques d'inondation (<strong>API Géorisques</strong>).
+              </div>
+
+              <!-- Toggle High-Imperviousness Overlay -->
+              <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-rose-50 border border-rose-200 cursor-pointer">
+                <input id="toggle-env-context" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#E11D48]">
+                <span class="text-xs font-semibold text-slate-900 leading-snug">
+                  Afficher les communes très bétonnées (≥ 70 % — plus exposées à la chaleur et au ruissellement)
                 </span>
               </label>
+
+              <!-- Direct Link to Paris UHI Companion Project -->
+              <a href="https://github.com/napomalpica/urban-heat-island-analytics" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-semibold transition">
+                <span>Voir le diagnostic détaillé des Îlots de Chaleur à Paris (UHI)</span>
+                <span aria-hidden="true">↗</span>
+              </a>
             </div>
-            <div id="renat-list" class="rounded-xl border-2 border-slate-300 bg-white divide-y divide-slate-200"></div>
+            <div id="renat-list" class="ui-card divide-y divide-slate-200"></div>
           </section>
 
-          <!-- COLLAPSIBLE SIMULATOR: "ET SI ON FAISAIT AUTREMENT ?" -->
-          <details id="details-simulator" class="rounded-xl border-2 border-[#14532D] bg-[#F0FDF4] p-3.5">
-            <summary class="text-xs sm:text-sm font-bold text-[#14532D] cursor-pointer select-none">
+          <!-- COLLAPSIBLE SIMULATOR -->
+          <details id="details-simulator" class="rounded-xl border border-[#0F766E] bg-[#F0FDFA] p-3.5 shadow-2xs">
+            <summary class="text-xs sm:text-sm font-bold text-[#0F766E] cursor-pointer select-none">
               Simulateur : « Et si on faisait autrement ? »
             </summary>
             <div class="mt-3 space-y-3">
               <div class="flex items-center justify-between">
-                <p class="text-xs text-slate-800 m-0">Bougez les 3 curseurs pour tester un projet :</p>
-                <button id="btn-sim-reset" type="button" class="text-xs font-bold text-[#14532D] hover:underline">
+                <p class="text-xs text-slate-700 m-0">Bougez les 3 curseurs pour tester un projet :</p>
+                <button id="btn-sim-reset" type="button" class="text-xs font-bold text-[#0F766E] hover:underline">
                   Remettre à 0
                 </button>
               </div>
@@ -274,7 +304,7 @@
                 <div>
                   <div class="flex justify-between text-xs mb-1">
                     <label for="sim-friche" class="font-semibold text-slate-900">2. Réutiliser une friche (0 coût nature)</label>
-                    <strong id="sim-friche-val" class="text-[#14532D]">0,0 ha</strong>
+                    <strong id="sim-friche-val" class="text-[#0F766E]">0,0 ha</strong>
                   </div>
                   <input id="sim-friche" type="range" min="0" max="20" step="0.5" value="0" class="zan-slider w-full">
                 </div>
@@ -282,29 +312,29 @@
                 <div>
                   <div class="flex justify-between text-xs mb-1">
                     <label for="sim-renat" class="font-semibold text-slate-900">3. Enlever du bitume / renaturer</label>
-                    <strong id="sim-renat-val" class="text-teal-900">0,0 ha</strong>
+                    <strong id="sim-renat-val" class="text-emerald-800">0,0 ha</strong>
                   </div>
                   <input id="sim-renat" type="range" min="0" max="20" step="0.5" value="0" class="zan-slider w-full">
                 </div>
               </div>
 
-              <div class="pt-2 border-t border-emerald-300 space-y-2">
+              <div class="pt-2 border-t border-teal-200 space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-xs font-bold text-slate-800">Résultat :</span>
-                  <span id="sim-status-badge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-[#DCFCE7] text-[#14532D] border border-emerald-600">
-                    Objectif respecté
+                  <span id="sim-status-badge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">
+                    Trajectoire respectée
                   </span>
                 </div>
                 <div class="grid grid-cols-2 gap-2 text-xs">
-                  <div class="bg-white rounded-lg border border-slate-300 p-2">
-                    <div class="text-[11px] font-semibold text-slate-700">Bilan net</div>
-                    <div id="sim-out-net" class="text-sm font-extrabold text-slate-950">0,00 ha</div>
-                    <div id="sim-out-foot" class="text-[11px] text-slate-700">0,0 terrains</div>
+                  <div class="bg-white rounded-lg border border-slate-200 p-2">
+                    <div class="text-[11px] font-semibold text-slate-600">Bilan net</div>
+                    <div id="sim-out-net" class="text-sm font-extrabold text-slate-900">0,00 ha</div>
+                    <div id="sim-out-foot" class="text-[11px] text-slate-600">0,0 terrains</div>
                   </div>
-                  <div class="bg-white rounded-lg border border-slate-300 p-2">
-                    <div class="text-[11px] font-semibold text-slate-700">Marge 2031</div>
-                    <div id="sim-out-marge" class="text-sm font-extrabold text-[#14532D]">—</div>
-                    <div class="text-[11px] text-slate-700">Aménagé : <span id="sim-out-amenage">0,0 ha</span></div>
+                  <div class="bg-white rounded-lg border border-slate-200 p-2">
+                    <div class="text-[11px] font-semibold text-slate-600">Marge 2031</div>
+                    <div id="sim-out-marge" class="text-sm font-extrabold text-[#0F766E]">—</div>
+                    <div class="text-[11px] text-slate-600">Aménagé : <span id="sim-out-amenage">0,0 ha</span></div>
                   </div>
                 </div>
               </div>
@@ -312,54 +342,50 @@
           </details>
 
           <!-- MODE EXPERT SECTION -->
-          <section class="expert-only hidden space-y-3.5 pt-3 border-t-2 border-slate-300">
+          <section class="expert-only hidden space-y-3.5 pt-3 border-t border-slate-300">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-900">Espace Expert</span>
-              <span class="text-[11px] px-2 py-0.5 rounded bg-slate-900 text-white font-semibold">EPSG:2154 / WGS84</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Espace Expert</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-900 text-white font-semibold">EPSG:2154 / WGS84</span>
             </div>
 
-            <!-- Annual Trajectory Chart -->
-            <div class="rounded-xl border-2 border-slate-300 bg-white p-3.5">
-              <h3 class="text-xs font-bold text-slate-950 mb-1">Évolution année par année (2011–2021)</h3>
-              <p class="text-[11px] text-slate-700 mt-0 mb-2">
-                Ligne rouge = rythme annuel moyen à ne pas dépasser pour tenir -50 %.
+            <div class="ui-card p-3.5">
+              <h3 class="text-xs font-bold text-slate-900 mb-1">Évolution année par année (2011–2021)</h3>
+              <p class="text-[11px] text-slate-600 mt-0 mb-2">
+                Ligne rose = rythme annuel moyen à ne pas dépasser pour tenir -50 %.
               </p>
               <div class="h-48">
                 <canvas id="chart-annual"></canvas>
               </div>
             </div>
 
-            <!-- Local Import -->
-            <div class="rounded-xl border-2 border-slate-300 bg-white p-3.5 space-y-2">
-              <h3 class="text-xs font-bold text-slate-950">Charger vos fichiers (Cerema CSV / Cartofriches GeoJSON)</h3>
-              <label class="inline-flex items-center justify-center w-full gap-2 px-3 py-2 rounded-lg border-2 border-dashed border-slate-500 bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-950 cursor-pointer transition">
+            <div class="ui-card p-3.5 space-y-2">
+              <h3 class="text-xs font-bold text-slate-900">Charger vos fichiers (Cerema CSV / Cartofriches GeoJSON)</h3>
+              <label class="inline-flex items-center justify-center w-full gap-2 px-3 py-2 rounded-lg border border-dashed border-slate-400 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800 cursor-pointer transition">
                 <span>Importer un CSV ou GeoJSON local...</span>
                 <input id="input-import-file" type="file" accept=".csv,.geojson,.json" class="hidden">
               </label>
               <div id="import-feedback" class="text-xs font-medium"></div>
             </div>
 
-            <!-- Exports -->
             <div class="grid grid-cols-3 gap-2">
-              <button id="btn-export-csv" type="button" class="rounded-lg border-2 border-slate-400 bg-white hover:bg-slate-100 px-2 py-2 text-xs font-bold text-slate-950 transition">
+              <button id="btn-export-csv" type="button" class="rounded-lg border border-slate-300 bg-white hover:bg-slate-50 px-2 py-2 text-xs font-semibold text-slate-800 transition">
                 CSV
               </button>
-              <button id="btn-export-geojson" type="button" class="rounded-lg border-2 border-slate-400 bg-white hover:bg-slate-100 px-2 py-2 text-xs font-bold text-slate-950 transition">
+              <button id="btn-export-geojson" type="button" class="rounded-lg border border-slate-300 bg-white hover:bg-slate-50 px-2 py-2 text-xs font-semibold text-slate-800 transition">
                 GeoJSON
               </button>
-              <button id="btn-print-fiche" type="button" class="rounded-lg bg-[#14532D] hover:bg-[#166534] px-2 py-2 text-xs font-bold text-white transition">
+              <button id="btn-print-fiche" type="button" class="rounded-lg bg-[#0F766E] hover:bg-[#115E59] px-2 py-2 text-xs font-semibold text-white transition">
                 Fiche PDF
               </button>
             </div>
 
-            <!-- Regulatory & Source Note -->
-            <div class="rounded-xl bg-slate-100 border border-slate-300 p-3 text-xs text-slate-800 leading-relaxed space-y-1.5">
-              <div class="font-bold text-slate-950">Cadre légal et sources</div>
+            <div class="rounded-xl bg-white border border-slate-200 p-3 text-xs text-slate-700 leading-relaxed space-y-1.5">
+              <div class="font-bold text-slate-900">Cadre légal et sources</div>
               <p class="m-0">
-                <strong>2021–2031 (consommation d'ENAF) :</strong> Loi Climat et Résilience (22 août 2021) &amp; Loi du 20 juillet 2023 (garantie rurale 1 ha). Suivi par les <strong>Fichiers fonciers</strong> (Cerema / DGFiP) et <button type="button" class="glossary-term text-xs" data-glossary="PLU">PLU / SCoT</button>.
+                <strong>2021–2031 (consommation d'ENAF) :</strong> Loi Climat et Résilience (22 août 2021) &amp; Loi du 20 juillet 2023 (garantie rurale 1 ha). Suivi via <strong>Fichiers fonciers</strong> (Cerema / DGFiP) et <button type="button" class="glossary-term text-xs" data-glossary="PLU">PLU / SCoT</button>.
               </p>
               <p class="m-0">
-                <strong>2050 (artificialisation nette) :</strong> suivi via l'<strong>OCS GE</strong> (IGN). Friches : <strong>Cartofriches</strong> (Cerema). Fonds : <strong>IGN Géoplateforme</strong>.
+                <strong>2050 (artificialisation nette) :</strong> suivi via l'<strong>OCS GE</strong> (IGN). Friches : <strong>Cartofriches</strong> (Cerema). Risques : <strong>Géorisques</strong>. Fonds : <strong>IGN Géoplateforme</strong>.
               </p>
             </div>
           </section>
@@ -385,7 +411,7 @@
         </div>
 
         <div id="map-loader" class="absolute inset-0 bg-white/90 z-[600] flex items-center justify-center">
-          <div class="text-sm font-bold text-slate-900 bg-white px-4 py-3 rounded-lg border-2 border-slate-300 shadow-sm">
+          <div class="text-sm font-semibold text-slate-900 bg-white px-4 py-3 rounded-xl border border-slate-300 shadow-sm">
             Chargement de la carte et des 1 266 communes...
           </div>
         </div>

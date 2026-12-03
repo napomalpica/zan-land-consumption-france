@@ -154,14 +154,14 @@ export class MapEngine {
     pane.style.clip = `rect(${nw.y}px, ${clipX}px, ${se.y}px, ${nw.x}px)`;
   }
 
-  // Colorblind-safe, high-contrast sequential palette (white-mint -> teal -> blue -> deep navy)
+  // Modern, colorblind-safe Teal -> Deep Slate-Navy scale (high contrast over grayscale IGN Plan v2)
   getChoroplethColor(val) {
     if (val === null || val === undefined || Number.isNaN(Number(val))) return '#E2E8F0';
-    return val > 50 ? '#1E1B4B' :
-           val > 30 ? '#1D4ED8' :
-           val > 15 ? '#2563EB' :
-           val > 5  ? '#38BDF8' :
-           val > 1  ? '#BAE6FD' : '#F1F5F9';
+    return val > 50 ? '#0F172A' :
+           val > 30 ? '#0F766E' :
+           val > 15 ? '#14B8A6' :
+           val > 5  ? '#5EEAD4' :
+           val > 1  ? '#CCFBF1' : '#F8FAFC';
   }
 
   loadCommunes(features) {
@@ -202,10 +202,10 @@ export class MapEngine {
     L.geoJSON({ type: 'FeatureCollection', features: hotCommunes }, {
       pane: 'contextPane',
       style: {
-        color: '#DC2626',
+        color: '#E11D48',
         weight: 1.8,
-        fillColor: '#EF4444',
-        fillOpacity: 0.30,
+        fillColor: '#F43F5E',
+        fillOpacity: 0.28,
         dashArray: '5 3'
       }
     }).addTo(this.envContextGroup);
@@ -217,14 +217,14 @@ export class MapEngine {
     if (this.currentView === 'budget') {
       return {
         fillColor: this.getChoroplethColor(p.conso_11_21_ha),
-        weight: isSelected ? 3 : 0.7,
-        color: isSelected ? '#F59E0B' : '#475569',
+        weight: isSelected ? 3 : 0.65,
+        color: isSelected ? '#E11D48' : '#475569',
         fillOpacity: isSelected ? 0.92 : 0.78
       };
     }
     return {
       fillColor: 'transparent',
-      weight: isSelected ? 3 : 0.6,
+      weight: isSelected ? 3 : 0.55,
       color: isSelected ? '#FACC15' : 'rgba(15,23,42,0.35)',
       fillOpacity: 0
     };
@@ -236,7 +236,33 @@ export class MapEngine {
     }
   }
 
+  clearEpciHighlight() {
+    if (this.epciLayer) {
+      this.map.removeLayer(this.epciLayer);
+      this.epciLayer = null;
+    }
+  }
+
+  highlightEpci(features) {
+    this.clearEpciHighlight();
+    if (!features || features.length === 0) return;
+    this.epciLayer = L.geoJSON({ type: 'FeatureCollection', features }, {
+      pane: 'selectedOutlinePane',
+      style: {
+        color: '#D97706',
+        weight: 2.2,
+        fillColor: '#F59E0B',
+        fillOpacity: 0.14
+      }
+    }).addTo(this.map);
+    const bounds = this.epciLayer.getBounds();
+    if (bounds.isValid()) {
+      this.map.fitBounds(bounds, { padding: [30, 30], maxZoom: 12 });
+    }
+  }
+
   focusCommune(feature, minZoomForAerial = false) {
+    this.clearEpciHighlight();
     if (this.selectedOutlineLayer) {
       this.map.removeLayer(this.selectedOutlineLayer);
       this.selectedOutlineLayer = null;
@@ -254,7 +280,7 @@ export class MapEngine {
 
     const outlineStyle = this.currentView === 'change' || this.currentView === 'renaturer'
       ? { color: '#FACC15', weight: 3.5, fillOpacity: 0, dashArray: '7 4' }
-      : { color: '#DC2626', weight: 3.5, fillOpacity: 0 };
+      : { color: '#E11D48', weight: 3.5, fillOpacity: 0 };
 
     this.selectedOutlineLayer = L.geoJSON(feature, {
       pane: 'selectedOutlinePane',
@@ -325,7 +351,7 @@ export class MapEngine {
     if (selectedFeature && this.selectedOutlineLayer) {
       const outlineStyle = viewName === 'change' || viewName === 'renaturer'
         ? { color: '#FACC15', weight: 3.5, fillOpacity: 0, dashArray: '7 4' }
-        : { color: '#DC2626', weight: 3.5, fillOpacity: 0 };
+        : { color: '#E11D48', weight: 3.5, fillOpacity: 0 };
       this.selectedOutlineLayer.setStyle(outlineStyle);
     }
 
@@ -362,9 +388,9 @@ export class MapEngine {
       const [lon, lat] = f.geometry.coordinates;
       const p = f.properties;
       const statutLow = (p.statut || '').toLowerCase();
-      const fill = statutLow.includes('avec projet') ? '#15803D'
+      const fill = statutLow.includes('avec projet') ? '#0F766E'
         : statutLow.includes('reconvertie') ? '#0284C7'
-        : '#DC2626';
+        : '#E11D48';
 
       const marker = L.circleMarker([lat, lon], {
         pane: 'markersPane',
@@ -378,7 +404,7 @@ export class MapEngine {
       const surfText = p.surface_ha ? `${formatFr(p.surface_ha, 2)} ha` : 'Surface non précisée';
       marker.bindPopup(`
         <div class="text-xs leading-snug max-w-[230px] text-slate-900">
-          <div class="text-[10px] font-bold uppercase tracking-wide text-emerald-800 mb-0.5">${p.source || 'Cartofriches (Cerema)'}</div>
+          <div class="text-[10px] font-bold uppercase tracking-wide text-teal-800 mb-0.5">${p.source || 'Cartofriches (Cerema)'}</div>
           <div class="font-bold text-slate-950 mb-1">${p.nom}</div>
           <div><strong>Commune :</strong> ${p.commune || p.code_insee}</div>
           <div><strong>Type :</strong> ${p.type || 'Non précisé'}</div>
@@ -396,9 +422,9 @@ export class MapEngine {
       const circle = L.circle(z.coords, {
         pane: 'markersPane',
         radius: Math.max(95, Math.sqrt((z.surface_ha || 1) * 10000 / Math.PI)),
-        color: '#10B981',
+        color: '#0D9488',
         weight: 3,
-        fillColor: '#10B981',
+        fillColor: '#14B8A6',
         fillOpacity: 0.42
       });
       circle.bindPopup(`
@@ -425,28 +451,28 @@ export class MapEngine {
       const div = L.DomUtil.create('div', 'map-legend');
       if (this.currentView === 'budget') {
         const grades = [
-          { label: '0 – 1 ha (très faible)', color: '#F1F5F9' },
-          { label: '1 – 5 ha', color: '#BAE6FD' },
-          { label: '5 – 15 ha', color: '#38BDF8' },
-          { label: '15 – 30 ha', color: '#2563EB' },
-          { label: '30 – 50 ha', color: '#1D4ED8' },
-          { label: '50 ha et + (très élevé)', color: '#1E1B4B' }
+          { label: '0 – 1 ha (très faible)', color: '#F8FAFC' },
+          { label: '1 – 5 ha', color: '#CCFBF1' },
+          { label: '5 – 15 ha', color: '#5EEAD4' },
+          { label: '15 – 30 ha', color: '#14B8A6' },
+          { label: '30 – 50 ha', color: '#0F766E' },
+          { label: '50 ha et + (très élevé)', color: '#0F172A' }
         ];
         div.innerHTML = `<div class="font-bold text-slate-950 mb-1.5">Terres consommées (2011–2021)</div>` +
-          grades.map((g) => `<div class="flex items-center gap-2"><span style="background:${g.color};width:14px;height:14px;display:inline-block;border:1px solid #334155;border-radius:3px;"></span><span>${g.label}</span></div>`).join('');
+          grades.map((g) => `<div class="flex items-center gap-2"><span style="background:${g.color};width:14px;height:14px;display:inline-block;border:1px solid #475569;border-radius:3px;"></span><span>${g.label}</span></div>`).join('');
       } else if (this.currentView === 'change') {
         div.innerHTML = `<div class="font-bold text-slate-950 mb-1">Photo aérienne Avant / Après</div>
-          <div>Glissez la poignée verte au milieu de la carte pour comparer <strong>${this.historicalPeriod}</strong> et aujourd'hui.</div>`;
+          <div>Glissez la poignée au milieu de la carte pour comparer <strong>${this.historicalPeriod}</strong> et aujourd'hui.</div>`;
       } else if (this.currentView === 'friches') {
         div.innerHTML = `<div class="font-bold text-slate-950 mb-1.5">Friches (terrains à réutiliser)</div>
-          <div class="flex items-center gap-2"><span style="background:#15803D;width:12px;height:12px;border-radius:999px;display:inline-block;border:1.5px solid #0F172A;"></span><span>Projet en cours</span></div>
-          <div class="flex items-center gap-2"><span style="background:#DC2626;width:12px;height:12px;border-radius:999px;display:inline-block;border:1.5px solid #0F172A;"></span><span>Terrain disponible / sans projet</span></div>
+          <div class="flex items-center gap-2"><span style="background:#0F766E;width:12px;height:12px;border-radius:999px;display:inline-block;border:1.5px solid #0F172A;"></span><span>Projet en cours</span></div>
+          <div class="flex items-center gap-2"><span style="background:#E11D48;width:12px;height:12px;border-radius:999px;display:inline-block;border:1.5px solid #0F172A;"></span><span>Terrain disponible / sans projet</span></div>
           <div class="flex items-center gap-2"><span style="background:#0284C7;width:12px;height:12px;border-radius:999px;display:inline-block;border:1.5px solid #0F172A;"></span><span>Déjà reconverti</span></div>`;
       } else {
         div.innerHTML = `<div class="font-bold text-slate-950 mb-1">Où remettre de la nature ?</div>
-          <div class="flex items-center gap-2"><span style="background:#10B981;width:12px;height:12px;border-radius:999px;display:inline-block;border:1.5px solid #065F46;"></span><span>Exemples à désimperméabiliser</span></div>` +
+          <div class="flex items-center gap-2"><span style="background:#14B8A6;width:12px;height:12px;border-radius:999px;display:inline-block;border:1.5px solid #0F766E;"></span><span>Exemples à désimperméabiliser</span></div>` +
           (this.envContextEnabled
-            ? `<div class="flex items-center gap-2 mt-1"><span style="background:rgba(239,68,68,0.4);width:12px;height:12px;border:1.5px dashed #DC2626;display:inline-block;"></span><span>Communes très bétonnées (≥ 70 %)</span></div>`
+            ? `<div class="flex items-center gap-2 mt-1"><span style="background:rgba(244,63,94,0.35);width:12px;height:12px;border:1.5px dashed #E11D48;display:inline-block;"></span><span>Communes très bétonnées (≥ 70 %)</span></div>`
             : '');
       }
       return div;

@@ -88,11 +88,11 @@ function renderPilotButtons() {
   container.innerHTML = dataService.pilots.map((pilot) => {
     const active = state.selectedFeature?.properties?.code_insee === pilot.code_insee;
     return `<button type="button" data-pilot="${pilot.code_insee}"
-      class="text-left rounded-lg border-2 px-2.5 py-2 transition ${active
-        ? 'bg-[#14532D] border-[#14532D] text-white'
-        : 'bg-white border-slate-400 hover:border-[#14532D] text-slate-950'}">
+      class="text-left rounded-xl border px-2.5 py-2 transition shadow-2xs ${active
+        ? 'bg-[#0F766E] border-[#0F766E] text-white'
+        : 'bg-white border-slate-300 hover:border-[#0F766E] hover:bg-[#F0FDFA] text-slate-900'}">
       <div class="text-xs font-bold leading-tight">${pilot.nom_commune}</div>
-      <div class="text-[11px] font-medium mt-0.5 ${active ? 'text-emerald-100' : 'text-slate-700'}">${pilot.profil.split(' ')[0]}</div>
+      <div class="text-[11px] font-medium mt-0.5 ${active ? 'text-teal-100' : 'text-slate-600'}">${pilot.profil.split(' ')[0]}</div>
     </button>`;
   }).join('');
 
@@ -127,11 +127,11 @@ function updateViewTabs() {
 function updateModeUI() {
   const isExpert = state.mode === 'expert';
   $('btn-mode-citoyen').className = !isExpert
-    ? 'px-3 py-1.5 text-xs font-bold rounded-md bg-[#14532D] text-white transition'
-    : 'px-3 py-1.5 text-xs font-bold rounded-md text-slate-800 hover:text-slate-950 transition';
+    ? 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#0F766E] text-white transition'
+    : 'px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-700 hover:text-slate-950 transition';
   $('btn-mode-expert').className = isExpert
-    ? 'px-3 py-1.5 text-xs font-bold rounded-md bg-[#0F172A] text-white transition'
-    : 'px-3 py-1.5 text-xs font-bold rounded-md text-slate-800 hover:text-slate-950 transition';
+    ? 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#0F172A] text-white transition'
+    : 'px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-700 hover:text-slate-950 transition';
 
   document.querySelectorAll('.expert-only').forEach((el) => {
     el.classList.toggle('hidden', !isExpert);
@@ -199,11 +199,11 @@ function updateSimulator() {
 
   const badge = $('sim-status-badge');
   if (res.statut === 'depassement') {
-    badge.className = 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-[#DC2626] border border-red-200';
+    badge.className = 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-[#E11D48] border border-rose-300';
   } else if (res.statut === 'vigilance') {
-    badge.className = 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-[#D97706] border border-amber-200';
+    badge.className = 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-[#B45309] border border-amber-300';
   } else {
-    badge.className = 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-[#1B4332] border border-emerald-200';
+    badge.className = 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300';
   }
   badge.textContent = res.statutLabel;
 
@@ -213,14 +213,14 @@ function updateSimulator() {
   if (gaugeFill) {
     gaugeFill.style.width = `${pct}%`;
     gaugeFill.className = res.statut === 'depassement'
-      ? 'h-full bg-[#DC2626] transition-all duration-200'
-      : (res.statut === 'vigilance' ? 'h-full bg-[#D97706] transition-all duration-200' : 'h-full bg-[#1B4332] transition-all duration-200');
+      ? 'h-full bg-[#E11D48] transition-all duration-200'
+      : (res.statut === 'vigilance' ? 'h-full bg-[#D97706] transition-all duration-200' : 'h-full bg-[#0F766E] transition-all duration-200');
   }
   $('gauge-caption').textContent = res.bilanNetProjete > 0
-    ? `Scénario simulé : ${formatFr(res.bilanNetProjete, 2)} ha nets sur ${formatFr(enveloppe, 2)} ha d'enveloppe (${formatFr(res.ratioUtilisation, 0)} %)`
+    ? `Scénario simulé : ${formatFr(res.bilanNetProjete, 2)} ha nets sur ${formatFr(enveloppe, 2)} ha (${formatFr(res.ratioUtilisation, 0)} %)`
     : (p.conso_21_24_ha
       ? `Consommation importée 2021–2024 : ${formatFr(p.conso_21_24_ha, 2)} ha sur ${formatFr(enveloppe, 2)} ha`
-      : `Enveloppe disponible 2021–2031 : ${formatFr(enveloppe, 2)} ha (déplacez les curseurs du simulateur ou importez un suivi Cerema 2021–2024 en Mode Expert)`);
+      : `Marge 2021–2031 : ${formatFr(enveloppe, 2)} ha (testez un scénario dans le simulateur ci-dessous)`);
 }
 
 function renderFrichesList() {
@@ -309,26 +309,86 @@ function renderDiagnostics() {
   $('territory-title').textContent = p.isRegional ? 'Île-de-France' : `${p.nom_commune} (${p.code_dep})`;
   $('territory-sub').textContent = p.isRegional
     ? 'Synthèse des 8 départements franciliens'
-    : `${p.nom_dep} · ${p.epci_nom || 'Commune'}`;
+    : `${p.nom_dep} · ${formatFr(p.pop_2018, 0)} habitants`;
   $('btn-reset-commune').classList.toggle('hidden', p.isRegional);
+
+  // EPCI Governance Card (real aggregation across all communes in the same EPCI)
+  const epciCard = $('epci-card');
+  const epciInfo = !p.isRegional && p.epci_nom ? dataService.getEpciSummary(p.epci_nom) : null;
+  if (epciInfo) {
+    epciCard.classList.remove('hidden');
+    $('epci-name').textContent = `${epciInfo.epciNom} (${epciInfo.nbCommunes} communes)`;
+    $('epci-stats').textContent = `Total EPCI 2011–2021 : ${formatFr(epciInfo.conso1121Ha, 1)} ha → plafond 2031 : ${formatFr(epciInfo.enveloppe2031Ha, 1)} ha`;
+    $('btn-show-epci').onclick = () => {
+      mapEngine.highlightEpci(epciInfo.features);
+    };
+  } else {
+    epciCard.classList.add('hidden');
+  }
 
   // Citizen 15-second sentence
   const summaryBox = $('citizen-summary-text');
   if (pilot) {
     summaryBox.textContent = pilot.resume_citoyen;
   } else if (p.isRegional) {
-    summaryBox.textContent = `Entre 2011 et 2021, l'Île-de-France a consommé ${formatFr(p.conso_11_21_ha, 0)} ha de terres naturelles, agricoles et forestières. Pour respecter la loi ZAN (-50 %), la région dispose d'une enveloppe de référence de ${formatFr(enveloppe, 0)} ha sur 2021–2031.`;
+    summaryBox.textContent = `Entre 2011 et 2021, l'Île-de-France a consommé ${formatFr(p.conso_11_21_ha, 0)} ha de terres naturelles et agricoles. Pour respecter la loi ZAN (-50 %), le plafond indicatif 2021–2031 est de ${formatFr(enveloppe, 0)} ha.`;
   } else if (!hasConso) {
-    summaryBox.textContent = `Contour communal officiel chargé (${formatFr(p.pop_2018, 0)} habitants). Importez un fichier CSV du Cerema dans le Mode Expert pour calculer son budget sol ZAN 2031.`;
+    summaryBox.textContent = `Contour communal officiel chargé (${formatFr(p.pop_2018, 0)} habitants). Importez un fichier CSV du Cerema en mode Expert pour calculer son budget sol ZAN 2031.`;
   } else {
-    summaryBox.textContent = `Entre 2011 et 2021, ${p.nom_commune} a consommé ${formatFr(p.conso_11_21_ha, 2)} ha d'espaces naturels, agricoles ou forestiers (≈ ${formatFr(equiv.terrainsFoot, 1)} terrains de football). Son plafond indicatif 2021–2031 est de ${formatFr(enveloppe, 2)} ha.`;
+    summaryBox.textContent = `Entre 2011 et 2021, ${p.nom_commune} a consommé ${formatFr(p.conso_11_21_ha, 2)} ha de terres naturelles ou agricoles (≈ ${formatFr(equiv.terrainsFoot, 1)} terrains de foot). Plafond indicatif 2021–2031 : ${formatFr(enveloppe, 2)} ha.`;
+  }
+
+  // Population vs. Land Consumption Insight (official Cerema/INSEE pop_var_13_18)
+  const popBadge = $('pop-soil-badge');
+  if (!p.isRegional && hasConso && p.pop_var_13_18 !== null && p.pop_var_13_18 !== undefined) {
+    const pv = Number(p.pop_var_13_18);
+    const conso = Number(p.conso_11_21_ha) || 0;
+    popBadge.classList.remove('hidden');
+    if (pv <= 0 && conso >= 5) {
+      popBadge.className = 'rounded-lg px-2.5 py-2 text-xs font-semibold bg-amber-50 border border-amber-300 text-amber-950';
+      popBadge.textContent = `Population en baisse (${formatFr(pv, 0)} hab. entre 2013 et 2018) malgré ${formatFr(conso, 1)} ha consommés : vigilance sur l'étalement urbain.`;
+    } else if (pv > 0) {
+      popBadge.className = 'rounded-lg px-2.5 py-2 text-xs font-semibold bg-slate-100 border border-slate-200 text-slate-800';
+      popBadge.textContent = `Évolution démographique (2013–2018) : +${formatFr(pv, 0)} habitants sur la commune.`;
+    } else {
+      popBadge.className = 'rounded-lg px-2.5 py-2 text-xs font-semibold bg-slate-100 border border-slate-200 text-slate-800';
+      popBadge.textContent = `Population stable / en légère baisse (${formatFr(pv, 0)} hab., 2013–2018) avec très faible consommation de terres.`;
+    }
+  } else {
+    popBadge.classList.add('hidden');
+  }
+
+  // Live Géorisques Flood Risk lookup for the selected commune
+  const geoBox = $('georisques-box');
+  if (geoBox) {
+    if (p.isRegional) {
+      geoBox.className = 'rounded-lg bg-slate-50 border border-slate-200 p-2.5 text-xs text-slate-700';
+      geoBox.innerHTML = 'Cliquez sur une commune pour consulter en direct son exposition aux risques d\'inondation (<strong>API officielle Géorisques</strong>).';
+    } else {
+      const targetCode = p.code_insee;
+      geoBox.className = 'rounded-lg bg-slate-50 border border-slate-200 p-2.5 text-xs text-slate-600';
+      geoBox.textContent = 'Vérification des risques d\'inondation en cours (API Géorisques)...';
+      dataService.fetchGeorisquesFloodRisks(targetCode).then((risk) => {
+        if (getActiveProps().code_insee !== targetCode) return;
+        if (!risk.available) {
+          geoBox.className = 'rounded-lg bg-slate-50 border border-slate-200 p-2.5 text-xs text-slate-600';
+          geoBox.textContent = 'Service Géorisques momentanément indisponible.';
+        } else if (risk.hasFlood) {
+          geoBox.className = 'rounded-lg bg-amber-50 border border-amber-300 p-2.5 text-xs text-amber-950';
+          geoBox.innerHTML = `<strong>Risque inondation / ruissellement recensé (Géorisques) :</strong> ${risk.floodLabels.join(' · ')}. Désimperméabiliser aide directement à absorber les pluies.`;
+        } else {
+          geoBox.className = 'rounded-lg bg-emerald-50 border border-emerald-200 p-2.5 text-xs text-emerald-950';
+          geoBox.innerHTML = `<strong>Géorisques :</strong> aucun aléa d'inondation majeur déclaré sur cette commune (${risk.totalRisks} risque(s) naturel(s) au total).`;
+        }
+      });
+    }
   }
 
   // Rural guarantee notice (Loi 20 juillet 2023)
   const ruralBox = $('rural-guarantee-box');
   if (!p.isRegional && hasConso && budget.garantieRuraleApplicable) {
     ruralBox.classList.remove('hidden');
-    ruralBox.innerHTML = `<strong>Garantie rurale applicable (Loi n° 2023-630 du 20 juillet 2023) :</strong> le plafond brut à -50 % serait de ${formatFr(budget.brut50Ha, 2)} ha, mais la loi garantit un plancher de <strong>1,00 ha</strong> sur 2021–2031 pour les communes rurales dotées d'un document d'urbanisme.`;
+    ruralBox.innerHTML = `<strong>Garantie rurale applicable (Loi du 20 juillet 2023) :</strong> le calcul à -50 % donnerait ${formatFr(budget.brut50Ha, 2)} ha, mais la loi garantit au minimum <strong>1,00 ha</strong> pour les communes rurales dotées d'un document d'urbanisme.`;
   } else {
     ruralBox.classList.add('hidden');
   }

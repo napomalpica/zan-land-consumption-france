@@ -1,13 +1,16 @@
 :root {
-  --forest: #14532D;
-  --forest-hover: #166534;
-  --forest-soft: #DCFCE7;
+  --brand: #0F766E;
+  --brand-dark: #115E59;
+  --brand-soft: #F0FDFA;
+  --brand-border: #99F6E4;
   --ink: #0F172A;
-  --ink-secondary: #334155;
+  --ink-body: #334155;
   --bg-page: #F8FAFC;
-  --amber: #B45309;
-  --coral: #B91C1C;
+  --amber: #D97706;
+  --rose: #E11D48;
+  --emerald: #059669;
   --border: #CBD5E1;
+  --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 * {
@@ -45,7 +48,7 @@ html, body {
   min-width: 0;
   min-height: 0;
   height: 100%;
-  background: #CBD5E1;
+  background: #E2E8F0;
 }
 
 #map {
@@ -62,11 +65,11 @@ html, body {
 }
 
 .side-panel {
-  width: 420px;
-  max-width: 45vw;
+  width: 430px;
+  max-width: 46vw;
   height: 100%;
-  background: #FFFFFF;
-  border-right: 2px solid var(--border);
+  background: #F8FAFC;
+  border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   z-index: 20;
@@ -77,6 +80,13 @@ html, body {
   flex: 1 1 auto;
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+
+.ui-card {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
 }
 
 @media (max-width: 1023px) {
@@ -96,11 +106,11 @@ html, body {
     bottom: 0;
     width: 100%;
     max-width: 100%;
-    height: 76dvh;
+    height: 78dvh;
     border-right: none;
-    border-top: 2px solid var(--border);
-    border-radius: 18px 18px 0 0;
-    box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.2);
+    border-top: 1px solid var(--border);
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -12px 32px rgba(15, 23, 42, 0.18);
     transform: translateY(calc(100% - 108px));
   }
   .side-panel.sheet-open {
@@ -120,9 +130,9 @@ html, body {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 4px;
+  width: 3px;
   background: #FFFFFF;
-  box-shadow: 0 0 12px rgba(15, 23, 42, 0.7);
+  box-shadow: 0 0 12px rgba(15, 23, 42, 0.65);
   transform: translateX(-50%);
   pointer-events: auto;
   cursor: ew-resize;
@@ -136,10 +146,10 @@ html, body {
   width: 46px;
   height: 46px;
   border-radius: 9999px;
-  background: var(--forest);
+  background: var(--brand);
   color: #FFFFFF;
   border: 3px solid #FFFFFF;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.45);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -153,45 +163,48 @@ html, body {
   top: 14px;
   padding: 6px 12px;
   border-radius: 9999px;
-  background: #0F172A;
+  background: rgba(15, 23, 42, 0.9);
   color: #FFFFFF;
-  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.55);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   pointer-events: none;
+  backdrop-filter: blur(6px);
 }
 
 .swipe-pill-left { left: 56px; }
 .swipe-pill-right { right: 14px; }
 
-/* High-contrast map legend */
+/* Modern floating map legend */
 .map-legend {
-  background: #FFFFFF;
-  border: 2px solid #334155;
-  border-radius: 10px;
-  padding: 10px 12px;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
-  font-size: 12px;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(6px);
+  border: 1px solid #94A3B8;
+  border-radius: 12px;
+  padding: 10px 13px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+  font-size: 11.5px;
   color: #0F172A;
   line-height: 1.5;
-  max-width: 260px;
+  max-width: 265px;
 }
 
-/* Glossary term with strong contrast */
+/* Glossary term with modern teal highlight */
 .glossary-term {
   display: inline;
-  border-bottom: 2px dotted var(--forest);
-  color: var(--forest);
-  font-weight: 700;
+  border-bottom: 1.5px dashed var(--brand);
+  color: var(--brand-dark);
+  font-weight: 600;
   cursor: help;
-  padding: 0 2px;
-  background: #ECFDF5;
-  border-radius: 3px;
+  padding: 0 3px;
+  background: var(--brand-soft);
+  border-radius: 4px;
+  transition: all 0.12s ease;
 }
 
 .glossary-term:hover,
 .glossary-term:focus {
-  background: var(--forest);
+  background: var(--brand);
   color: #FFFFFF;
   outline: none;
 }
@@ -201,38 +214,40 @@ html, body {
   z-index: 1200;
   max-width: 320px;
   background: #0F172A;
-  color: #FFFFFF;
-  border: 1.5px solid #475569;
-  border-radius: 10px;
+  color: #F8FAFC;
+  border: 1px solid #334155;
+  border-radius: 12px;
   padding: 12px 14px;
   font-size: 12.5px;
   line-height: 1.5;
-  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.38);
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.35);
   pointer-events: auto;
 }
 
-/* 4 Guided Tabs — high contrast */
+/* 4 Guided Tabs — modern clean pills */
 .view-tab {
-  border: 1.5px solid #94A3B8;
+  border: 1px solid #CBD5E1;
   background: #FFFFFF;
-  color: #0F172A;
+  color: #1E293B;
+  box-shadow: var(--card-shadow);
   transition: all 0.15s ease;
 }
 
 .view-tab:hover {
-  border-color: var(--forest);
-  background: #F0FDF4;
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-dark);
 }
 
 .view-tab.active {
-  background: var(--forest);
-  border-color: var(--forest);
+  background: var(--brand);
+  border-color: var(--brand);
   color: #FFFFFF;
-  box-shadow: 0 2px 8px rgba(20, 83, 45, 0.3);
+  box-shadow: 0 3px 10px rgba(15, 118, 110, 0.28);
 }
 
 input[type="range"].zan-slider {
-  accent-color: var(--forest);
+  accent-color: var(--brand);
   height: 6px;
 }
 

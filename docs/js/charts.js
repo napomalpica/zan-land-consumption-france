@@ -34,7 +34,7 @@ export function renderUsageChart(canvasId, { habitatHa, activiteHa, mixteHa }) {
       labels: ['Logement (Habitat)', 'Zones d\'activités', 'Mixte / Infrastructures'],
       datasets: [{
         data: total > 0 ? values : [1],
-        backgroundColor: total > 0 ? ['#1B4332', '#D97706', '#64748B'] : ['#E2E8F0'],
+        backgroundColor: total > 0 ? ['#0F766E', '#D97706', '#64748B'] : ['#E2E8F0'],
         borderWidth: 2,
         borderColor: '#FFFFFF'
       }]
@@ -46,7 +46,7 @@ export function renderUsageChart(canvasId, { habitatHa, activiteHa, mixteHa }) {
       plugins: {
         legend: {
           position: 'bottom',
-          labels: { boxWidth: 11, font: { size: 11, family: 'Inter' }, color: '#334155', padding: 10 }
+          labels: { boxWidth: 11, font: { size: 11, family: 'Inter' }, color: '#1E293B', padding: 10 }
         },
         tooltip: {
           enabled: total > 0,
@@ -79,7 +79,7 @@ export function renderComparatorChart(canvasId, { communeNom, communeHa, depNom,
       datasets: [{
         label: 'Consommation ENAF 2011–2021 (ha)',
         data: [communeHa, depMoyHa, typoMoyHa],
-        backgroundColor: ['#1B4332', '#64748B', '#D97706'],
+        backgroundColor: ['#0F766E', '#475569', '#D97706'],
         borderRadius: 6,
         barThickness: 24
       }]
@@ -100,12 +100,12 @@ export function renderComparatorChart(canvasId, { communeNom, communeHa, depNom,
         x: {
           beginAtZero: true,
           grid: { color: '#F1F5F9' },
-          ticks: { font: { size: 10.5 }, color: '#475569' },
-          title: { display: true, text: 'Hectares consommés (2011–2021)', font: { size: 10.5, weight: '600' }, color: '#475569' }
+          ticks: { font: { size: 10.5 }, color: '#334155' },
+          title: { display: true, text: 'Hectares consommés (2011–2021)', font: { size: 10.5, weight: '600' }, color: '#334155' }
         },
         y: {
           grid: { display: false },
-          ticks: { font: { size: 11, weight: '500' }, color: '#1E293B' }
+          ticks: { font: { size: 11, weight: '600' }, color: '#0F172A' }
         }
       }
     }
@@ -131,7 +131,7 @@ export function renderAnnualTrajectoryChart(canvasId, { annHab = [], annAct = []
         {
           label: 'Habitat',
           data: hab,
-          backgroundColor: '#1B4332',
+          backgroundColor: '#0F766E',
           stack: 'conso'
         },
         {
@@ -150,8 +150,8 @@ export function renderAnnualTrajectoryChart(canvasId, { annHab = [], annAct = []
           type: 'line',
           label: `Rythme cible ZAN (${formatFr(rythmeCibleAnnuel, 2)} ha/an)`,
           data: Array(10).fill(rythmeCibleAnnuel),
-          borderColor: '#DC2626',
-          borderWidth: 2,
+          borderColor: '#E11D48',
+          borderWidth: 2.2,
           borderDash: [5, 4],
           pointRadius: 0,
           fill: false
