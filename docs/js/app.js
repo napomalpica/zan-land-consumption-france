@@ -1,7 +1,8 @@
 /**
- * Contrôleur principal de l'Observatoire citoyen & technique du ZAN (Île-de-France).
- * 100 % en français — Mode Citoyen / Mode Expert, 4 vues guidées, simulateur temps réel,
- * import local Cerema/Cartofriches et fiche commune imprimable 1 page.
+ * Contrôleur principal de l'Observatoire ZAN (Île-de-France).
+ * Gère les deux échelles de lecture dès l'accueil :
+ *  - Par commune (1 266 communes)
+ *  - Par intercommunalité — EPCI (52 EPCI, filtrables par type : Métropole, CU, CA, CC)
  */
 
 import { DataService } from './dataService.js';
@@ -21,15 +22,14 @@ import {
 } from './charts.js';
 
 const state = {
-  mode: 'citoyen',        // 'citoyen' | 'expert'
-  view: 'budget',         // 'change' | 'budget' | 'friches' | 'renaturer'
-  selectedFeature: null,  // GeoJSON Feature (or null for regional IDF view)
+  scale: 'commune',          // 'commune' | 'epci'
+  epciType: 'ALL',           // 'ALL' | 'Métropole' | 'Communauté urbaine' | ...
+  mode: 'citoyen',           // 'citoyen' | 'expert'
+  view: 'budget',            // 'change' | 'budget' | 'friches' | 'renaturer'
+  selectedFeature: null,     // GeoJSON Feature (commune)
+  selectedEpciFeature: null, // GeoJSON Feature (EPCI)
   envContext: false,
-  sim: {
-    enaf: 0,
-    friche: 0,
-    renat: 0
-  }
+  sim: { enaf: 0, friche: 0, renat: 0 }
 };
 
 const dataService = new DataService();
@@ -40,14 +40,41 @@ function $(id) {
   return document.getElementById(id);
 }
 
+function getActiveFeature() {
+  return state.scale === 'epci' ? state.selectedEpciFeature : state.selectedFeature;
+}
+
 function getActiveProps() {
-  return state.selectedFeature
-    ? state.selectedFeature.properties
-    : dataService.getRegionalSummary();
+  if (state.scale === 'epci' && state.selectedEpciFeature) {
+    const p = state.selectedEpciFeature.properties;
+    return {
+      ...p,
+      isEpci: true,
+      isRegional: false,
+      code_insee: p.epci_nom,
+      nom_commune: p.epci_nom,
+      nom_dep: `Département(s) ${p.deps}`,
+      typologie: 'periurbaine'
+    };
+  }
+  if (state.scale === 'commune' && state.selectedFeature) {
+    return { ...state.selectedFeature.properties, isEpci: false, isRegional: false };
+  }
+  return { ...dataService.getRegionalSummary(), isEpci: false };
+}
+
+function getActiveFriches() {
+  if (state.scale === 'epci' && state.selectedEpciFeature) {
+    return dataService.getFrichesForEpci(state.selectedEpciFeature.properties.epci_nom);
+  }
+  if (state.scale === 'commune' && state.selectedFeature) {
+    return dataService.getFrichesForCommune(state.selectedFeature.properties.code_insee);
+  }
+  return dataService.friches;
 }
 
 function getActiveRenatZones() {
-  if (state.selectedFeature) {
+  if (state.scale === 'commune' && state.selectedFeature) {
     const pilot = dataService.getPilot(state.selectedFeature.properties.code_insee);
     return pilot ? (pilot.renaturation_demo_zones || []) : [];
   }
@@ -61,32 +88,45 @@ function updateSourceBanner() {
 
   const p = getActiveProps();
   if (p.isExternal) {
-    banner.className = 'bg-amber-50 border-b border-amber-200 px-4 py-1.5 text-[11.5px] text-amber-900 flex flex-wrap items-center justify-between gap-2';
-    txt.innerHTML = `<strong>Commune hors jeu préchargé Île-de-France :</strong> contour officiel IGN chargé en direct. Importez un CSV Cerema en <em>Mode Expert</em> pour afficher ses indicateurs ENAF.`;
+    banner.className = 'bg-amber-50 border-b border-amber-200 px-4 py-1.5 text-xs text-amber-950 flex flex-wrap items-center justify-between gap-2 shrink-0';
+    txt.innerHTML = `<strong>Commune hors Île-de-France :</strong> contour officiel IGN chargé en direct. Importez un CSV Cerema en mode <em>Expert</em> pour ses chiffres ENAF.`;
     return;
   }
 
   if (dataService.sourceStatus.type === 'imported') {
-    banner.className = 'bg-emerald-50 border-b border-emerald-200 px-4 py-1.5 text-[11.5px] text-emerald-950 flex flex-wrap items-center justify-between gap-2';
+    banner.className = 'bg-emerald-50 border-b border-emerald-200 px-4 py-1.5 text-xs text-emerald-950 flex flex-wrap items-center justify-between gap-2 shrink-0';
     txt.innerHTML = `<strong>Données importées localement :</strong> ${dataService.sourceStatus.label}`;
     return;
   }
 
   if (state.view === 'renaturer') {
-    banner.className = 'bg-amber-50 border-b border-amber-200 px-4 py-1.5 text-[11.5px] text-amber-900 flex flex-wrap items-center justify-between gap-2';
-    txt.innerHTML = `<strong>Transparence :</strong> indicateurs communaux officiels (Cerema / OCS GE) · les sites de désimperméabilisation affichés sur les 3 communes pilotes sont des <strong>exemples démonstratifs</strong>.`;
+    banner.className = 'bg-amber-50 border-b border-amber-200 px-4 py-1.5 text-xs text-amber-950 flex flex-wrap items-center justify-between gap-2 shrink-0';
+    txt.innerHTML = `<strong>Transparence :</strong> chiffres Cerema / OCS GE / Géorisques officiels · zones vertes de désimperméabilisation = <strong>exemples démonstratifs</strong>.`;
     return;
   }
 
-  banner.className = 'bg-slate-100/90 border-b border-slate-200 px-4 py-1.5 text-[11.5px] text-slate-700 flex flex-wrap items-center justify-between gap-2';
-  txt.innerHTML = `<strong>Sources officielles chargées :</strong> Cerema (consommation d'ENAF 2011–2021), OCS GE (2021) et Cartofriches (1 002 sites en Île-de-France) · IGN Géoplateforme.`;
+  banner.className = 'bg-slate-100 border-b border-slate-200 px-4 py-1.5 text-xs text-slate-700 flex flex-wrap items-center justify-between gap-2 shrink-0';
+  txt.innerHTML = `<strong>Sources officielles :</strong> Cerema (2011–2021), OCS GE (2021), Cartofriches (1 002 sites) &amp; Géorisques · IGN Géoplateforme.`;
+}
+
+function populateEpciDropdown() {
+  const select = $('epci-item-select');
+  if (!select) return;
+  const list = dataService.getEpcisByType(state.epciType);
+  const currentVal = state.selectedEpciFeature?.properties?.epci_nom || '';
+  select.innerHTML = `<option value="">— Tous les EPCI affichés (${list.length}) —</option>` +
+    list.map((f) => {
+      const p = f.properties;
+      const sel = p.epci_nom === currentVal ? 'selected' : '';
+      return `<option value="${p.epci_nom.replace(/"/g, '&quot;')}" ${sel}>${p.epci_nom} (${p.nb_communes} com.)</option>`;
+    }).join('');
 }
 
 function renderPilotButtons() {
   const container = $('pilot-buttons');
   if (!container) return;
   container.innerHTML = dataService.pilots.map((pilot) => {
-    const active = state.selectedFeature?.properties?.code_insee === pilot.code_insee;
+    const active = state.scale === 'commune' && state.selectedFeature?.properties?.code_insee === pilot.code_insee;
     return `<button type="button" data-pilot="${pilot.code_insee}"
       class="text-left rounded-xl border px-2.5 py-2 transition shadow-2xs ${active
         ? 'bg-[#0F766E] border-[#0F766E] text-white'
@@ -99,9 +139,36 @@ function renderPilotButtons() {
   container.querySelectorAll('[data-pilot]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const feat = dataService.getCommune(btn.dataset.pilot);
-      if (feat) selectCommune(feat);
+      if (feat) {
+        if (state.scale !== 'commune') switchScale('commune', false);
+        selectCommune(feat);
+      }
     });
   });
+}
+
+function switchScale(newScale, resetFocus = true) {
+  state.scale = newScale;
+  $('scale-select').value = newScale;
+  $('epci-selector-wrap').classList.toggle('hidden', newScale !== 'epci');
+  $('pilots-section').classList.toggle('hidden', newScale === 'epci');
+
+  if (newScale === 'epci') {
+    state.selectedFeature = null;
+    if (resetFocus) state.selectedEpciFeature = null;
+    const filtered = dataService.getEpcisByType(state.epciType);
+    populateEpciDropdown();
+    mapEngine.setScaleMode('epci', filtered);
+    if (resetFocus) mapEngine.fitAll();
+  } else {
+    state.selectedEpciFeature = null;
+    if (resetFocus) state.selectedFeature = null;
+    mapEngine.setScaleMode('commune');
+    if (resetFocus) mapEngine.fitAll();
+  }
+
+  updateViewTabs();
+  renderDiagnostics();
 }
 
 function updateViewTabs() {
@@ -117,8 +184,9 @@ function updateViewTabs() {
   });
 
   mapEngine.setView(state.view, {
-    selectedFeature: state.selectedFeature,
-    friches: dataService.friches,
+    activeFeature: getActiveFeature(),
+    isEpci: state.scale === 'epci' && Boolean(state.selectedEpciFeature),
+    friches: getActiveFriches(),
     renatZones: getActiveRenatZones()
   });
   updateSourceBanner();
@@ -142,25 +210,24 @@ function updateModeUI() {
   if (chartsDetails) chartsDetails.open = isExpert;
   if (simDetails && isExpert) simDetails.open = true;
 
-  if (isExpert) {
-    renderExpertCharts();
-  }
+  if (isExpert) renderExpertCharts();
 }
 
 function renderExpertCharts() {
   const p = getActiveProps();
   const budget = computeZanBudget(p.conso_11_21_ha, p.typologie);
+  const env = (p.isRegional || p.isEpci) ? p.budget_zan_21_31_ha : budget.enveloppe2031Ha;
   renderAnnualTrajectoryChart('chart-annual', {
     annHab: p.ann_hab || [],
     annAct: p.ann_act || [],
     annTot: p.ann_tot || [],
-    enveloppe2031Ha: p.isRegional ? p.budget_zan_21_31_ha : budget.enveloppe2031Ha
+    enveloppe2031Ha: env || 0
   });
 }
 
 function configureSimulatorRanges(enveloppeHa) {
-  const maxSlider = Math.max(5, Math.min(120, Math.ceil(enveloppeHa * 1.6)));
-  const step = maxSlider <= 10 ? 0.1 : (maxSlider <= 30 ? 0.5 : 1);
+  const maxSlider = Math.max(5, Math.min(400, Math.ceil(enveloppeHa * 1.5)));
+  const step = maxSlider <= 10 ? 0.1 : (maxSlider <= 40 ? 0.5 : (maxSlider <= 150 ? 2 : 5));
 
   ['sim-enaf', 'sim-friche', 'sim-renat'].forEach((id) => {
     const el = $(id);
@@ -177,7 +244,7 @@ function updateSimulator() {
   const p = getActiveProps();
   const hasConso = p.conso_11_21_ha !== null && p.conso_11_21_ha !== undefined;
   const budget = computeZanBudget(p.conso_11_21_ha, p.typologie);
-  const enveloppe = p.isRegional ? p.budget_zan_21_31_ha : (hasConso ? budget.enveloppe2031Ha : 0);
+  const enveloppe = (p.isRegional || p.isEpci) ? p.budget_zan_21_31_ha : (hasConso ? budget.enveloppe2031Ha : 0);
   const realisee = Number(p.conso_21_24_ha) || 0;
 
   $('sim-enaf-val').textContent = `${formatFr(state.sim.enaf, 1)} ha`;
@@ -207,7 +274,6 @@ function updateSimulator() {
   }
   badge.textContent = res.statutLabel;
 
-  // Live update of the countdown gauge bar with simulated projection
   const gaugeFill = $('gauge-fill');
   const pct = enveloppe > 0 ? Math.min(100, (res.bilanNetProjete / enveloppe) * 100) : 0;
   if (gaugeFill) {
@@ -228,18 +294,16 @@ function renderFrichesList() {
   const summary = $('friches-summary');
   if (!container || !summary) return;
 
-  const list = state.selectedFeature
-    ? dataService.getFrichesForCommune(state.selectedFeature.properties.code_insee)
-    : dataService.friches;
-
+  const list = getActiveFriches();
   const totalSurf = list.reduce((s, f) => s + (Number(f.properties.surface_ha) || 0), 0);
-  const scope = state.selectedFeature ? state.selectedFeature.properties.nom_commune : 'Île-de-France';
+  const p = getActiveProps();
+  const scope = p.nom_commune;
 
   summary.innerHTML = `<strong>${formatFr(list.length, 0)} friches</strong> référencées dans <em>Cartofriches</em> (Cerema) sur <strong>${scope}</strong>` +
     (totalSurf > 0 ? ` — surface foncière renseignée : <strong>${formatFr(totalSurf, 1)} ha</strong>.` : '.');
 
   if (list.length === 0) {
-    container.innerHTML = `<div class="p-3 text-xs text-slate-500">Aucune friche recensée dans Cartofriches sur cette commune. Cliquez sur une commune voisine ou réinitialisez la vue régionale.</div>`;
+    container.innerHTML = `<div class="p-3 text-xs text-slate-600">Aucune friche recensée dans Cartofriches sur ce périmètre.</div>`;
     return;
   }
 
@@ -248,14 +312,14 @@ function renderFrichesList() {
     .slice(0, 12);
 
   container.innerHTML = topItems.map((f) => {
-    const p = f.properties;
+    const fp = f.properties;
     const [lon, lat] = f.geometry.coordinates;
     return `<button type="button" data-fly="${lat},${lon}" class="w-full text-left px-3 py-2.5 hover:bg-slate-50 transition flex items-start justify-between gap-2">
       <div class="min-w-0">
-        <div class="text-xs font-semibold text-slate-800 truncate">${p.nom}</div>
-        <div class="text-[11px] text-slate-500 truncate">${p.type} · ${p.statut}</div>
+        <div class="text-xs font-semibold text-slate-900 truncate">${fp.nom}</div>
+        <div class="text-[11px] text-slate-600 truncate">${fp.commune ? `${fp.commune} · ` : ''}${fp.type} · ${fp.statut}</div>
       </div>
-      <span class="text-[11px] font-semibold text-[#1B4332] shrink-0">${p.surface_ha ? `${formatFr(p.surface_ha, 2)} ha` : 'NC'}</span>
+      <span class="text-[11px] font-bold text-[#0F766E] shrink-0">${fp.surface_ha ? `${formatFr(fp.surface_ha, 2)} ha` : 'NC'}</span>
     </button>`;
   }).join('');
 
@@ -272,17 +336,17 @@ function renderRenaturationList() {
   if (!container) return;
   const zones = getActiveRenatZones();
   if (zones.length === 0) {
-    container.innerHTML = `<div class="p-3 text-xs text-slate-500">Sélectionnez l'une des 3 communes pilotes (Saint-Denis, Gonesse ou Châteaufort) pour visualiser des exemples démonstratifs de zones à désimperméabiliser, ou activez ci-dessous la couche de vigilance environnementale.</div>`;
+    container.innerHTML = `<div class="p-3 text-xs text-slate-600">Sélectionnez une commune pilote (Saint-Denis, Gonesse ou Châteaufort) pour voir des exemples démonstratifs à désimperméabiliser.</div>`;
     return;
   }
 
   container.innerHTML = zones.map((z) => `
     <button type="button" data-fly="${z.coords[0]},${z.coords[1]}" class="w-full text-left px-3 py-2.5 hover:bg-slate-50 transition">
       <div class="flex items-center justify-between gap-2">
-        <span class="text-xs font-semibold text-slate-800">${z.nom}</span>
-        <span class="text-[11px] font-semibold text-teal-800 shrink-0">${formatFr(z.surface_ha, 1)} ha</span>
+        <span class="text-xs font-semibold text-slate-900">${z.nom}</span>
+        <span class="text-[11px] font-bold text-[#0F766E] shrink-0">${formatFr(z.surface_ha, 1)} ha</span>
       </div>
-      <div class="text-[11px] text-slate-500 mt-0.5">${z.type} — ${z.note}</div>
+      <div class="text-[11px] text-slate-600 mt-0.5">${z.type} — ${z.note}</div>
     </button>
   `).join('');
 
@@ -296,39 +360,59 @@ function renderRenaturationList() {
 
 function renderDiagnostics() {
   const p = getActiveProps();
-  const pilot = state.selectedFeature ? dataService.getPilot(p.code_insee) : null;
+  const pilot = (!p.isEpci && state.selectedFeature) ? dataService.getPilot(p.code_insee) : null;
   const hasConso = p.conso_11_21_ha !== null && p.conso_11_21_ha !== undefined;
   const budget = computeZanBudget(p.conso_11_21_ha, p.typologie);
-  const enveloppe = p.isRegional ? p.budget_zan_21_31_ha : (hasConso ? budget.enveloppe2031Ha : null);
+  const enveloppe = (p.isRegional || p.isEpci) ? p.budget_zan_21_31_ha : (hasConso ? budget.enveloppe2031Ha : null);
   const equiv = computeTangibleEquivalences(p.conso_11_21_ha || 0, p.pop_2018 || 0);
 
-  // Header of side panel
-  $('territory-badge').textContent = p.isRegional
-    ? 'Vue régionale · 1 266 communes'
-    : `${typologyLabel(p.typologie)} · INSEE ${p.code_insee}`;
-  $('territory-title').textContent = p.isRegional ? 'Île-de-France' : `${p.nom_commune} (${p.code_dep})`;
-  $('territory-sub').textContent = p.isRegional
-    ? 'Synthèse des 8 départements franciliens'
-    : `${p.nom_dep} · ${formatFr(p.pop_2018, 0)} habitants`;
-  $('btn-reset-commune').classList.toggle('hidden', p.isRegional);
+  // Header
+  if (p.isEpci) {
+    $('territory-badge').textContent = `${p.epci_type} · ${p.nb_communes} communes`;
+    $('territory-title').textContent = p.epci_nom;
+    $('territory-sub').textContent = `${p.nom_dep} · ${formatFr(p.pop_2018, 0)} habitants`;
+    $('btn-reset-commune').classList.remove('hidden');
+  } else if (p.isRegional) {
+    $('territory-badge').textContent = state.scale === 'epci'
+      ? `Vue régionale · ${dataService.getEpcisByType(state.epciType).length} EPCI affichés`
+      : 'Vue régionale · 1 266 communes';
+    $('territory-title').textContent = 'Île-de-France';
+    $('territory-sub').textContent = state.scale === 'epci'
+      ? 'Cliquez sur un EPCI sur la carte ou choisissez-le ci-dessus'
+      : 'Cliquez sur une commune sur la carte';
+    $('btn-reset-commune').classList.add('hidden');
+  } else {
+    $('territory-badge').textContent = `${typologyLabel(p.typologie)} · INSEE ${p.code_insee}`;
+    $('territory-title').textContent = `${p.nom_commune} (${p.code_dep})`;
+    $('territory-sub').textContent = `${p.nom_dep} · ${formatFr(p.pop_2018, 0)} habitants`;
+    $('btn-reset-commune').classList.remove('hidden');
+  }
 
-  // EPCI Governance Card (real aggregation across all communes in the same EPCI)
+  // EPCI shortcut card when viewing a single commune
   const epciCard = $('epci-card');
-  const epciInfo = !p.isRegional && p.epci_nom ? dataService.getEpciSummary(p.epci_nom) : null;
+  const epciInfo = (!p.isRegional && !p.isEpci && p.epci_nom) ? dataService.getEpciSummary(p.epci_nom) : null;
   if (epciInfo) {
     epciCard.classList.remove('hidden');
     $('epci-name').textContent = `${epciInfo.epciNom} (${epciInfo.nbCommunes} communes)`;
     $('epci-stats').textContent = `Total EPCI 2011–2021 : ${formatFr(epciInfo.conso1121Ha, 1)} ha → plafond 2031 : ${formatFr(epciInfo.enveloppe2031Ha, 1)} ha`;
     $('btn-show-epci').onclick = () => {
-      mapEngine.highlightEpci(epciInfo.features);
+      const epciFeat = dataService.getEpciFeature(epciInfo.epciNom);
+      if (epciFeat) {
+        state.epciType = 'ALL';
+        $('epci-type-select').value = 'ALL';
+        switchScale('epci', false);
+        selectEpci(epciFeat);
+      }
     };
   } else {
     epciCard.classList.add('hidden');
   }
 
-  // Citizen 15-second sentence
+  // Plain summary
   const summaryBox = $('citizen-summary-text');
-  if (pilot) {
+  if (p.isEpci) {
+    summaryBox.textContent = `Cette ${p.epci_type.toLowerCase()} regroupe ${p.nb_communes} communes qui ont consommé ensemble ${formatFr(p.conso_11_21_ha, 1)} ha de terres naturelles et agricoles entre 2011 et 2021 (≈ ${formatFr(equiv.terrainsFoot, 0)} terrains de foot). Enveloppe partagée 2021–2031 (-50 %) : ${formatFr(enveloppe, 1)} ha.`;
+  } else if (pilot) {
     summaryBox.textContent = pilot.resume_citoyen;
   } else if (p.isRegional) {
     summaryBox.textContent = `Entre 2011 et 2021, l'Île-de-France a consommé ${formatFr(p.conso_11_21_ha, 0)} ha de terres naturelles et agricoles. Pour respecter la loi ZAN (-50 %), le plafond indicatif 2021–2031 est de ${formatFr(enveloppe, 0)} ha.`;
@@ -338,7 +422,7 @@ function renderDiagnostics() {
     summaryBox.textContent = `Entre 2011 et 2021, ${p.nom_commune} a consommé ${formatFr(p.conso_11_21_ha, 2)} ha de terres naturelles ou agricoles (≈ ${formatFr(equiv.terrainsFoot, 1)} terrains de foot). Plafond indicatif 2021–2031 : ${formatFr(enveloppe, 2)} ha.`;
   }
 
-  // Population vs. Land Consumption Insight (official Cerema/INSEE pop_var_13_18)
+  // Population vs Soil badge
   const popBadge = $('pop-soil-badge');
   if (!p.isRegional && hasConso && p.pop_var_13_18 !== null && p.pop_var_13_18 !== undefined) {
     const pv = Number(p.pop_var_13_18);
@@ -349,21 +433,21 @@ function renderDiagnostics() {
       popBadge.textContent = `Population en baisse (${formatFr(pv, 0)} hab. entre 2013 et 2018) malgré ${formatFr(conso, 1)} ha consommés : vigilance sur l'étalement urbain.`;
     } else if (pv > 0) {
       popBadge.className = 'rounded-lg px-2.5 py-2 text-xs font-semibold bg-slate-100 border border-slate-200 text-slate-800';
-      popBadge.textContent = `Évolution démographique (2013–2018) : +${formatFr(pv, 0)} habitants sur la commune.`;
+      popBadge.textContent = `Évolution démographique (2013–2018) : +${formatFr(pv, 0)} habitants sur le périmètre.`;
     } else {
       popBadge.className = 'rounded-lg px-2.5 py-2 text-xs font-semibold bg-slate-100 border border-slate-200 text-slate-800';
-      popBadge.textContent = `Population stable / en légère baisse (${formatFr(pv, 0)} hab., 2013–2018) avec très faible consommation de terres.`;
+      popBadge.textContent = `Population stable / en légère baisse (${formatFr(pv, 0)} hab., 2013–2018) avec faible consommation de terres.`;
     }
   } else {
     popBadge.classList.add('hidden');
   }
 
-  // Live Géorisques Flood Risk lookup for the selected commune
+  // Live Géorisques Flood Risk (for communes)
   const geoBox = $('georisques-box');
   if (geoBox) {
-    if (p.isRegional) {
+    if (p.isRegional || p.isEpci) {
       geoBox.className = 'rounded-lg bg-slate-50 border border-slate-200 p-2.5 text-xs text-slate-700';
-      geoBox.innerHTML = 'Cliquez sur une commune pour consulter en direct son exposition aux risques d\'inondation (<strong>API officielle Géorisques</strong>).';
+      geoBox.innerHTML = 'Passez en vue <strong>Par commune</strong> et cliquez sur une commune pour consulter en direct son risque d\'inondation officiel (<strong>API Géorisques</strong>).';
     } else {
       const targetCode = p.code_insee;
       geoBox.className = 'rounded-lg bg-slate-50 border border-slate-200 p-2.5 text-xs text-slate-600';
@@ -384,26 +468,26 @@ function renderDiagnostics() {
     }
   }
 
-  // Rural guarantee notice (Loi 20 juillet 2023)
+  // Rural guarantee (only for individual rural communes)
   const ruralBox = $('rural-guarantee-box');
-  if (!p.isRegional && hasConso && budget.garantieRuraleApplicable) {
+  if (!p.isRegional && !p.isEpci && hasConso && budget.garantieRuraleApplicable) {
     ruralBox.classList.remove('hidden');
     ruralBox.innerHTML = `<strong>Garantie rurale applicable (Loi du 20 juillet 2023) :</strong> le calcul à -50 % donnerait ${formatFr(budget.brut50Ha, 2)} ha, mais la loi garantit au minimum <strong>1,00 ha</strong> pour les communes rurales dotées d'un document d'urbanisme.`;
   } else {
     ruralBox.classList.add('hidden');
   }
 
-  // 3 Key KPIs
-  $('kpi-ref').textContent = hasConso ? `${formatFr(p.conso_11_21_ha, 2)} ha` : 'Non chargé';
-  $('kpi-budget').textContent = enveloppe !== null ? `${formatFr(enveloppe, 2)} ha` : 'Non chargé';
-  $('kpi-budget-note').textContent = (!p.isRegional && budget.garantieRuraleApplicable)
+  // 3 KPIs
+  $('kpi-ref').textContent = hasConso ? `${formatFr(p.conso_11_21_ha, p.isEpci || p.isRegional ? 1 : 2)} ha` : 'Non chargé';
+  $('kpi-budget').textContent = enveloppe !== null ? `${formatFr(enveloppe, p.isEpci || p.isRegional ? 1 : 2)} ha` : 'Non chargé';
+  $('kpi-budget-note').textContent = (!p.isRegional && !p.isEpci && budget.garantieRuraleApplicable)
     ? 'Inclut la garantie rurale (1 ha min.)'
     : 'Plafond -50 % vs. 2011–2021';
   $('kpi-artif').textContent = p.artif_ocsge_2021_pct !== null && p.artif_ocsge_2021_pct !== undefined
     ? `${formatFr(p.artif_ocsge_2021_pct, 1)} %`
     : 'NC';
 
-  // Tangible equivalences
+  // Equivalences
   $('eq-foot').textContent = hasConso ? `${formatFr(equiv.terrainsFoot, 1)}` : '—';
   $('eq-m2hab').textContent = hasConso && equiv.m2ParHabitant !== null ? `${formatFr(equiv.m2ParHabitant, 1)} m²` : '—';
   $('eq-rain').textContent = hasConso ? `${formatFr(equiv.eauPluie30mmM3, 0)} m³` : '—';
@@ -415,9 +499,8 @@ function renderDiagnostics() {
     mixteHa: p.conso_mix_11_21_ha || 0
   });
 
-  // Fair comparator (Commune vs Department vs Same typology)
   const compWrap = $('comparator-card');
-  if (!p.isRegional && hasConso) {
+  if (!p.isRegional && !p.isEpci && hasConso) {
     compWrap.classList.remove('hidden');
     const depAvg = dataService.depAverages.get(p.code_dep) || { nom: p.nom_dep, moyenneHa: 0 };
     const typoAvg = dataService.typoAverages.get(p.typologie) || 0;
@@ -433,10 +516,7 @@ function renderDiagnostics() {
     compWrap.classList.add('hidden');
   }
 
-  // Expert charts + lists + simulator + printable sheet
-  if (state.mode === 'expert') {
-    renderExpertCharts();
-  }
+  if (state.mode === 'expert') renderExpertCharts();
   renderFrichesList();
   renderRenaturationList();
   configureSimulatorRanges(enveloppe || 5);
@@ -448,17 +528,15 @@ function renderDiagnostics() {
 function populatePrintSheet(p, budget, equiv) {
   const sheet = $('print-sheet');
   if (!sheet) return;
-  const enveloppe = p.isRegional ? p.budget_zan_21_31_ha : budget.enveloppe2031Ha;
-  const frichesCount = state.selectedFeature
-    ? dataService.getFrichesForCommune(p.code_insee).length
-    : dataService.friches.length;
+  const enveloppe = (p.isRegional || p.isEpci) ? p.budget_zan_21_31_ha : budget.enveloppe2031Ha;
+  const frichesCount = getActiveFriches().length;
 
   sheet.innerHTML = `
-    <div style="border-bottom: 2px solid #1B4332; padding-bottom: 10px; margin-bottom: 14px; display:flex; justify-content:space-between; align-items:flex-end;">
+    <div style="border-bottom: 2px solid #0F766E; padding-bottom: 10px; margin-bottom: 14px; display:flex; justify-content:space-between; align-items:flex-end;">
       <div>
-        <div style="font-size: 9pt; text-transform: uppercase; letter-spacing: 0.08em; color: #1B4332; font-weight: 700;">Observatoire ZAN — Île-de-France</div>
-        <h1 style="margin: 4px 0 2px 0; font-size: 18pt; color: #0F172A;">Fiche Territoire : ${p.nom_commune}${p.isRegional ? '' : ` (${p.code_dep})`}</h1>
-        <div style="font-size: 9.5pt; color: #475569;">Code INSEE : ${p.code_insee} · ${p.nom_dep} · Typologie : ${typologyLabel(p.typologie)} · Population : ${formatFr(p.pop_2018, 0)} hab.</div>
+        <div style="font-size: 9pt; text-transform: uppercase; letter-spacing: 0.08em; color: #0F766E; font-weight: 700;">Observatoire ZAN — Île-de-France</div>
+        <h1 style="margin: 4px 0 2px 0; font-size: 17pt; color: #0F172A;">Fiche Territoire : ${p.nom_commune}${p.isRegional || p.isEpci ? '' : ` (${p.code_dep})`}</h1>
+        <div style="font-size: 9.5pt; color: #475569;">${p.isEpci ? `${p.epci_type} · ${p.nb_communes} communes` : `Code INSEE : ${p.code_insee} · ${typologyLabel(p.typologie)}`} · Population : ${formatFr(p.pop_2018, 0)} hab.</div>
       </div>
       <div style="font-size: 8.5pt; color: #64748B; text-align:right;">Édité le ${new Date().toLocaleDateString('fr-FR')}</div>
     </div>
@@ -468,9 +546,9 @@ function populatePrintSheet(p, budget, equiv) {
         <div style="font-size:8.5pt; color:#64748B;">Consommation ENAF 2011–2021</div>
         <div style="font-size:14pt; font-weight:700; margin-top:4px;">${formatFr(p.conso_11_21_ha, 2)} ha</div>
       </div>
-      <div style="border:1px solid #1B4332; background:#E9F5EE; border-radius:6px; padding:10px;">
-        <div style="font-size:8.5pt; color:#1B4332;">Enveloppe ZAN 2021–2031</div>
-        <div style="font-size:14pt; font-weight:700; color:#1B4332; margin-top:4px;">${formatFr(enveloppe, 2)} ha</div>
+      <div style="border:1px solid #0F766E; background:#F0FDFA; border-radius:6px; padding:10px;">
+        <div style="font-size:8.5pt; color:#0F766E;">Enveloppe ZAN 2021–2031</div>
+        <div style="font-size:14pt; font-weight:700; color:#0F766E; margin-top:4px;">${formatFr(enveloppe, 2)} ha</div>
       </div>
       <div style="border:1px solid #CBD5E1; border-radius:6px; padding:10px;">
         <div style="font-size:8.5pt; color:#64748B;">Artificialisation (OCS GE 2021)</div>
@@ -482,7 +560,7 @@ function populatePrintSheet(p, budget, equiv) {
       </div>
     </div>
 
-    <h2 style="font-size:11.5pt; color:#1B4332; margin: 12px 0 6px;">1. Répartition par usage (2011–2021) et équivalences concrètes</h2>
+    <h2 style="font-size:11.5pt; color:#0F766E; margin: 12px 0 6px;">1. Répartition par usage (2011–2021) et équivalences concrètes</h2>
     <table style="width:100%; border-collapse:collapse; font-size:9.5pt; margin-bottom:14px;">
       <tr style="background:#F8FAFC;">
         <th style="text-align:left; border:1px solid #CBD5E1; padding:6px;">Logement (Habitat)</th>
@@ -502,49 +580,56 @@ function populatePrintSheet(p, budget, equiv) {
       </tr>
     </table>
 
-    <h2 style="font-size:11.5pt; color:#1B4332; margin: 12px 0 6px;">2. Cadre réglementaire et distinctions méthodologiques</h2>
+    <h2 style="font-size:11.5pt; color:#0F766E; margin: 12px 0 6px;">2. Cadre réglementaire et sources</h2>
     <ul style="margin:0 0 12px 18px; font-size:9.5pt; color:#334155;">
-      <li><strong>Période 2021–2031 (consommation d'ENAF) :</strong> suivi par les Fichiers fonciers (Cerema / DGFiP). Objectif de réduction de 50 % par rapport à 2011–2021 (Loi Climat et Résilience n° 2021-1104 du 22 août 2021).</li>
-      <li><strong>Garantie rurale (Loi n° 2023-630 du 20 juillet 2023) :</strong> ${!p.isRegional && budget.garantieRuraleApplicable ? 'Applicable (plancher de 1,00 ha minimum retenu à la place du calcul brut -50 %).' : 'Non déclenchée pour ce territoire.'}</li>
-      <li><strong>Horizon 2050 (artificialisation nette) :</strong> suivi en solde net via l'OCS GE (IGN) ; toute artificialisation devra être compensée par une renaturation équivalente.</li>
+      <li><strong>2021–2031 (consommation d'ENAF) :</strong> Loi Climat et Résilience (22 août 2021) et Loi du 20 juillet 2023 (garantie rurale 1 ha). Suivi par les Fichiers fonciers (Cerema / DGFiP).</li>
+      <li><strong>Horizon 2050 (artificialisation nette) :</strong> suivi en solde net via l'OCS GE (IGN).</li>
     </ul>
-
     <div style="font-size:8.5pt; color:#64748B; border-top:1px solid #CBD5E1; padding-top:8px;">
-      * Estimation pédagogique du volume d'eau non infiltré pour une pluie intense de 30 mm sous hypothèse d'imperméabilisation totale (1 ha ≈ 300 m³).<br>
-      <strong>Sources :</strong> ${dataService.sourceStatus.label} · Contours administratifs IGN (geo.api.gouv.fr).
+      * Repère pédagogique : 1 ha totalement imperméabilisé ≈ 300 m³ non infiltrés lors d'une pluie de 30 mm.<br>
+      <strong>Sources :</strong> ${dataService.sourceStatus.label} · Contours IGN (geo.api.gouv.fr).
     </div>
   `;
 }
 
 function selectCommune(feature) {
   state.selectedFeature = feature;
-  mapEngine.focusCommune(feature, state.view === 'change' || state.view === 'renaturer');
-  if (state.view === 'friches') {
-    mapEngine.renderFriches(dataService.friches, feature.properties.code_insee);
-  }
-  if (state.view === 'renaturer') {
-    mapEngine.renderRenaturationZones(getActiveRenatZones());
-  }
+  state.selectedEpciFeature = null;
+  mapEngine.focusFeature(feature, {
+    isEpci: false,
+    minZoomForAerial: state.view === 'change' || state.view === 'renaturer'
+  });
+  if (state.view === 'friches') mapEngine.renderFriches(getActiveFriches(), true);
+  if (state.view === 'renaturer') mapEngine.renderRenaturationZones(getActiveRenatZones());
   renderDiagnostics();
 }
 
-function resetCommune() {
+function selectEpci(epciFeature) {
+  state.selectedEpciFeature = epciFeature;
   state.selectedFeature = null;
+  populateEpciDropdown();
+  mapEngine.focusFeature(epciFeature, {
+    isEpci: true,
+    minZoomForAerial: state.view === 'change' || state.view === 'renaturer'
+  });
+  if (state.view === 'friches') mapEngine.renderFriches(getActiveFriches(), true);
+  renderDiagnostics();
+}
+
+function resetSelection() {
+  state.selectedFeature = null;
+  state.selectedEpciFeature = null;
   $('search-input').value = '';
-  mapEngine.focusCommune(null);
-  if (state.view === 'friches') {
-    mapEngine.renderFriches(dataService.friches, null);
-  }
-  if (state.view === 'renaturer') {
-    mapEngine.renderRenaturationZones(getActiveRenatZones());
-  }
+  if ($('epci-item-select')) $('epci-item-select').value = '';
+  mapEngine.focusFeature(null);
+  if (state.view === 'friches') mapEngine.renderFriches(getActiveFriches(), false);
+  if (state.view === 'renaturer') mapEngine.renderRenaturationZones(getActiveRenatZones());
   renderDiagnostics();
 }
 
 function bindSearch() {
   const input = $('search-input');
   const resultsEl = $('search-results');
-
   const closeResults = () => resultsEl.classList.add('hidden');
 
   input.addEventListener('input', () => {
@@ -560,7 +645,6 @@ function bindSearch() {
 
     searchTimer = setTimeout(async () => {
       const banMatches = await dataService.searchFrenchAddressApi(q, 5);
-      // Avoid duplicates already present in local Île-de-France matches
       const localCodes = new Set(localMatches.map((m) => m.code_insee));
       const extraBan = banMatches.filter((m) => !localCodes.has(m.code_insee));
       renderSearchDropdown(localMatches, extraBan);
@@ -580,7 +664,7 @@ function bindSearch() {
           <div class="text-xs font-semibold text-slate-900 truncate">${item.label}</div>
           <div class="text-[11px] text-slate-500 truncate">${item.sublabel}</div>
         </div>
-        <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded shrink-0 ${item.source === 'idf' ? 'bg-emerald-50 text-[#1B4332]' : 'bg-slate-100 text-slate-600'}">
+        <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded shrink-0 ${item.source === 'idf' ? 'bg-teal-50 text-[#0F766E]' : 'bg-slate-100 text-slate-600'}">
           ${item.source === 'idf' ? 'Île-de-France' : 'France'}
         </span>
       </button>
@@ -593,6 +677,8 @@ function bindSearch() {
         const chosen = items[Number(btn.dataset.idx)];
         input.value = chosen.label;
         closeResults();
+
+        if (state.scale !== 'commune') switchScale('commune', false);
 
         if (chosen.feature) {
           selectCommune(chosen.feature);
@@ -611,17 +697,13 @@ function bindSearch() {
             return;
           }
         }
-        if (chosen.coords) {
-          mapEngine.map.setView(chosen.coords, 15);
-        }
+        if (chosen.coords) mapEngine.map.setView(chosen.coords, 15);
       });
     });
   }
 
   document.addEventListener('click', (e) => {
-    if (!input.contains(e.target) && !resultsEl.contains(e.target)) {
-      closeResults();
-    }
+    if (!input.contains(e.target) && !resultsEl.contains(e.target)) closeResults();
   });
 }
 
@@ -638,6 +720,33 @@ function downloadBlob(content, fileName, mimeType) {
 }
 
 function bindEvents() {
+  // Scale switcher: Par commune vs Par EPCI
+  $('scale-select').addEventListener('change', (e) => {
+    switchScale(e.target.value, true);
+  });
+
+  // EPCI type filter dropdown
+  $('epci-type-select').addEventListener('change', (e) => {
+    state.epciType = e.target.value;
+    state.selectedEpciFeature = null;
+    const filtered = dataService.getEpcisByType(state.epciType);
+    populateEpciDropdown();
+    mapEngine.setScaleMode('epci', filtered);
+    mapEngine.fitAll();
+    renderDiagnostics();
+  });
+
+  // EPCI direct dropdown picker
+  $('epci-item-select').addEventListener('change', (e) => {
+    const name = e.target.value;
+    if (!name) {
+      resetSelection();
+      return;
+    }
+    const feat = dataService.getEpciFeature(name);
+    if (feat) selectEpci(feat);
+  });
+
   // Mode Citoyen / Expert
   $('btn-mode-citoyen').addEventListener('click', () => {
     state.mode = 'citoyen';
@@ -648,7 +757,7 @@ function bindEvents() {
     updateModeUI();
   });
 
-  // 4 Thematic View Tabs
+  // 4 Views
   document.querySelectorAll('[data-view-tab]').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.view = btn.dataset.viewTab;
@@ -656,23 +765,19 @@ function bindEvents() {
     });
   });
 
-  // Historical IGN orthophoto selector
   $('hist-period-select').addEventListener('change', (e) => {
     const period = e.target.value;
     $('swipe-pill-left').textContent = `Avant · IGN ${period}`;
     mapEngine.setHistoricalPeriod(period);
   });
 
-  // Environmental context toggle
   $('toggle-env-context').addEventListener('change', (e) => {
     state.envContext = e.target.checked;
     mapEngine.setEnvironmentalContext(state.envContext);
   });
 
-  // Reset to regional view
-  $('btn-reset-commune').addEventListener('click', resetCommune);
+  $('btn-reset-commune').addEventListener('click', resetSelection);
 
-  // Simulator sliders
   ['enaf', 'friche', 'renat'].forEach((key) => {
     $(`sim-${key}`).addEventListener('input', (e) => {
       state.sim[key] = parseFloat(e.target.value) || 0;
@@ -685,14 +790,12 @@ function bindEvents() {
     updateSimulator();
   });
 
-  // Mobile bottom sheet toggle
   $('mobile-sheet-toggle').addEventListener('click', () => {
     const panel = $('side-panel');
     const isOpen = panel.classList.toggle('sheet-open');
-    $('mobile-sheet-label').textContent = isOpen ? 'Réduire le panneau' : 'Ouvrir le diagnostic';
+    $('mobile-sheet-label').textContent = isOpen ? 'Réduire les chiffres' : 'Ouvrir les chiffres';
   });
 
-  // Expert exports
   $('btn-export-csv').addEventListener('click', () => {
     const csv = dataService.exportCommunesCsv(state.selectedFeature);
     const name = state.selectedFeature
@@ -702,18 +805,15 @@ function bindEvents() {
   });
 
   $('btn-export-geojson').addEventListener('click', () => {
-    const gj = dataService.exportGeoJson(state.selectedFeature);
-    const name = state.selectedFeature
-      ? `zan_${state.selectedFeature.properties.code_insee}.geojson`
-      : 'zan_ile_de_france_communes.geojson';
-    downloadBlob(gj, name, 'application/geo+json;charset=utf-8;');
+    const target = state.scale === 'epci' && state.selectedEpciFeature
+      ? state.selectedEpciFeature
+      : state.selectedFeature;
+    const gj = dataService.exportGeoJson(target);
+    downloadBlob(gj, 'zan_ile_de_france.geojson', 'application/geo+json;charset=utf-8;');
   });
 
-  $('btn-print-fiche').addEventListener('click', () => {
-    window.print();
-  });
+  $('btn-print-fiche').addEventListener('click', () => window.print());
 
-  // Expert local file import (Cerema CSV or Cartofriches GeoJSON)
   $('input-import-file').addEventListener('change', async (e) => {
     const file = e.target.files?.[0];
     const feedback = $('import-feedback');
@@ -723,26 +823,20 @@ function bindEvents() {
       if (file.name.toLowerCase().endsWith('.csv')) {
         const count = dataService.importCeremaCsvText(text, file.name);
         mapEngine.loadCommunes(dataService.communes);
-        if (state.selectedFeature) {
-          const refreshed = dataService.getCommune(state.selectedFeature.properties.code_insee);
-          if (refreshed) state.selectedFeature = refreshed;
-        }
         renderDiagnostics();
-        feedback.className = 'text-[11px] text-emerald-700 mt-1.5';
+        feedback.className = 'text-xs font-medium text-emerald-700 mt-1.5';
         feedback.textContent = `Import réussi : ${count} communes mises à jour depuis ${file.name}.`;
       } else if (file.name.toLowerCase().endsWith('.geojson') || file.name.toLowerCase().endsWith('.json')) {
         const count = dataService.importFrichesGeoJsonText(text, file.name);
-        if (state.view === 'friches') {
-          mapEngine.renderFriches(dataService.friches, state.selectedFeature?.properties?.code_insee || null);
-        }
+        if (state.view === 'friches') mapEngine.renderFriches(getActiveFriches(), Boolean(getActiveFeature()));
         renderDiagnostics();
-        feedback.className = 'text-[11px] text-emerald-700 mt-1.5';
+        feedback.className = 'text-xs font-medium text-emerald-700 mt-1.5';
         feedback.textContent = `Import réussi : ${count} friches chargées depuis ${file.name}.`;
       } else {
         throw new Error('Format non pris en charge (utilisez .csv ou .geojson).');
       }
     } catch (err) {
-      feedback.className = 'text-[11px] text-red-600 mt-1.5';
+      feedback.className = 'text-xs font-medium text-rose-600 mt-1.5';
       feedback.textContent = `Erreur d'import : ${err.message}`;
     } finally {
       e.target.value = '';
@@ -753,7 +847,8 @@ function bindEvents() {
 async function bootstrap() {
   initGlossary(document);
   mapEngine = new MapEngine('map', {
-    onSelectCommune: (feat) => selectCommune(feat)
+    onSelectCommune: (feat) => selectCommune(feat),
+    onSelectEpci: (feat) => selectEpci(feat)
   });
 
   bindSearch();
@@ -762,12 +857,14 @@ async function bootstrap() {
   try {
     await dataService.init();
     mapEngine.loadCommunes(dataService.communes);
+    mapEngine.loadEpcis(dataService.epcis);
+    populateEpciDropdown();
     renderDiagnostics();
     updateViewTabs();
     updateModeUI();
     $('map-loader').classList.add('hidden');
   } catch (err) {
-    $('map-loader').innerHTML = `<div class="text-sm text-red-700 bg-white px-4 py-3 rounded-lg border border-red-200 shadow-xs">Erreur de chargement des données : ${err.message}</div>`;
+    $('map-loader').innerHTML = `<div class="text-sm text-rose-700 bg-white px-4 py-3 rounded-xl border border-rose-200 shadow-xs">Erreur de chargement : ${err.message}</div>`;
   }
 }
 

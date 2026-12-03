@@ -13,6 +13,8 @@ export class DataService {
   constructor() {
     this.communes = [];           // GeoJSON Features (1 266 communes IDF)
     this.communesByCode = new Map();
+    this.epcis = [];              // GeoJSON Features (52 EPCI IDF dissous)
+    this.epcisByName = new Map();
     this.friches = [];            // GeoJSON Point Features (Cartofriches)
     this.demoMeta = null;
     this.pilots = [];
@@ -28,17 +30,20 @@ export class DataService {
   }
 
   async init() {
-    const [comRes, fricheRes, demoRes] = await Promise.all([
+    const [comRes, epciRes, fricheRes, demoRes] = await Promise.all([
       fetch('data/idf_zan_communes.geojson'),
+      fetch('data/idf_zan_epci.geojson'),
       fetch('data/cartofriches_idf.geojson'),
       fetch('data/demo_communes.json')
     ]);
     if (!comRes.ok) throw new Error('Impossible de charger idf_zan_communes.geojson');
+    if (!epciRes.ok) throw new Error('Impossible de charger idf_zan_epci.geojson');
     if (!fricheRes.ok) throw new Error('Impossible de charger cartofriches_idf.geojson');
     if (!demoRes.ok) throw new Error('Impossible de charger demo_communes.json');
 
-    const [comData, fricheData, demoData] = await Promise.all([
+    const [comData, epciData, fricheData, demoData] = await Promise.all([
       comRes.json(),
+      epciRes.json(),
       fricheRes.json(),
       demoRes.json()
     ]);
@@ -47,6 +52,14 @@ export class DataService {
     this.communesByCode.clear();
     for (const feat of this.communes) {
       this.communesByCode.set(feat.properties.code_insee, feat);
+    }
+
+    this.epcis = (epciData.features || []).sort((a, b) =>
+      (a.properties.epci_nom || '').localeCompare(b.properties.epci_nom || '', 'fr')
+    );
+    this.epcisByName.clear();
+    for (const feat of this.epcis) {
+      this.epcisByName.set(feat.properties.epci_nom, feat);
     }
 
     this.friches = fricheData.features || [];
@@ -58,6 +71,22 @@ export class DataService {
     }
 
     this.recomputeAverages();
+  }
+
+  getEpciFeature(epciNom) {
+    return this.epcisByName.get(epciNom) || null;
+  }
+
+  getEpcisByType(epciType) {
+    if (!epciType || epciType === 'ALL') return this.epcis;
+    return this.epcis.filter((f) => f.properties.epci_type === epciType);
+  }
+
+  getFrichesForEpci(epciNom) {
+    const codes = new Set(
+      this.communes.filter((f) => f.properties.epci_nom === epciNom).map((f) => f.properties.code_insee)
+    );
+    return this.friches.filter((f) => codes.has(f.properties.code_insee));
   }
 
   recomputeAverages() {

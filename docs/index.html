@@ -85,6 +85,43 @@
         </button>
 
         <div class="side-panel-scroll p-4 space-y-3.5">
+          <!-- Scale Selector: Par commune vs Par EPCI (+ Type d'EPCI) -->
+          <div class="ui-card p-3 space-y-2 bg-white">
+            <div class="flex items-center justify-between gap-2">
+              <label for="scale-select" class="text-[11px] font-bold uppercase tracking-wide text-slate-700">
+                Échelle de la carte (<button type="button" class="glossary-term text-[11px]" data-glossary="EPCI">EPCI</button> / Commune)
+              </label>
+            </div>
+            <select id="scale-select" class="w-full rounded-lg border border-slate-300 bg-slate-50 focus:bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 focus:outline-none focus:border-[#0F766E]">
+              <option value="commune">Par commune (1 266 communes)</option>
+              <option value="epci">Par intercommunalité — EPCI (52 EPCI)</option>
+            </select>
+
+            <!-- EPCI Type + EPCI Picker (shown when scale = epci) -->
+            <div id="epci-selector-wrap" class="hidden space-y-2 pt-1.5 border-t border-slate-100">
+              <div>
+                <label for="epci-type-select" class="block text-[11px] font-semibold text-slate-600 mb-1">
+                  Type d'EPCI :
+                </label>
+                <select id="epci-type-select" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900">
+                  <option value="ALL">Tous les types (52 EPCI)</option>
+                  <option value="Métropole">Métropole (1)</option>
+                  <option value="Communauté urbaine">Communauté urbaine — CU (1)</option>
+                  <option value="Communauté d'agglomération">Communauté d'agglomération — CA (20)</option>
+                  <option value="Communauté de communes">Communauté de communes — CC (30)</option>
+                </select>
+              </div>
+              <div>
+                <label for="epci-item-select" class="block text-[11px] font-semibold text-slate-600 mb-1">
+                  Choisir un EPCI :
+                </label>
+                <select id="epci-item-select" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-900">
+                  <option value="">— Tous les EPCI affichés —</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
           <!-- Territory Header -->
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
@@ -99,7 +136,7 @@
             </button>
           </div>
 
-          <!-- EPCI (Intercommunalité) Governance Card (shown when a commune is selected) -->
+          <!-- EPCI Shortcut Card (shown when a commune is selected in commune scale) -->
           <div id="epci-card" class="hidden ui-card p-3 bg-amber-50/70 border-amber-300">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
@@ -108,13 +145,13 @@
                 <div id="epci-stats" class="text-[11.5px] text-slate-700 mt-0.5">—</div>
               </div>
               <button id="btn-show-epci" type="button" class="shrink-0 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-semibold px-2.5 py-1.5 transition">
-                Voir l'EPCI
+                Passer en EPCI
               </button>
             </div>
           </div>
 
           <!-- 3 Pilot Examples -->
-          <div>
+          <div id="pilots-section">
             <div class="text-[11px] font-bold uppercase tracking-wide text-slate-600 mb-1.5">
               3 exemples pour comprendre vite
             </div>

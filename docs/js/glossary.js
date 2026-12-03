@@ -30,6 +30,10 @@ export const GLOSSARY = {
   OCSGE: {
     titre: 'OCS GE — Occupation du Sol à Grande Échelle (IGN)',
     texte: 'Base cartographique nationale de référence produite par l\'IGN qui mesure précisément la couverture (imperméable, végétalisée) et l\'usage du sol. Elle sert au suivi de l\'artificialisation nette à l\'horizon 2050.'
+  },
+  EPCI: {
+    titre: 'EPCI — Intercommunalité',
+    texte: 'Regroupement officiel de communes voisines (Métropole, Communauté urbaine, Communauté d\'agglomération ou Communauté de communes) qui gèrent ensemble l\'urbanisme (PLUi) et répartissent le budget sol ZAN.'
   }
 };
 
