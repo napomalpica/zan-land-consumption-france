@@ -7,7 +7,18 @@
 
 Ce projet combine une **plateforme cartographique interactive grand public** pour comprendre et suivre l'objectif **ZAN (*Zéro Artificialisation Nette*)** dans les **1 266 communes d'Île-de-France**, et un flux technique reproductible en **Python (GeoPandas)** + **PostgreSQL / PostGIS** basé sur les données ouvertes françaises (Cerema, IGN, DGFiP).
 
-![Mapa de artificialización y consumo NAF en Île-de-France](assets/idf_zan_map_communes.png)
+[![Aperçu de l'Observatoire ZAN Île-de-France](assets/observatoire_zan_preview.png)](https://napomalpica.github.io/zan-land-consumption-france/)
+
+### Comment fonctionne l'architecture (en un coup d'œil)
+
+```mermaid
+flowchart LR
+    A["Données ouvertes<br/>Cerema · Cartofriches · IGN"] --> B["Python / GeoPandas<br/>Nettoyage EPSG:2154"]
+    B --> C["PostgreSQL / PostGIS<br/>&amp; GeoPackage QGIS"]
+    B --> D["Observatoire Web Public<br/>Leaflet · IGN Swipe · Simulateur"]
+```
+
+![Comparateur aérien IGN Avant / Après sur Gonesse](assets/observatoire_zan_swipe.png)
 
 ---
 
