@@ -2,9 +2,12 @@
 
 # Análisis de consumo de suelo y trayectoria ZAN en Île-de-France
 
-Este repositorio reúne un flujo de trabajo en **Python (GeoPandas)** y **PostgreSQL / PostGIS** para analizar el consumo de espacios naturales, agrícolas y forestales (ENAF) en las **1.266 comunas de Île-de-France** y calcular su margen de referencia bajo la ley francesa **ZAN (*Zéro Artificialisation Nette*)**.
+**Visor público interactivo (abierto a cualquier ciudadano, sin instalar nada):**  
+👉 **[napomalpica.github.io/zan-land-consumption-france](https://napomalpica.github.io/zan-land-consumption-france/)** *(FR / EN / ES)*
 
-La idea del proyecto es simple: tomar los datos oficiales del **Cerema** y los límites comunales del **IGN**, cruzarlos en la proyección oficial de Francia (`EPSG:2154` / Lambert-93) y dejar listos tanto los resultados tabulares como un GeoPackage para abrir directamente en QGIS o cargar en PostGIS.
+Este repositorio combina una **herramienta web pública** para consultar el balance de consumo de suelo de cualquiera de las **1.266 comunas de Île-de-France** y el flujo técnico reproducible en **Python (GeoPandas)** y **PostgreSQL / PostGIS** que la alimenta bajo la ley francesa **ZAN (*Zéro Artificialisation Nette*)**.
+
+La idea del proyecto es doble: por un lado, ofrecer un mapa claro y abierto para que cualquier vecino, técnico o municipio pueda ver cuántas hectáreas de suelo natural, agrícola o forestal se consumieron en su comuna entre 2011 y 2021 y cuál es su margen para 2021–2031; por otro, dejar los datos limpios en `EPSG:2154` (Lambert-93), el GeoPackage para QGIS y las consultas PostGIS disponibles para cualquiera.
 
 ![Mapa de artificialización y consumo NAF en Île-de-France](assets/idf_zan_map_communes.png)
 
@@ -48,6 +51,9 @@ zan-land-consumption-france/
 │   └── 02_zan_spatial_indicators.sql        # Consultas por departamento, EPCI y vecindad (ST_Touches)
 ├── src/
 │   └── build_zan_idf.py                     # Script Python (GeoPandas) que genera los datos y mapas
+├── docs/
+│   ├── index.html                           # Visor web público interactivo (Leaflet + GitHub Pages)
+│   └── data/idf_zan_communes.geojson        # GeoJSON simplificado para carga rápida en navegador
 ├── assets/
 │   ├── idf_zan_map_communes.png
 │   └── idf_zan_trends_and_budget.png
@@ -80,9 +86,12 @@ zan-land-consumption-france/
 
 # Land Consumption & ZAN Trajectory Analysis in Île-de-France
 
-This repository provides a straightforward **Python (GeoPandas)** and **PostgreSQL / PostGIS** workflow to analyze natural, agricultural, and forest land consumption (ENAF) across **1,266 communes in Île-de-France** and estimate their **ZAN (*Zéro Artificialisation Nette*)** reference envelopes.
+**Live public interactive observatory (open to everyone, no setup required):**  
+👉 **[napomalpica.github.io/zan-land-consumption-france](https://napomalpica.github.io/zan-land-consumption-france/)** *(FR / EN / ES)*
 
-The script combines official **Cerema** open datasets with **IGN** administrative boundaries in France's official projected CRS (`EPSG:2154` / Lambert-93), exporting a clean CSV, a QGIS-ready GeoPackage, and PostGIS analytical queries.
+This repository pairs an **open citizen-facing web map** covering all **1,266 communes of Île-de-France** with a reproducible **Python (GeoPandas)** and **PostgreSQL / PostGIS** workflow to analyze natural, agricultural, and forest land consumption (ENAF) and **ZAN (*Zéro Artificialisation Nette*)** reference envelopes.
+
+Anyone—residents, local officials, journalists, or planners—can search their commune on the live map to check 2011–2021 land consumption, housing vs. economic activity shares, 2021 artificialisation (OCS GE), and the 2021–2031 ZAN (-50%) envelope, or download the filtered CSV directly.
 
 ---
 
