@@ -1,0 +1,271 @@
+:root {
+  --forest: #1B4332;
+  --forest-light: #2D6A4F;
+  --forest-soft: #E9F5EE;
+  --slate-dark: #1E293B;
+  --slate-muted: #64748B;
+  --bg-page: #F8FAFC;
+  --amber: #D97706;
+  --coral: #DC2626;
+  --border: #E2E8F0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg-page);
+  color: var(--slate-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Main workspace fills exact viewport below header */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.workspace {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Fullscreen map stage */
+.map-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  background: #E2E8F0;
+}
+
+#map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.leaflet-container {
+  font-family: 'Inter', sans-serif;
+  background: #E5EDF1;
+}
+
+/* Desktop side panel / Mobile bottom sheet */
+.side-panel {
+  width: 440px;
+  max-width: 46vw;
+  height: 100%;
+  background: #FFFFFF;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  z-index: 20;
+  transition: transform 0.25s ease, width 0.25s ease;
+}
+
+.side-panel-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Mobile bottom sheet behavior */
+@media (max-width: 1023px) {
+  .workspace {
+    display: block;
+  }
+  .map-stage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .side-panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 76dvh;
+    border-right: none;
+    border-top: 1px solid var(--border);
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.14);
+    transform: translateY(calc(100% - 116px));
+  }
+  .side-panel.sheet-open {
+    transform: translateY(0);
+  }
+}
+
+/* Swipe Avant / Après overlay */
+.swipe-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 450;
+  pointer-events: none;
+}
+
+.swipe-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #FFFFFF;
+  box-shadow: 0 0 10px rgba(15, 23, 42, 0.45);
+  transform: translateX(-50%);
+  pointer-events: auto;
+  cursor: ew-resize;
+}
+
+.swipe-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: var(--forest);
+  color: #FFFFFF;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.swipe-pill {
+  position: absolute;
+  top: 14px;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.84);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+}
+
+.swipe-pill-left {
+  left: 56px;
+}
+
+.swipe-pill-right {
+  right: 14px;
+}
+
+/* Floating map legend */
+.map-legend {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(4px);
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  padding: 10px 12px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.1);
+  font-size: 11px;
+  color: #334155;
+  line-height: 1.45;
+  max-width: 240px;
+}
+
+/* Interactive Glossary Term */
+.glossary-term {
+  display: inline;
+  border-bottom: 1.5px dashed var(--forest-light);
+  color: var(--forest);
+  font-weight: 600;
+  cursor: help;
+  padding: 0 1px;
+  background: transparent;
+}
+
+.glossary-term:hover,
+.glossary-term:focus {
+  background: var(--forest-soft);
+  border-radius: 3px;
+  outline: none;
+}
+
+.glossary-popover {
+  position: fixed;
+  z-index: 1200;
+  max-width: 310px;
+  background: #0F172A;
+  color: #F8FAFC;
+  border-radius: 10px;
+  padding: 11px 13px;
+  font-size: 12px;
+  line-height: 1.45;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.28);
+  pointer-events: auto;
+}
+
+/* Guided 4-tab switcher */
+.view-tab {
+  border: 1px solid var(--border);
+  background: #FFFFFF;
+  color: #334155;
+  transition: all 0.15s ease;
+}
+
+.view-tab:hover {
+  border-color: #94A3B8;
+  background: #F8FAFC;
+}
+
+.view-tab.active {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(27, 67, 50, 0.25);
+}
+
+/* Custom range inputs */
+input[type="range"].zan-slider {
+  accent-color: var(--forest);
+}
+
+/* Dedicated 1-page printable Fiche Commune */
+#print-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+  .app-shell,
+  .glossary-popover {
+    display: none !important;
+  }
+  #print-sheet {
+    display: block !important;
+    font-size: 10.5pt;
+    line-height: 1.4;
+  }
+}

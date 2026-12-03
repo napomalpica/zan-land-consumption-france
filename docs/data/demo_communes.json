@@ -1,0 +1,232 @@
+{
+  "meta": {
+    "region": "Île-de-France",
+    "source_conso": "Cerema — Consommation d'espaces NAF 2009–2021 (données officielles)",
+    "source_ocsge": "Mon diagnostic artificialisation — OCS GE 2021 (données officielles)",
+    "source_friches": "Cerema — Cartofriches (données officielles)",
+    "note_renaturation": "Les zones de désimperméabilisation des communes pilotes sont des exemples démonstratifs à visée pédagogique."
+  },
+  "communes_pilotes": [
+    {
+      "code_insee": "93066",
+      "nom_commune": "Saint-Denis",
+      "departement": "93 — Seine-Saint-Denis",
+      "profil": "Urbaine dense",
+      "typologie": "urbaine_dense",
+      "resume_citoyen": "Commune très dense et déjà largement artificialisée : l'enjeu principal n'est plus d'étendre la ville, mais de recycler les friches industrielles existantes et de désimperméabiliser les espaces minéraux.",
+      "garantie_rurale_note": "Non applicable (commune urbaine dense). Le potentiel foncier repose essentiellement sur le renouvellement urbain et les 29 friches recensées dans Cartofriches.",
+      "renaturation_demo_zones": [
+        {
+          "nom": "Exemple démonstratif — Abords minéraux secteur Pleyel",
+          "type": "Esplanade / stationnement imperméabilisé",
+          "surface_ha": 1.8,
+          "coords": [
+            48.9182,
+            2.3456
+          ],
+          "note": "Zone illustrative pour montrer le potentiel de désimperméabilisation et de rafraîchissement urbain."
+        },
+        {
+          "nom": "Exemple démonstratif — Parking de surface Plaine Saint-Denis",
+          "type": "Stationnement de surface imperméable",
+          "surface_ha": 1.4,
+          "coords": [
+            48.9114,
+            2.3618
+          ],
+          "note": "Site illustratif : infiltration des eaux pluviales et réduction des îlots de chaleur."
+        }
+      ],
+      "cerema_2011_2021": {
+        "conso_totale_ha": 0.25,
+        "habitat_ha": 0.0,
+        "activite_ha": 0.14,
+        "mixte_ha": 0.11,
+        "annuel_total_ha": [
+          0.0,
+          0.11,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.14,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "annuel_habitat_ha": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "annuel_activite_ha": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.14,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ocsge_2021_pct": 89.52,
+        "pop_2018": 112091,
+        "surface_km2": 15.79
+      },
+      "nb_friches_cartofriches": 29
+    },
+    {
+      "code_insee": "95277",
+      "nom_commune": "Gonesse",
+      "departement": "95 — Val-d'Oise",
+      "profil": "Périurbaine en croissance",
+      "typologie": "periurbaine",
+      "resume_citoyen": "Commune périurbaine marquée par une forte pression foncière liée aux zones d'activités et aux équipements entre 2011 et 2021. Réduire de moitié la consommation d'ENAF d'ici 2031 implique de mobiliser prioritairement ses friches.",
+      "garantie_rurale_note": "Non applicable (commune périurbaine dont l'enveloppe -50 % dépasse largement 1 ha).",
+      "renaturation_demo_zones": [
+        {
+          "nom": "Exemple démonstratif — Aire de stationnement zone d'activités",
+          "type": "Parking surdimensionné / voirie minérale",
+          "surface_ha": 2.2,
+          "coords": [
+            48.9845,
+            2.4562
+          ],
+          "note": "Zone illustrative : désimperméabilisation partielle et noues d'infiltration."
+        },
+        {
+          "nom": "Exemple démonstratif — Cour d'équipement et abords minéraux",
+          "type": "Cour minérale",
+          "surface_ha": 0.9,
+          "coords": [
+            48.9896,
+            2.4488
+          ],
+          "note": "Site illustratif : végétalisation et perméabilisation des sols."
+        }
+      ],
+      "cerema_2011_2021": {
+        "conso_totale_ha": 37.09,
+        "habitat_ha": 0.67,
+        "activite_ha": 31.06,
+        "mixte_ha": 4.08,
+        "annuel_total_ha": [
+          5.03,
+          0.21,
+          7.53,
+          1.15,
+          2.08,
+          6.43,
+          0.0,
+          11.59,
+          1.35,
+          1.73
+        ],
+        "annuel_habitat_ha": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.35,
+          0.32,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "annuel_activite_ha": [
+          5.03,
+          0.21,
+          7.53,
+          1.13,
+          1.71,
+          6.11,
+          0.0,
+          6.26,
+          1.35,
+          1.73
+        ],
+        "ocsge_2021_pct": 41.45,
+        "pop_2018": 26019,
+        "surface_km2": 20.32
+      },
+      "nb_friches_cartofriches": 8
+    },
+    {
+      "code_insee": "78143",
+      "nom_commune": "Châteaufort",
+      "departement": "78 — Yvelines",
+      "profil": "Rurale (garantie rurale 1 ha)",
+      "typologie": "rurale",
+      "resume_citoyen": "Commune rurale de la vallée de Chevreuse ayant consommé très peu de terres agricoles et naturelles entre 2011 et 2021 (0,43 ha). La loi ZAN de juillet 2023 lui ouvre le principe de la garantie rurale d'un hectare minimum.",
+      "garantie_rurale_note": "Garantie rurale applicable (Loi n° 2023-630 du 20 juillet 2023) : le calcul brut à -50 % donnerait 0,22 ha, porté à 1,00 ha minimum pour les communes rurales couvertes par un document d'urbanisme.",
+      "renaturation_demo_zones": [
+        {
+          "nom": "Exemple démonstratif — Aire de stationnement communale",
+          "type": "Parking imperméabilisé",
+          "surface_ha": 0.4,
+          "coords": [
+            48.7369,
+            2.0923
+          ],
+          "note": "Zone illustrative : revêtement perméable et maintien de l'infiltration naturelle."
+        }
+      ],
+      "cerema_2011_2021": {
+        "conso_totale_ha": 0.43,
+        "habitat_ha": 0.29,
+        "activite_ha": 0.0,
+        "mixte_ha": 0.14,
+        "annuel_total_ha": [
+          0.0,
+          0.01,
+          0.0,
+          0.0,
+          0.03,
+          0.16,
+          0.0,
+          0.19,
+          0.05,
+          0.0
+        ],
+        "annuel_habitat_ha": [
+          0.0,
+          0.01,
+          0.0,
+          0.0,
+          0.03,
+          0.02,
+          0.0,
+          0.19,
+          0.05,
+          0.0
+        ],
+        "annuel_activite_ha": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ocsge_2021_pct": 39.37,
+        "pop_2018": 1408,
+        "surface_km2": 4.89
+      },
+      "nb_friches_cartofriches": 2
+    }
+  ]
+}

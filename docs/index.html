@@ -1,717 +1,418 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Observatoire ZAN — Île-de-France (Données ouvertes)</title>
-    <meta name="description" content="Outil public et interactif pour consulter la consommation d'espaces naturels, agricoles et forestiers (2011–2021) et l'enveloppe ZAN 2021–2031 dans les 1 266 communes d'Île-de-France.">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-    <style>
-        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
-        #map { width: 100%; height: 100%; min-height: 460px; background: #F1F5F9; }
-        .leaflet-container { font-family: 'Inter', sans-serif; }
-        .legend-box {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(4px);
-            border: 1px solid #CBD5E1;
-            border-radius: 10px;
-            padding: 10px 12px;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-            font-size: 11px;
-            color: #334155;
-            line-height: 1.4;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Observatoire ZAN — Île-de-France | Suivi citoyen &amp; technique</title>
+  <meta name="description" content="Plateforme cartographique ouverte et en français pour comprendre et suivre la consommation d'ENAF et la trajectoire ZAN (Zéro Artificialisation Nette) dans les 1 266 communes d'Île-de-France.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Leaflet 1.9.4 -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- Chart.js 4.4 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" crossorigin=""></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css">
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
-
-    <!-- Top Navigation Bar -->
-    <header class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30">
+<body>
+  <div class="app-shell">
+    <!-- Top Header: Brand + Central Search + Citoyen/Expert Switch -->
+    <header class="bg-white border-b border-slate-200 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 z-30 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-[#1B4332] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
+          ZAN
+        </div>
         <div class="min-w-0">
-            <div class="flex items-center gap-2">
-                <span class="inline-block w-2.5 h-2.5 rounded-full bg-teal-600 shrink-0"></span>
-                <h1 id="app-title" class="text-base sm:text-lg font-bold tracking-tight text-slate-900 truncate">
-                    Observatoire ZAN — Île-de-France
-                </h1>
-            </div>
-            <p id="app-subtitle" class="text-xs text-slate-500 mt-0.5">
-                Consommation d'espaces naturels, agricoles et forestiers (2011–2021) et trajectoire ZAN 2021–2031 · 1 266 communes
-            </p>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 truncate leading-tight">
+            Observatoire ZAN · Île-de-France
+          </h1>
+          <p class="text-[11px] text-slate-500 hidden sm:block leading-tight">
+            Consommation d'ENAF (2011–2021) &amp; trajectoire 2031–2050
+          </p>
         </div>
+      </div>
 
-        <div class="flex items-center gap-2 sm:gap-3">
-            <a href="https://github.com/napomalpica/zan-land-consumption-france" target="_blank" rel="noopener noreferrer"
-               class="text-xs font-medium text-slate-600 hover:text-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition">
-                GitHub / Open Data
-            </a>
-            <div class="inline-flex items-center rounded-lg bg-slate-100 p-0.5 border border-slate-200" role="group" aria-label="Language">
-                <button id="lang-fr" onclick="setLang('fr')" class="px-2 py-1 text-[11px] font-semibold rounded-md bg-white text-slate-900 shadow-2xs">FR</button>
-                <button id="lang-en" onclick="setLang('en')" class="px-2 py-1 text-[11px] font-semibold rounded-md text-slate-500 hover:text-slate-800">EN</button>
-                <button id="lang-es" onclick="setLang('es')" class="px-2 py-1 text-[11px] font-semibold rounded-md text-slate-500 hover:text-slate-800">ES</button>
-            </div>
+      <!-- Central Search Bar -->
+      <div class="relative flex-1 min-w-[220px] max-w-md order-3 sm:order-2">
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input id="search-input" type="text" autocomplete="off"
+                 placeholder="Rechercher une commune ou une adresse en France..."
+                 aria-label="Rechercher une commune ou une adresse en France"
+                 class="w-full rounded-lg border border-slate-300 bg-slate-50/70 focus:bg-white pl-9 pr-3 py-1.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1B4332]/25 focus:border-[#1B4332]">
         </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-xl max-h-64 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Mode Switcher (Citoyen / Expert) -->
+      <div class="flex items-center gap-2 order-2 sm:order-3">
+        <div class="inline-flex items-center rounded-lg bg-slate-100 p-0.5 border border-slate-200" role="group" aria-label="Mode d'affichage">
+          <button id="btn-mode-citoyen" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-md bg-[#1B4332] text-white shadow-2xs transition">
+            Mode Citoyen
+          </button>
+          <button id="btn-mode-expert" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition">
+            Mode Expert
+          </button>
+        </div>
+        <a href="https://github.com/napomalpica/zan-land-consumption-france" target="_blank" rel="noopener noreferrer"
+           class="hidden md:inline-flex items-center text-[11.5px] font-medium text-slate-600 hover:text-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition">
+          Code &amp; Données
+        </a>
+      </div>
     </header>
 
-    <!-- Main Split Workspace -->
-    <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0">
-
-        <!-- Left / Sidebar Diagnostic Panel -->
-        <aside class="lg:col-span-4 xl:col-span-4 bg-white border-r border-slate-200 flex flex-col overflow-y-auto max-h-none lg:max-h-[calc(100vh-65px)]">
-
-            <!-- Controls: Search + Department + Metric -->
-            <div class="p-4 border-b border-slate-100 space-y-3 bg-slate-50/60">
-                <!-- Search Commune -->
-                <div class="relative">
-                    <label id="lbl-search" for="commune-search" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
-                        Rechercher votre commune
-                    </label>
-                    <input id="commune-search" type="text" autocomplete="off"
-                           placeholder="Ex. Versailles, Meaux, 77284..."
-                           class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600">
-                    <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-lg max-h-56 overflow-y-auto z-40"></div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <!-- Department filter -->
-                    <div>
-                        <label id="lbl-dep" for="dep-filter" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
-                            Département
-                        </label>
-                        <select id="dep-filter" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:border-teal-600">
-                            <option value="ALL">Toute l'Île-de-France (8 dép.)</option>
-                            <option value="75">75 — Paris</option>
-                            <option value="77">77 — Seine-et-Marne</option>
-                            <option value="78">78 — Yvelines</option>
-                            <option value="91">91 — Essonne</option>
-                            <option value="92">92 — Hauts-de-Seine</option>
-                            <option value="93">93 — Seine-Saint-Denis</option>
-                            <option value="94">94 — Val-de-Marne</option>
-                            <option value="95">95 — Val-d'Oise</option>
-                        </select>
-                    </div>
-
-                    <!-- Layer switcher -->
-                    <div>
-                        <label id="lbl-metric" for="metric-select" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
-                            Indicateur cartographié
-                        </label>
-                        <select id="metric-select" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:border-teal-600">
-                            <option value="conso_11_21_ha">Consommation NAF 2011–2021 (ha)</option>
-                            <option value="artif_ocsge_2021_pct">Artificialisation 2021 (OCS GE, %)</option>
-                            <option value="budget_zan_21_31_ha">Enveloppe ZAN 2021–2031 (ha)</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Territory / Commune Detail Card -->
-            <div class="p-4 space-y-4 flex-1">
-                <div class="flex items-start justify-between gap-2">
-                    <div>
-                        <span id="selection-badge" class="inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200">
-                            Vue régionale
-                        </span>
-                        <h2 id="selection-title" class="text-lg font-bold text-slate-900 mt-1">Île-de-France</h2>
-                        <p id="selection-meta" class="text-xs text-slate-500">1 266 communes · Projection de référence EPSG:2154</p>
-                    </div>
-                    <button id="btn-reset" onclick="resetSelection()" class="hidden text-xs font-medium text-slate-500 hover:text-slate-800 underline shrink-0 mt-1">
-                        Réinitialiser
-                    </button>
-                </div>
-
-                <!-- 4 KPI Cards -->
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
-                        <div id="kpi-conso-lbl" class="text-[11px] font-medium text-slate-500">Consommé (2011–2021)</div>
-                        <div id="kpi-conso" class="text-lg font-bold text-slate-900 mt-0.5">—</div>
-                        <div id="kpi-conso-sub" class="text-[11px] text-slate-500 mt-0.5">—</div>
-                    </div>
-                    <div class="bg-teal-50/60 border border-teal-200/80 rounded-xl p-3">
-                        <div id="kpi-budget-lbl" class="text-[11px] font-medium text-teal-800">Enveloppe ZAN (-50%)</div>
-                        <div id="kpi-budget" class="text-lg font-bold text-teal-900 mt-0.5">—</div>
-                        <div id="kpi-budget-sub" class="text-[11px] text-teal-700 mt-0.5">Objectif 2021–2031</div>
-                    </div>
-                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
-                        <div id="kpi-artif-lbl" class="text-[11px] font-medium text-slate-500">Sol artificialisé (2021)</div>
-                        <div id="kpi-artif" class="text-lg font-bold text-slate-900 mt-0.5">—</div>
-                        <div id="kpi-artif-sub" class="text-[11px] text-slate-500 mt-0.5">Source OCS GE</div>
-                    </div>
-                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
-                        <div id="kpi-pop-lbl" class="text-[11px] font-medium text-slate-500">Population (2018)</div>
-                        <div id="kpi-pop" class="text-lg font-bold text-slate-900 mt-0.5">—</div>
-                        <div id="kpi-surf" class="text-[11px] text-slate-500 mt-0.5">—</div>
-                    </div>
-                </div>
-
-                <!-- Land Use Breakdown Bar -->
-                <div class="border border-slate-200/80 rounded-xl p-3.5 bg-white">
-                    <div class="flex items-center justify-between mb-2">
-                        <h3 id="use-title" class="text-xs font-semibold text-slate-800">Répartition par usage (2011–2021)</h3>
-                    </div>
-                    <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden flex">
-                        <div id="bar-hab" class="bg-blue-600 h-full transition-all" style="width: 0%"></div>
-                        <div id="bar-act" class="bg-amber-500 h-full transition-all" style="width: 0%"></div>
-                        <div id="bar-mix" class="bg-slate-400 h-full transition-all" style="width: 0%"></div>
-                    </div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5 text-[11px] text-slate-600">
-                        <span class="inline-flex items-center gap-1.5">
-                            <span class="w-2.5 h-2.5 rounded-xs bg-blue-600"></span>
-                            <span id="lbl-hab">Habitat</span>: <strong id="val-hab">—</strong>
-                        </span>
-                        <span class="inline-flex items-center gap-1.5">
-                            <span class="w-2.5 h-2.5 rounded-xs bg-amber-500"></span>
-                            <span id="lbl-act">Activité</span>: <strong id="val-act">—</strong>
-                        </span>
-                        <span class="inline-flex items-center gap-1.5">
-                            <span class="w-2.5 h-2.5 rounded-xs bg-slate-400"></span>
-                            <span id="lbl-mix">Mixte</span>: <strong id="val-mix">—</strong>
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Plain-Language Explanation Box -->
-                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 text-xs text-slate-600 leading-relaxed">
-                    <div id="explain-title" class="font-semibold text-slate-800 mb-1">Comment lire ces chiffres ?</div>
-                    <p id="explain-text">
-                        La loi Climat et Résilience (2021) fixe l'objectif Zéro Artificialisation Nette (ZAN) pour 2050, avec une étape intermédiaire de -50 % de consommation d'espaces naturels, agricoles et forestiers entre 2021 et 2031 par rapport à 2011–2021. Cliquez sur une commune sur la carte pour consulter son bilan.
-                    </p>
-                </div>
-
-                <!-- Top 5 Communes in Current Filter -->
-                <div>
-                    <div class="flex items-center justify-between mb-2">
-                        <h3 id="top-title" class="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                            Communes les plus consommatrices (2011–2021)
-                        </h3>
-                    </div>
-                    <div id="top-list" class="divide-y divide-slate-100 border border-slate-200/80 rounded-xl overflow-hidden bg-white"></div>
-                </div>
-
-                <!-- Export CSV Button -->
-                <div class="pt-1 pb-2">
-                    <button onclick="downloadFilteredCSV()"
-                            class="w-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-2">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                            <polyline points="7 10 12 15 17 10"/>
-                            <line x1="12" x2="12" y1="15" y2="3"/>
-                        </svg>
-                        <span id="btn-export-lbl">Télécharger les données filtrées (CSV)</span>
-                    </button>
-                    <p id="sources-note" class="text-[11px] text-slate-400 mt-2.5 text-center leading-snug">
-                        Sources ouvertes : Cerema (Consommation NAF 2009–2021), Mon diagnostic artificialisation (OCS GE 2021), IGN Admin Express.
-                    </p>
-                </div>
-            </div>
-        </aside>
-
-        <!-- Right Map Canvas -->
-        <main class="lg:col-span-8 xl:col-span-8 relative min-h-[480px] lg:min-h-[calc(100vh-65px)]">
-            <div id="map"></div>
-            <div id="loading-overlay" class="absolute inset-0 bg-white/85 flex items-center justify-center z-20">
-                <div class="text-sm font-medium text-slate-600">Chargement des 1 266 communes d'Île-de-France...</div>
-            </div>
-        </main>
+    <!-- Transparent Provenance Banner -->
+    <div id="source-banner" class="bg-slate-100/90 border-b border-slate-200 px-4 py-1.5 text-[11.5px] text-slate-700 flex flex-wrap items-center justify-between gap-2 shrink-0">
+      <div id="source-banner-text">Chargement des données officielles...</div>
+      <div class="text-[11px] text-slate-500 hidden md:block">
+        Survolez ou cliquez sur les termes soulignés (<button type="button" class="glossary-term" data-glossary="ENAF">ENAF</button>, <button type="button" class="glossary-term" data-glossary="Artificialisation">Artificialisation nette</button>, <button type="button" class="glossary-term" data-glossary="Friche">Friche</button>)
+      </div>
     </div>
 
-    <script>
-        const I18N = {
-            fr: {
-                title: "Observatoire ZAN — Île-de-France",
-                subtitle: "Consommation d'espaces naturels, agricoles et forestiers (2011–2021) et trajectoire ZAN 2021–2031 · 1 266 communes",
-                searchLbl: "Rechercher votre commune",
-                searchPh: "Ex. Versailles, Meaux, 77284...",
-                depLbl: "Département",
-                allDeps: "Toute l'Île-de-France (8 dép.)",
-                metricLbl: "Indicateur cartographié",
-                mConso: "Consommation NAF 2011–2021 (ha)",
-                mArtif: "Artificialisation 2021 (OCS GE, %)",
-                mBudget: "Enveloppe ZAN 2021–2031 (ha)",
-                badgeRegion: "Vue régionale",
-                badgeDep: "Vue départementale",
-                badgeCommune: "Fiche communale",
-                reset: "Réinitialiser",
-                kpiConsoLbl: "Consommé (2011–2021)",
-                kpiBudgetLbl: "Enveloppe ZAN (-50%)",
-                kpiBudgetSub: "Objectif 2021–2031",
-                kpiArtifLbl: "Sol artificialisé (2021)",
-                kpiArtifSub: "Source OCS GE",
-                kpiPopLbl: "Population (2018)",
-                pitches: (n) => `≈ ${n} terrains de foot`,
-                useTitle: "Répartition par usage (2011–2021)",
-                hab: "Habitat",
-                act: "Activité",
-                mix: "Mixte",
-                explainTitle: "Comment lire ces chiffres ?",
-                explainText: "La loi Climat et Résilience (2021) fixe l'objectif Zéro Artificialisation Nette (ZAN) pour 2050, avec une étape intermédiaire de -50 % de consommation d'espaces naturels, agricoles et forestiers entre 2021 et 2031 par rapport à 2011–2021. Cliquez sur une commune sur la carte pour consulter son bilan.",
-                topTitle: "Communes les plus consommatrices (2011–2021)",
-                exportBtn: "Télécharger les données filtrées (CSV)",
-                sources: "Sources ouvertes : Cerema (Consommation NAF 2009–2021), Mon diagnostic artificialisation (OCS GE 2021), IGN Admin Express.",
-                communesWord: "communes",
-                areaUnit: "km²",
-                noData: "Aucune consommation enregistrée"
-            },
-            en: {
-                title: "ZAN Observatory — Île-de-France",
-                subtitle: "Natural, agricultural & forest land consumption (2011–2021) and ZAN 2021–2031 trajectory · 1,266 communes",
-                searchLbl: "Search a commune",
-                searchPh: "e.g. Versailles, Meaux, 77284...",
-                depLbl: "Department",
-                allDeps: "All Île-de-France (8 dept.)",
-                metricLbl: "Mapped indicator",
-                mConso: "NAF Consumption 2011–2021 (ha)",
-                mArtif: "Artificialised Share 2021 (OCS GE, %)",
-                mBudget: "ZAN 2021–2031 Envelope (ha)",
-                badgeRegion: "Regional view",
-                badgeDep: "Department view",
-                badgeCommune: "Commune profile",
-                reset: "Reset",
-                kpiConsoLbl: "Consumed (2011–2021)",
-                kpiBudgetLbl: "ZAN Envelope (-50%)",
-                kpiBudgetSub: "2021–2031 target",
-                kpiArtifLbl: "Artificialised soil (2021)",
-                kpiArtifSub: "OCS GE source",
-                kpiPopLbl: "Population (2018)",
-                pitches: (n) => `≈ ${n} football pitches`,
-                useTitle: "Breakdown by land use (2011–2021)",
-                hab: "Housing",
-                act: "Economic",
-                mix: "Mixed",
-                explainTitle: "How to read these figures?",
-                explainText: "France's 2021 Climate & Resilience law sets a Net Zero Artificialisation (ZAN) target for 2050, requiring a 50% reduction in natural, agricultural, and forest land consumption during 2021–2031 compared to 2011–2021. Click any commune on the map to inspect its profile.",
-                topTitle: "Highest land-consuming communes (2011–2021)",
-                exportBtn: "Download filtered data (CSV)",
-                sources: "Open data sources: Cerema (NAF Consumption 2009–2021), Mon diagnostic artificialisation (OCS GE 2021), IGN Admin Express.",
-                communesWord: "communes",
-                areaUnit: "km²",
-                noData: "No land consumption recorded"
-            },
-            es: {
-                title: "Observatorio ZAN — Île-de-France",
-                subtitle: "Consumo de suelo natural, agrícola y forestal (2011–2021) y trayectoria ZAN 2021–2031 · 1.266 comunas",
-                searchLbl: "Buscar una comuna",
-                searchPh: "Ej. Versailles, Meaux, 77284...",
-                depLbl: "Departamento",
-                allDeps: "Toda Île-de-France (8 dep.)",
-                metricLbl: "Indicador en el mapa",
-                mConso: "Consumo NAF 2011–2021 (ha)",
-                mArtif: "Artificialización 2021 (OCS GE, %)",
-                mBudget: "Margen ZAN 2021–2031 (ha)",
-                badgeRegion: "Vista regional",
-                badgeDep: "Vista departamental",
-                badgeCommune: "Ficha comunal",
-                reset: "Restablecer",
-                kpiConsoLbl: "Consumido (2011–2021)",
-                kpiBudgetLbl: "Margen ZAN (-50%)",
-                kpiBudgetSub: "Objetivo 2021–2031",
-                kpiArtifLbl: "Suelo artificializado (2021)",
-                kpiArtifSub: "Fuente OCS GE",
-                kpiPopLbl: "Población (2018)",
-                pitches: (n) => `≈ ${n} campos de fútbol`,
-                useTitle: "Distribución por uso (2011–2021)",
-                hab: "Vivienda",
-                act: "Actividad",
-                mix: "Mixto",
-                explainTitle: "¿Cómo leer estos datos?",
-                explainText: "La ley francesa Climat et Résilience (2021) fija el objetivo Zéro Artificialisation Nette (ZAN) para 2050, reduciendo a la mitad (-50%) el consumo de suelo natural, agrícola y forestal entre 2021 y 2031 respecto a 2011–2021. Haz clic en cualquier comuna del mapa para ver su balance.",
-                topTitle: "Comunas con mayor consumo de suelo (2011–2021)",
-                exportBtn: "Descargar datos filtrados (CSV)",
-                sources: "Fuentes abiertas: Cerema (Consommation NAF 2009–2021), Mon diagnostic artificialisation (OCS GE 2021), IGN Admin Express.",
-                communesWord: "comunas",
-                areaUnit: "km²",
-                noData: "Sin consumo registrado"
-            }
-        };
+    <!-- Main Split Workspace -->
+    <div class="workspace">
+      <!-- Side Panel (Desktop) / Collapsible Bottom Sheet (Mobile) -->
+      <aside id="side-panel" class="side-panel">
+        <!-- Mobile Drawer Handle -->
+        <button id="mobile-sheet-toggle" type="button" class="lg:hidden w-full py-2.5 px-4 flex flex-col items-center border-b border-slate-100 bg-white rounded-t-[18px] shrink-0">
+          <span class="w-10 h-1 rounded-full bg-slate-300 mb-1.5"></span>
+          <span id="mobile-sheet-label" class="text-xs font-semibold text-[#1B4332]">Ouvrir le diagnostic</span>
+        </button>
 
-        let lang = 'fr';
-        let allFeatures = [];
-        let geoLayer = null;
-        let selectedFeature = null;
-        let selectedLayer = null;
-        let currentDep = 'ALL';
-        let currentMetric = 'conso_11_21_ha';
-        let legendControl = null;
+        <div class="side-panel-scroll p-4 space-y-4">
+          <!-- Territory Identity Header -->
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <span id="territory-badge" class="inline-block text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-[#E9F5EE] text-[#1B4332] border border-emerald-200">
+                Vue régionale
+              </span>
+              <h2 id="territory-title" class="text-lg font-bold text-slate-900 mt-1 leading-tight">Île-de-France</h2>
+              <p id="territory-sub" class="text-xs text-slate-500 mt-0.5">Synthèse des 8 départements franciliens</p>
+            </div>
+            <button id="btn-reset-commune" type="button" class="hidden text-xs font-medium text-slate-500 hover:text-slate-900 underline shrink-0 mt-1">
+              Vue régionale
+            </button>
+          </div>
 
-        const map = L.map('map', { zoomControl: true }).setView([48.70, 2.50], 9);
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-            attribution: '&copy; OpenStreetMap &copy; CARTO',
-            maxZoom: 16
-        }).addTo(map);
+          <!-- 3 Pilot Communes Quick Picker -->
+          <div>
+            <div class="text-[10.5px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+              3 communes pilotes contrastées (accès direct)
+            </div>
+            <div id="pilot-buttons" class="grid grid-cols-3 gap-1.5"></div>
+          </div>
 
-        function fmtNum(val, decimals = 1) {
-            if (val === null || val === undefined || isNaN(val)) return '—';
-            const locale = lang === 'en' ? 'en-US' : (lang === 'es' ? 'es-ES' : 'fr-FR');
-            return Number(val).toLocaleString(locale, {
-                minimumFractionDigits: decimals,
-                maximumFractionDigits: decimals
-            });
-        }
+          <!-- 4 Guided Thematic Views -->
+          <div class="grid grid-cols-2 gap-1.5" role="tablist" aria-label="Vues thématiques">
+            <button type="button" role="tab" data-view-tab="change" class="view-tab rounded-lg px-2.5 py-2 text-left text-xs font-semibold">
+              1. Ce qui a changé
+            </button>
+            <button type="button" role="tab" data-view-tab="budget" class="view-tab active rounded-lg px-2.5 py-2 text-left text-xs font-semibold">
+              2. Notre budget sol 2031
+            </button>
+            <button type="button" role="tab" data-view-tab="friches" class="view-tab rounded-lg px-2.5 py-2 text-left text-xs font-semibold">
+              3. Où reconstruire ?
+            </button>
+            <button type="button" role="tab" data-view-tab="renaturer" class="view-tab rounded-lg px-2.5 py-2 text-left text-xs font-semibold">
+              4. Où renaturer ?
+            </button>
+          </div>
 
-        function getColor(val, metric) {
-            if (val === null || val === undefined || isNaN(val)) return '#E2E8F0';
-            if (metric === 'artif_ocsge_2021_pct') {
-                return val > 80 ? '#991B1B' :
-                       val > 60 ? '#DC2626' :
-                       val > 40 ? '#F97316' :
-                       val > 20 ? '#FBBF24' :
-                       val > 10 ? '#FDE68A' : '#FEF9C3';
-            }
-            if (metric === 'budget_zan_21_31_ha') {
-                return val > 25 ? '#115E59' :
-                       val > 15 ? '#0F766E' :
-                       val > 8  ? '#0D9488' :
-                       val > 3  ? '#2DD4BF' :
-                       val > 0.5 ? '#99F6E4' : '#F0FDFA';
-            }
-            // conso_11_21_ha
-            return val > 50 ? '#4C1D95' :
-                   val > 30 ? '#6D28D9' :
-                   val > 15 ? '#8B5CF6' :
-                   val > 5  ? '#A78BFA' :
-                   val > 1  ? '#DDD6FE' : '#F5F3FF';
-        }
+          <!-- Citizen 15-Second Synthesis -->
+          <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3.5 text-xs text-slate-700 leading-relaxed">
+            <p id="citizen-summary-text" class="m-0"></p>
+            <div id="rural-guarantee-box" class="hidden mt-2.5 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[11.5px] text-emerald-950"></div>
+          </div>
 
-        function styleFeature(feature) {
-            const p = feature.properties;
-            const isSelected = selectedFeature && selectedFeature.properties.code_insee === p.code_insee;
-            return {
-                fillColor: getColor(p[currentMetric], currentMetric),
-                weight: isSelected ? 2.4 : 0.45,
-                opacity: 1,
-                color: isSelected ? '#0F172A' : '#94A3B8',
-                fillOpacity: isSelected ? 0.92 : 0.76
-            };
-        }
+          <!-- VIEW PANEL 1: CE QUI A CHANGÉ (IGN SWIPE) -->
+          <section id="view-panel-change" class="hidden space-y-3">
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5 space-y-2.5">
+              <h3 class="text-xs font-bold text-slate-900">Comparateur aérien Avant / Après (IGN Géoplateforme)</h3>
+              <p class="text-xs text-slate-600 leading-relaxed m-0">
+                Faites glisser la poignée verticale au centre de la carte pour observer concrètement l'évolution du tissu bâti et des <button type="button" class="glossary-term" data-glossary="ENAF">ENAF</button> sur votre commune.
+              </p>
+              <div>
+                <label for="hist-period-select" class="block text-[11px] font-semibold text-slate-600 mb-1">
+                  Millésime historique affiché à gauche :
+                </label>
+                <select id="hist-period-select" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800">
+                  <option value="2011-2015">Orthophoto IGN 2011–2015 (début de la décennie de référence)</option>
+                  <option value="2006-2010">Orthophoto IGN 2006–2010 (recul plus long)</option>
+                </select>
+              </div>
+            </div>
+          </section>
 
-        function updateLegend() {
-            if (legendControl) map.removeControl(legendControl);
-            legendControl = L.control({ position: 'bottomright' });
-            legendControl.onAdd = function () {
-                const div = L.DomUtil.create('div', 'legend-box');
-                const t = I18N[lang];
-                let title, grades, unit;
-                if (currentMetric === 'artif_ocsge_2021_pct') {
-                    title = t.mArtif;
-                    grades = [0, 10, 20, 40, 60, 80];
-                    unit = '%';
-                } else if (currentMetric === 'budget_zan_21_31_ha') {
-                    title = t.mBudget;
-                    grades = [0, 0.5, 3, 8, 15, 25];
-                    unit = ' ha';
-                } else {
-                    title = t.mConso;
-                    grades = [0, 1, 5, 15, 30, 50];
-                    unit = ' ha';
-                }
-                let html = `<div class="font-semibold text-slate-800 mb-1.5">${title}</div>`;
-                for (let i = 0; i < grades.length; i++) {
-                    const from = grades[i];
-                    const to = grades[i + 1];
-                    const color = getColor(from + 0.01, currentMetric);
-                    html += `<div class="flex items-center gap-1.5">
-                        <span style="background:${color};width:12px;height:12px;display:inline-block;border:1px solid rgba(15,23,42,0.18);border-radius:2px;"></span>
-                        <span>${from}${to ? '–' + to : '+'}${unit}</span>
-                    </div>`;
-                }
-                div.innerHTML = html;
-                return div;
-            };
-            legendControl.addTo(map);
-        }
+          <!-- VIEW PANEL 2: NOTRE BUDGET SOL 2031 -->
+          <section id="view-panel-budget" class="space-y-3.5">
+            <!-- 3 Core Indicators -->
+            <div class="grid grid-cols-3 gap-2">
+              <div class="rounded-xl border border-slate-200 bg-white p-2.5">
+                <div class="text-[10.5px] text-slate-500 leading-tight">
+                  <button type="button" class="glossary-term text-[10.5px]" data-glossary="ENAF">ENAF</button> 2011–2021
+                </div>
+                <div id="kpi-ref" class="text-sm sm:text-base font-bold text-slate-900 mt-1">—</div>
+                <div class="text-[10px] text-slate-400">Référence Cerema</div>
+              </div>
+              <div class="rounded-xl border border-emerald-200 bg-[#E9F5EE]/70 p-2.5">
+                <div class="text-[10.5px] text-[#1B4332] font-semibold leading-tight">Plafond 2031</div>
+                <div id="kpi-budget" class="text-sm sm:text-base font-bold text-[#1B4332] mt-1">—</div>
+                <div id="kpi-budget-note" class="text-[10px] text-emerald-800 leading-tight">Plafond -50 %</div>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-white p-2.5">
+                <div class="text-[10.5px] text-slate-500 leading-tight">
+                  <button type="button" class="glossary-term text-[10.5px]" data-glossary="OCSGE">OCS GE</button> 2021
+                </div>
+                <div id="kpi-artif" class="text-sm sm:text-base font-bold text-slate-900 mt-1">—</div>
+                <div class="text-[10px] text-slate-400">Sol artificialisé</div>
+              </div>
+            </div>
 
-        function getFilteredFeatures() {
-            if (currentDep === 'ALL') return allFeatures;
-            return allFeatures.filter(f => f.properties.code_dep === currentDep);
-        }
+            <!-- Countdown 2031 Gauge -->
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+              <div class="flex items-center justify-between mb-1.5">
+                <h3 class="text-xs font-bold text-slate-900">Jauge « Compte à rebours 2031 »</h3>
+                <button type="button" class="glossary-term text-[11px]" data-glossary="GarantieRurale">Garantie rurale</button>
+              </div>
+              <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden border border-slate-200">
+                <div id="gauge-fill" class="h-full bg-[#1B4332] transition-all duration-200" style="width: 0%"></div>
+              </div>
+              <p id="gauge-caption" class="text-[11px] text-slate-600 mt-2 mb-0 leading-snug"></p>
+            </div>
 
-        function renderMapLayer(fitBounds = false) {
-            if (geoLayer) map.removeLayer(geoLayer);
-            const filtered = getFilteredFeatures();
+            <!-- Tangible Equivalences -->
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+              <h3 class="text-xs font-bold text-slate-900 mb-2">Ce que cela représente concrètement (2011–2021)</h3>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-lg bg-slate-50 p-2 border border-slate-100">
+                  <div id="eq-foot" class="text-sm font-bold text-[#1B4332]">—</div>
+                  <div class="text-[10.5px] text-slate-500 leading-tight mt-0.5">terrains de foot FIFA</div>
+                </div>
+                <div class="rounded-lg bg-slate-50 p-2 border border-slate-100">
+                  <div id="eq-m2hab" class="text-sm font-bold text-slate-800">—</div>
+                  <div class="text-[10.5px] text-slate-500 leading-tight mt-0.5">consommés / habitant</div>
+                </div>
+                <div class="rounded-lg bg-slate-50 p-2 border border-slate-100">
+                  <div id="eq-rain" class="text-sm font-bold text-[#D97706]">—</div>
+                  <div class="text-[10.5px] text-slate-500 leading-tight mt-0.5">pluie 30 mm non infiltrée*</div>
+                </div>
+              </div>
+              <p class="text-[10.5px] text-slate-500 mt-2 mb-0 leading-snug">
+                * Repère pédagogique : 1 terrain FIFA = 0,714 ha ; lors d'une forte pluie de 30 mm, 1 ha totalement imperméabilisé empêche l'infiltration d'environ 300 m³ d'eau (hypothèse de ruissellement = 100 %).
+              </p>
+            </div>
 
-            geoLayer = L.geoJSON({ type: 'FeatureCollection', features: filtered }, {
-                style: styleFeature,
-                onEachFeature: (feature, layer) => {
-                    const p = feature.properties;
-                    layer.bindTooltip(
-                        `<strong>${p.nom_commune} (${p.code_dep})</strong><br>` +
-                        `2011–2021: ${fmtNum(p.conso_11_21_ha, 1)} ha · OCS GE: ${fmtNum(p.artif_ocsge_2021_pct, 1)}%`,
-                        { sticky: true }
-                    );
-                    layer.on('mouseover', () => {
-                        if (!selectedFeature || selectedFeature.properties.code_insee !== p.code_insee) {
-                            layer.setStyle({ weight: 1.5, color: '#1E293B', fillOpacity: 0.88 });
-                        }
-                    });
-                    layer.on('mouseout', () => {
-                        geoLayer.resetStyle(layer);
-                    });
-                    layer.on('click', () => selectCommune(feature, layer));
-                }
-            }).addTo(map);
+            <!-- Usage Breakdown Chart -->
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+              <h3 class="text-xs font-bold text-slate-900 mb-2">Répartition par destination (2011–2021)</h3>
+              <div class="h-44">
+                <canvas id="chart-usage"></canvas>
+              </div>
+            </div>
 
-            if (fitBounds && filtered.length > 0) {
-                map.fitBounds(geoLayer.getBounds(), { padding: [20, 20] });
-            }
-            updateLegend();
-        }
+            <!-- Fair Comparator Chart -->
+            <div id="comparator-card" class="hidden rounded-xl border border-slate-200 bg-white p-3.5">
+              <h3 class="text-xs font-bold text-slate-900 mb-1">Comparateur équitable</h3>
+              <p class="text-[11px] text-slate-500 mb-2 mt-0">
+                Compare la commune à la moyenne de son département et aux communes franciliennes de même typologie.
+              </p>
+              <div class="h-36">
+                <canvas id="chart-comparator"></canvas>
+              </div>
+            </div>
+          </section>
 
-        function selectCommune(feature, layer = null) {
-            selectedFeature = feature;
-            if (geoLayer) geoLayer.setStyle(styleFeature);
-            if (!layer && geoLayer) {
-                geoLayer.eachLayer(l => {
-                    if (l.feature.properties.code_insee === feature.properties.code_insee) {
-                        layer = l;
-                    }
-                });
-            }
-            if (layer) {
-                selectedLayer = layer;
-                map.fitBounds(layer.getBounds(), { maxZoom: 12, padding: [40, 40] });
-            }
-            updatePanel();
-        }
+          <!-- VIEW PANEL 3: OÙ RECONSTRUIRE ? (CARTOFRICHES) -->
+          <section id="view-panel-friches" class="hidden space-y-3">
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+              <h3 class="text-xs font-bold text-slate-900 mb-1">
+                Mobiliser les <button type="button" class="glossary-term" data-glossary="Friche">friches</button> avant de consommer des terres
+              </h3>
+              <p id="friches-summary" class="text-xs text-slate-600 m-0 leading-relaxed"></p>
+            </div>
+            <div id="friches-list" class="rounded-xl border border-slate-200 bg-white divide-y divide-slate-100 max-h-64 overflow-y-auto"></div>
+          </section>
 
-        function resetSelection() {
-            selectedFeature = null;
-            selectedLayer = null;
-            document.getElementById('commune-search').value = '';
-            if (geoLayer) {
-                geoLayer.setStyle(styleFeature);
-                map.fitBounds(geoLayer.getBounds(), { padding: [20, 20] });
-            }
-            updatePanel();
-        }
+          <!-- VIEW PANEL 4: OÙ RENATURER ? -->
+          <section id="view-panel-renaturer" class="hidden space-y-3">
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5 space-y-2.5">
+              <h3 class="text-xs font-bold text-slate-900">
+                <button type="button" class="glossary-term" data-glossary="Desimpermeabilisation">Désimperméabilisation</button> &amp; contexte environnemental
+              </h3>
+              <p class="text-xs text-slate-600 m-0 leading-relaxed">
+                Rendre le sol perméable (parkings surdimensionnés, cours minérales) prépare le bilan net 2050 (<button type="button" class="glossary-term" data-glossary="Artificialisation">artificialisation nette</button>) et limite ruissellement et chaleur estivale.
+              </p>
+              <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer">
+                <input id="toggle-env-context" type="checkbox" class="mt-0.5 rounded border-slate-300 text-[#1B4332]">
+                <span class="text-xs text-slate-700 leading-snug">
+                  <strong>Activer le contexte environnemental :</strong> mettre en évidence les communes fortement artificialisées (OCS GE ≥ 70 %, sensibilité élevée aux îlots de chaleur urbains et au ruissellement).
+                </span>
+              </label>
+            </div>
+            <div id="renat-list" class="rounded-xl border border-slate-200 bg-white divide-y divide-slate-100"></div>
+          </section>
 
-        function updatePanel() {
-            const t = I18N[lang];
-            const filtered = getFilteredFeatures();
+          <!-- INTERACTIVE SIMULATOR: "ET SI ON FAISAIT AUTREMENT ?" -->
+          <section class="rounded-xl border-2 border-[#1B4332]/20 bg-[#F8FAFC] p-3.5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-xs font-bold text-[#1B4332]">Simulateur : « Et si on faisait autrement ? »</h3>
+                <p class="text-[11px] text-slate-500 m-0">Testez l'impact des choix d'aménagement sur le budget 2021–2031</p>
+              </div>
+              <button id="btn-sim-reset" type="button" class="text-[11px] font-medium text-slate-500 hover:text-slate-800 underline">
+                Remettre à 0
+              </button>
+            </div>
 
-            let title, meta, badge, conso, budget, artif, pop, surf, hab, act, mix;
+            <div class="space-y-2.5">
+              <div>
+                <div class="flex justify-between text-[11.5px] mb-1">
+                  <label for="sim-enaf" class="font-medium text-slate-700">Construire sur terres naturelles/agricoles</label>
+                  <strong id="sim-enaf-val" class="text-slate-900">0,0 ha</strong>
+                </div>
+                <input id="sim-enaf" type="range" min="0" max="20" step="0.5" value="0" class="zan-slider w-full">
+              </div>
 
-            if (selectedFeature) {
-                const p = selectedFeature.properties;
-                badge = t.badgeCommune;
-                title = `${p.nom_commune} (${p.code_dep})`;
-                meta = `${p.code_insee} · ${p.epci_nom || p.nom_dep}`;
-                conso = p.conso_11_21_ha || 0;
-                budget = p.budget_zan_21_31_ha || 0;
-                artif = p.artif_ocsge_2021_pct;
-                pop = p.pop_2018 || 0;
-                surf = p.surface_km2 || 0;
-                hab = p.conso_hab_11_21_ha || 0;
-                act = p.conso_act_11_21_ha || 0;
-                mix = Math.max(0, conso - hab - act);
-                document.getElementById('btn-reset').classList.remove('hidden');
-            } else {
-                const isAll = currentDep === 'ALL';
-                badge = isAll ? t.badgeRegion : t.badgeDep;
-                title = isAll ? 'Île-de-France' : `${filtered[0]?.properties.nom_dep || ''} (${currentDep})`;
-                meta = `${fmtNum(filtered.length, 0)} ${t.communesWord}`;
-                conso = filtered.reduce((s, f) => s + (f.properties.conso_11_21_ha || 0), 0);
-                budget = conso * 0.5;
-                surf = filtered.reduce((s, f) => s + (f.properties.surface_km2 || 0), 0);
-                const artifWeighted = filtered.reduce((s, f) => s + ((f.properties.artif_ocsge_2021_pct || 0) * (f.properties.surface_km2 || 0)), 0);
-                artif = surf > 0 ? artifWeighted / surf : 0;
-                pop = filtered.reduce((s, f) => s + (f.properties.pop_2018 || 0), 0);
-                hab = filtered.reduce((s, f) => s + (f.properties.conso_hab_11_21_ha || 0), 0);
-                act = filtered.reduce((s, f) => s + (f.properties.conso_act_11_21_ha || 0), 0);
-                mix = Math.max(0, conso - hab - act);
-                document.getElementById('btn-reset').classList.add('hidden');
-            }
+              <div>
+                <div class="flex justify-between text-[11.5px] mb-1">
+                  <label for="sim-friche" class="font-medium text-slate-700">Réhabiliter une friche existante (hors budget ENAF)</label>
+                  <strong id="sim-friche-val" class="text-[#1B4332]">0,0 ha</strong>
+                </div>
+                <input id="sim-friche" type="range" min="0" max="20" step="0.5" value="0" class="zan-slider w-full">
+              </div>
 
-            document.getElementById('selection-badge').textContent = badge;
-            document.getElementById('selection-title').textContent = title;
-            document.getElementById('selection-meta').textContent = meta;
+              <div>
+                <div class="flex justify-between text-[11.5px] mb-1">
+                  <label for="sim-renat" class="font-medium text-slate-700">Désimperméabiliser / Renaturer</label>
+                  <strong id="sim-renat-val" class="text-teal-700">0,0 ha</strong>
+                </div>
+                <input id="sim-renat" type="range" min="0" max="20" step="0.5" value="0" class="zan-slider w-full">
+              </div>
+            </div>
 
-            document.getElementById('kpi-conso').textContent = `${fmtNum(conso, 1)} ha`;
-            const pitches = Math.round(conso * 1.4);
-            document.getElementById('kpi-conso-sub').textContent = conso > 0 ? t.pitches(fmtNum(pitches, 0)) : t.noData;
-            document.getElementById('kpi-budget').textContent = `${fmtNum(budget, 1)} ha`;
-            document.getElementById('kpi-artif').textContent = `${fmtNum(artif, 1)} %`;
-            document.getElementById('kpi-pop').textContent = fmtNum(pop, 0);
-            document.getElementById('kpi-surf').textContent = `${fmtNum(surf, 1)} ${t.areaUnit}`;
+            <div class="pt-2 border-t border-slate-200 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-medium text-slate-600">Statut du scénario :</span>
+                <span id="sim-status-badge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-[#1B4332] border border-emerald-200">
+                  Trajectoire respectée
+                </span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="bg-white rounded-lg border border-slate-200 p-2">
+                  <div class="text-[10.5px] text-slate-500">Bilan net projeté</div>
+                  <div id="sim-out-net" class="font-bold text-slate-900">0,00 ha</div>
+                  <div id="sim-out-foot" class="text-[10px] text-slate-400">0,0 terrains</div>
+                </div>
+                <div class="bg-white rounded-lg border border-slate-200 p-2">
+                  <div class="text-[10.5px] text-slate-500">Marge restante 2031</div>
+                  <div id="sim-out-marge" class="font-bold text-[#1B4332]">—</div>
+                  <div class="text-[10px] text-slate-400">Aménagé total : <span id="sim-out-amenage">0,0 ha</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
 
-            const habPct = conso > 0 ? (hab / conso) * 100 : 0;
-            const actPct = conso > 0 ? (act / conso) * 100 : 0;
-            const mixPct = conso > 0 ? Math.max(0, 100 - habPct - actPct) : 0;
-            document.getElementById('bar-hab').style.width = `${habPct}%`;
-            document.getElementById('bar-act').style.width = `${actPct}%`;
-            document.getElementById('bar-mix').style.width = `${mixPct}%`;
-            document.getElementById('val-hab').textContent = `${fmtNum(habPct, 0)}%`;
-            document.getElementById('val-act').textContent = `${fmtNum(actPct, 0)}%`;
-            document.getElementById('val-mix').textContent = `${fmtNum(mixPct, 0)}%`;
+          <!-- MODE EXPERT SECTION -->
+          <section class="expert-only hidden space-y-3.5 pt-2 border-t border-slate-200">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Espace Technique — Mode Expert</span>
+              <span class="text-[10.5px] px-2 py-0.5 rounded bg-slate-800 text-white font-medium">EPSG:2154 / WGS84</span>
+            </div>
 
-            // Top 5 communes in active filter
-            const top5 = [...filtered]
-                .sort((a, b) => (b.properties.conso_11_21_ha || 0) - (a.properties.conso_11_21_ha || 0))
-                .slice(0, 5);
+            <!-- Annual Trajectory Chart -->
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+              <h3 class="text-xs font-bold text-slate-900 mb-1">Trajectoire annuelle 2011–2021 &amp; rythme cible ZAN</h3>
+              <p class="text-[11px] text-slate-500 mt-0 mb-2">
+                Hectares d'ENAF consommés par an (Fichiers fonciers Cerema) vs. rythme annuel moyen compatible avec -50 %.
+              </p>
+              <div class="h-48">
+                <canvas id="chart-annual"></canvas>
+              </div>
+            </div>
 
-            const topList = document.getElementById('top-list');
-            topList.innerHTML = top5.map((f, idx) => {
-                const p = f.properties;
-                return `<button onclick="jumpToCommune('${p.code_insee}')" class="w-full px-3 py-2 flex items-center justify-between text-left hover:bg-slate-50 transition">
-                    <div class="min-w-0 pr-2">
-                        <span class="text-xs font-semibold text-slate-800">${idx + 1}. ${p.nom_commune}</span>
-                        <span class="text-[11px] text-slate-400 ml-1">(${p.code_dep})</span>
-                    </div>
-                    <div class="text-xs font-semibold text-slate-700 shrink-0">${fmtNum(p.conso_11_21_ha, 1)} ha</div>
-                </button>`;
-            }).join('');
-        }
+            <!-- Local Import (CSV Cerema / GeoJSON Cartofriches) -->
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5 space-y-2">
+              <h3 class="text-xs font-bold text-slate-900">Importer vos données locales (Cerema / Cartofriches)</h3>
+              <p class="text-[11px] text-slate-500 m-0 leading-snug">
+                Chargez un fichier CSV du portail de l'artificialisation (colonnes <code>idcom</code> ou <code>code_insee</code>) ou un GeoJSON Cartofriches : tout reste traité localement dans votre navigateur.
+              </p>
+              <label class="inline-flex items-center justify-center w-full gap-2 px-3 py-2 rounded-lg border border-dashed border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer transition">
+                <span>Choisir un CSV Cerema ou un GeoJSON...</span>
+                <input id="input-import-file" type="file" accept=".csv,.geojson,.json" class="hidden">
+              </label>
+              <div id="import-feedback" class="text-[11px]"></div>
+            </div>
 
-        function jumpToCommune(codeInsee) {
-            const feat = allFeatures.find(f => f.properties.code_insee === codeInsee);
-            if (!feat) return;
-            if (currentDep !== 'ALL' && feat.properties.code_dep !== currentDep) {
-                currentDep = 'ALL';
-                document.getElementById('dep-filter').value = 'ALL';
-                renderMapLayer(false);
-            }
-            selectCommune(feat);
-        }
+            <!-- Exports + Printable Fiche -->
+            <div class="grid grid-cols-3 gap-1.5">
+              <button id="btn-export-csv" type="button" class="rounded-lg border border-slate-300 bg-white hover:bg-slate-50 px-2 py-2 text-xs font-semibold text-slate-800 transition">
+                Export CSV
+              </button>
+              <button id="btn-export-geojson" type="button" class="rounded-lg border border-slate-300 bg-white hover:bg-slate-50 px-2 py-2 text-xs font-semibold text-slate-800 transition">
+                GeoJSON
+              </button>
+              <button id="btn-print-fiche" type="button" class="rounded-lg bg-[#1B4332] hover:bg-[#2D6A4F] px-2 py-2 text-xs font-semibold text-white transition">
+                Fiche PDF
+              </button>
+            </div>
 
-        function downloadFilteredCSV() {
-            const rows = getFilteredFeatures().map(f => f.properties);
-            if (!rows.length) return;
-            const headers = Object.keys(rows[0]);
-            const csvLines = [headers.join(',')];
-            for (const r of rows) {
-                csvLines.push(headers.map(h => {
-                    const v = r[h] ?? '';
-                    return typeof v === 'string' && v.includes(',') ? `"${v.replace(/"/g, '""')}"` : v;
-                }).join(','));
-            }
-            const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = currentDep === 'ALL' ? 'idf_zan_communes.csv' : `idf_zan_dep_${currentDep}.csv`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        }
+            <!-- Regulatory & Source Transparency Note -->
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-[11px] text-slate-600 leading-relaxed space-y-1.5">
+              <div class="font-bold text-slate-800">Cadre réglementaire &amp; sources</div>
+              <p class="m-0">
+                <strong>2021–2031 :</strong> suivi de la <em>consommation d'ENAF</em> (Loi Climat et Résilience n° 2021-1104 du 22 août 2021 et Loi n° 2023-630 du 20 juillet 2023) via les <strong>Fichiers fonciers</strong> (DGFiP / Cerema), intégrés dans les <button type="button" class="glossary-term text-[11px]" data-glossary="PLU">PLU / SCoT</button>.
+              </p>
+              <p class="m-0">
+                <strong>Horizon 2050 :</strong> suivi de l'<em>artificialisation nette</em> en solde net via l'<strong>OCS GE</strong> (IGN). Friches issues de <strong>Cartofriches</strong> (Cerema). Fonds cartographiques : <strong>IGN Géoplateforme</strong>.
+              </p>
+            </div>
+          </section>
+        </div>
+      </aside>
 
-        function setLang(newLang) {
-            lang = newLang;
-            const t = I18N[lang];
-            document.documentElement.lang = lang;
-            document.title = t.title;
-            document.getElementById('app-title').textContent = t.title;
-            document.getElementById('app-subtitle').textContent = t.subtitle;
-            document.getElementById('lbl-search').textContent = t.searchLbl;
-            document.getElementById('commune-search').placeholder = t.searchPh;
-            document.getElementById('lbl-dep').textContent = t.depLbl;
-            document.querySelector('#dep-filter option[value="ALL"]').textContent = t.allDeps;
-            document.getElementById('lbl-metric').textContent = t.metricLbl;
-            document.querySelector('#metric-select option[value="conso_11_21_ha"]').textContent = t.mConso;
-            document.querySelector('#metric-select option[value="artif_ocsge_2021_pct"]').textContent = t.mArtif;
-            document.querySelector('#metric-select option[value="budget_zan_21_31_ha"]').textContent = t.mBudget;
-            document.getElementById('btn-reset').textContent = t.reset;
-            document.getElementById('kpi-conso-lbl').textContent = t.kpiConsoLbl;
-            document.getElementById('kpi-budget-lbl').textContent = t.kpiBudgetLbl;
-            document.getElementById('kpi-budget-sub').textContent = t.kpiBudgetSub;
-            document.getElementById('kpi-artif-lbl').textContent = t.kpiArtifLbl;
-            document.getElementById('kpi-artif-sub').textContent = t.kpiArtifSub;
-            document.getElementById('kpi-pop-lbl').textContent = t.kpiPopLbl;
-            document.getElementById('use-title').textContent = t.useTitle;
-            document.getElementById('lbl-hab').textContent = t.hab;
-            document.getElementById('lbl-act').textContent = t.act;
-            document.getElementById('lbl-mix').textContent = t.mix;
-            document.getElementById('explain-title').textContent = t.explainTitle;
-            document.getElementById('explain-text').textContent = t.explainText;
-            document.getElementById('top-title').textContent = t.topTitle;
-            document.getElementById('btn-export-lbl').textContent = t.exportBtn;
-            document.getElementById('sources-note').textContent = t.sources;
+      <!-- Fullscreen Map Stage -->
+      <main id="map-stage" class="map-stage">
+        <div id="map"></div>
 
-            ['fr', 'en', 'es'].forEach(code => {
-                const btn = document.getElementById(`lang-${code}`);
-                if (code === lang) {
-                    btn.className = 'px-2 py-1 text-[11px] font-semibold rounded-md bg-white text-slate-900 shadow-2xs';
-                } else {
-                    btn.className = 'px-2 py-1 text-[11px] font-semibold rounded-md text-slate-500 hover:text-slate-800';
-                }
-            });
+        <!-- Before / After Swipe Overlay (visible only in view "change") -->
+        <div id="swipe-overlay" class="swipe-overlay hidden">
+          <div id="swipe-pill-left" class="swipe-pill swipe-pill-left">Avant · IGN 2011–2015</div>
+          <div class="swipe-pill swipe-pill-right">Après · IGN Actuelle</div>
+          <div id="swipe-divider" class="swipe-divider" style="left: 50%;" title="Glisser pour comparer">
+            <div class="swipe-handle" aria-label="Curseur de comparaison Avant / Après">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 17 4 12 9 7"/>
+                <polyline points="15 7 20 12 15 17"/>
+              </svg>
+            </div>
+          </div>
+        </div>
 
-            updateLegend();
-            updatePanel();
-        }
+        <!-- Loader -->
+        <div id="map-loader" class="absolute inset-0 bg-white/85 z-[600] flex items-center justify-center">
+          <div class="text-xs sm:text-sm font-medium text-slate-700 bg-white px-4 py-2.5 rounded-lg border border-slate-200 shadow-xs">
+            Chargement de la carte IGN et des 1 266 communes d'Île-de-France...
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
 
-        // Event listeners
-        document.getElementById('dep-filter').addEventListener('change', (e) => {
-            currentDep = e.target.value;
-            selectedFeature = null;
-            renderMapLayer(true);
-            updatePanel();
-        });
+  <!-- Dedicated 1-Page Printable Fiche Commune -->
+  <article id="print-sheet"></article>
 
-        document.getElementById('metric-select').addEventListener('change', (e) => {
-            currentMetric = e.target.value;
-            if (geoLayer) geoLayer.setStyle(styleFeature);
-            updateLegend();
-        });
-
-        const searchInput = document.getElementById('commune-search');
-        const searchBox = document.getElementById('search-results');
-
-        searchInput.addEventListener('input', (e) => {
-            const q = e.target.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-            if (q.length < 2) {
-                searchBox.classList.add('hidden');
-                return;
-            }
-            const matches = allFeatures.filter(f => {
-                const name = (f.properties.nom_commune || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-                const code = (f.properties.code_insee || '');
-                return name.includes(q) || code.startsWith(q);
-            }).slice(0, 12);
-
-            if (!matches.length) {
-                searchBox.classList.add('hidden');
-                return;
-            }
-            searchBox.innerHTML = matches.map(f => {
-                const p = f.properties;
-                return `<button class="w-full px-3 py-2 text-left text-xs hover:bg-slate-50 flex items-center justify-between border-b border-slate-100 last:border-0"
-                                onclick="pickSearchResult('${p.code_insee}', '${p.nom_commune.replace(/'/g, "\\'")}')">
-                    <span class="font-medium text-slate-800">${p.nom_commune} <span class="text-slate-400">(${p.code_dep})</span></span>
-                    <span class="text-[11px] text-slate-500">${fmtNum(p.conso_11_21_ha, 1)} ha</span>
-                </button>`;
-            }).join('');
-            searchBox.classList.remove('hidden');
-        });
-
-        function pickSearchResult(codeInsee, name) {
-            searchInput.value = name;
-            searchBox.classList.add('hidden');
-            jumpToCommune(codeInsee);
-        }
-
-        document.addEventListener('click', (e) => {
-            if (!searchInput.contains(e.target) && !searchBox.contains(e.target)) {
-                searchBox.classList.add('hidden');
-            }
-        });
-
-        // Load GeoJSON
-        fetch('data/idf_zan_communes.geojson')
-            .then(r => r.json())
-            .then(data => {
-                allFeatures = data.features;
-                renderMapLayer(true);
-                updatePanel();
-                document.getElementById('loading-overlay').classList.add('hidden');
-            })
-            .catch(err => {
-                document.getElementById('loading-overlay').innerHTML =
-                    `<div class="text-sm text-red-600">Erreur de chargement des données : ${err.message}</div>`;
-            });
-    </script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
