@@ -163,6 +163,7 @@ export class DataService {
       (s, f) => s + (Number(f.properties.artif_ocsge_2021_pct) || 0) * (Number(f.properties.surface_km2) || 0),
       0
     );
+    const totalImperHa = this.communes.reduce((s, f) => s + (Number(f.properties.imper_surface_ha) || 0), 0);
 
     const annTot = Array(10).fill(0);
     const annHab = Array(10).fill(0);
@@ -193,7 +194,10 @@ export class DataService {
       conso_act_11_21_ha: Number(totalAct.toFixed(1)),
       conso_mix_11_21_ha: Number(Math.max(0, totalConso - totalHab - totalAct).toFixed(1)),
       budget_zan_21_31_ha: Number((totalConso * 0.5).toFixed(1)),
+      m2_par_hab: totalPop > 0 ? Number(((totalConso * 10000) / totalPop).toFixed(1)) : 0,
       artif_ocsge_2021_pct: totalSurf > 0 ? Number((artifWeighted / totalSurf).toFixed(1)) : 0,
+      imper_surface_ha: Number(totalImperHa.toFixed(1)),
+      imper_2021_pct: totalSurf > 0 ? Number(((totalImperHa / (totalSurf * 100)) * 100).toFixed(1)) : 0,
       ann_tot: annTot.map((v) => Number(v.toFixed(1))),
       ann_hab: annHab.map((v) => Number(v.toFixed(1))),
       ann_act: annAct.map((v) => Number(v.toFixed(1))),

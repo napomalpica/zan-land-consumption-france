@@ -85,20 +85,33 @@
         </button>
 
         <div class="side-panel-scroll p-4 space-y-3.5">
-          <!-- Scale Selector: Par commune vs Par EPCI (+ Type d'EPCI) -->
-          <div class="ui-card p-3 space-y-2 bg-white">
-            <div class="flex items-center justify-between gap-2">
-              <label for="scale-select" class="text-[11px] font-bold uppercase tracking-wide text-slate-700">
-                Échelle de la carte (<button type="button" class="glossary-term text-[11px]" data-glossary="EPCI">EPCI</button> / Commune)
-              </label>
+          <!-- Scale + Map Indicator Selector -->
+          <div class="ui-card p-3 space-y-2.5 bg-white">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label for="scale-select" class="block text-[10.5px] font-bold uppercase tracking-wide text-slate-700 mb-1">
+                  Échelle (<button type="button" class="glossary-term text-[10.5px]" data-glossary="EPCI">EPCI</button> / Com.)
+                </label>
+                <select id="scale-select" class="w-full rounded-lg border border-slate-300 bg-slate-50 focus:bg-white px-2 py-1.5 text-xs font-semibold text-slate-900 focus:outline-none focus:border-[#0F766E]">
+                  <option value="commune">Par commune (1 266)</option>
+                  <option value="epci">Par EPCI (52)</option>
+                </select>
+              </div>
+              <div>
+                <label for="metric-select" class="block text-[10.5px] font-bold uppercase tracking-wide text-slate-700 mb-1">
+                  Couleur sur la carte
+                </label>
+                <select id="metric-select" class="w-full rounded-lg border border-slate-300 bg-slate-50 focus:bg-white px-2 py-1.5 text-xs font-semibold text-slate-900 focus:outline-none focus:border-[#0F766E]">
+                  <option value="conso_11_21_ha">Hectares pris (2011–21)</option>
+                  <option value="m2_par_hab">m² / habitant</option>
+                  <option value="imper_2021_pct">% imperméabilisé</option>
+                  <option value="artif_ocsge_2021_pct">% artificialisé</option>
+                </select>
+              </div>
             </div>
-            <select id="scale-select" class="w-full rounded-lg border border-slate-300 bg-slate-50 focus:bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 focus:outline-none focus:border-[#0F766E]">
-              <option value="commune">Par commune (1 266 communes)</option>
-              <option value="epci">Par intercommunalité — EPCI (52 EPCI)</option>
-            </select>
 
             <!-- EPCI Type + EPCI Picker (shown when scale = epci) -->
-            <div id="epci-selector-wrap" class="hidden space-y-2 pt-1.5 border-t border-slate-100">
+            <div id="epci-selector-wrap" class="hidden space-y-2 pt-2 border-t border-slate-100">
               <div>
                 <label for="epci-type-select" class="block text-[11px] font-semibold text-slate-600 mb-1">
                   Type d'EPCI :
@@ -122,7 +135,7 @@
             </div>
           </div>
 
-          <!-- Territory Header -->
+          <!-- Territory Header + Shareable Link -->
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
               <span id="territory-badge" class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#F0FDFA] text-[#0F766E] border border-[#99F6E4]">
@@ -131,9 +144,14 @@
               <h2 id="territory-title" class="text-xl font-extrabold text-slate-900 mt-1 leading-tight">Île-de-France</h2>
               <p id="territory-sub" class="text-xs font-medium text-slate-600 mt-0.5">Cliquez sur une commune sur la carte</p>
             </div>
-            <button id="btn-reset-commune" type="button" class="hidden text-xs font-semibold text-[#0F766E] hover:underline shrink-0 mt-1">
-              Tout voir
-            </button>
+            <div class="flex flex-col items-end gap-1 shrink-0 mt-1">
+              <button id="btn-copy-link" type="button" class="text-[11px] font-semibold text-slate-700 hover:text-[#0F766E] px-2 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 transition">
+                Copier le lien
+              </button>
+              <button id="btn-reset-commune" type="button" class="hidden text-[11px] font-semibold text-[#0F766E] hover:underline">
+                Tout voir
+              </button>
+            </div>
           </div>
 
           <!-- EPCI Shortcut Card (shown when a commune is selected in commune scale) -->
@@ -286,18 +304,35 @@
             <div id="friches-list" class="ui-card divide-y divide-slate-200 max-h-64 overflow-y-auto"></div>
           </section>
 
-          <!-- TAB 4: REMETTRE DE LA NATURE + LIEN ÎLOTS DE CHALEUR -->
+          <!-- TAB 4: REMETTRE DE LA NATURE + IMPERMÉABILISATION RÉELLE + LIEN ÎLOTS DE CHALEUR -->
           <section id="view-panel-renaturer" class="hidden space-y-3">
             <div class="ui-card p-3.5 space-y-2.5">
               <h3 class="text-sm font-bold text-slate-900">
                 <button type="button" class="glossary-term" data-glossary="Desimpermeabilisation">Enlever du bitume</button> pour rendre le sol vivant et rafraîchir la ville
               </h3>
 
+              <!-- Official Imperviousness vs Artificialisation Card -->
+              <div class="grid grid-cols-2 gap-2">
+                <div class="rounded-lg bg-rose-50 border border-rose-200 p-2.5">
+                  <div class="text-[11px] font-bold text-rose-900">Sol imperméabilisé (2021)</div>
+                  <div id="renat-imper-pct" class="text-base font-extrabold text-[#E11D48] mt-0.5">—</div>
+                  <div id="renat-imper-ha" class="text-[11px] text-rose-950">Bitume &amp; bâti</div>
+                </div>
+                <div class="rounded-lg bg-slate-50 border border-slate-200 p-2.5">
+                  <div class="text-[11px] font-semibold text-slate-700">Sol artificialisé (OCS GE)</div>
+                  <div id="renat-artif-pct" class="text-base font-extrabold text-slate-900 mt-0.5">—</div>
+                  <div class="text-[11px] text-slate-600">Inclut parcs &amp; jardins</div>
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-600 m-0 leading-snug">
+                Source officielle <strong>Imperméabilisation des sols (Cerema / OCS GE, 2021)</strong> : mesure la part réellement recouverte de bitume, béton ou toitures.
+              </p>
+
               <!-- Toggle High-Imperviousness Overlay -->
               <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-rose-50 border border-rose-200 cursor-pointer">
                 <input id="toggle-env-context" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#E11D48]">
                 <span class="text-xs font-semibold text-slate-900 leading-snug">
-                  Afficher les communes très bétonnées (≥ 70 % de sol artificialisé)
+                  Afficher les communes très imperméabilisées (≥ 50 % de bitume / bâti)
                 </span>
               </label>
 
@@ -310,6 +345,34 @@
             </div>
             <div id="renat-list" class="ui-card divide-y divide-slate-200"></div>
           </section>
+
+          <!-- COLLAPSIBLE TOP 10 RANKING -->
+          <details id="details-top10" class="ui-card p-3">
+            <summary id="top10-summary" class="text-xs font-bold text-slate-900 cursor-pointer select-none">
+              Top 10 — Communes les plus consommatrices
+            </summary>
+            <div id="top10-list" class="mt-2.5 divide-y divide-slate-100 border border-slate-200 rounded-lg overflow-hidden bg-white"></div>
+          </details>
+
+          <!-- COLLAPSIBLE 1 VS 1 COMPARATOR -->
+          <details id="details-compare" class="ui-card p-3">
+            <summary class="text-xs font-bold text-slate-900 cursor-pointer select-none">
+              Comparer 2 territoires côte à côte (A vs B)
+            </summary>
+            <div class="mt-2.5 space-y-2.5">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label for="compare-a" class="block text-[11px] font-semibold text-slate-600 mb-1">Territoire A</label>
+                  <select id="compare-a" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-medium text-slate-900"></select>
+                </div>
+                <div>
+                  <label for="compare-b" class="block text-[11px] font-semibold text-slate-600 mb-1">Territoire B</label>
+                  <select id="compare-b" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-medium text-slate-900"></select>
+                </div>
+              </div>
+              <div id="compare-table-wrap" class="overflow-x-auto"></div>
+            </div>
+          </details>
 
           <!-- COLLAPSIBLE SIMULATOR -->
           <details id="details-simulator" class="rounded-xl border border-[#0F766E] bg-[#F0FDFA] p-3.5 shadow-2xs">
