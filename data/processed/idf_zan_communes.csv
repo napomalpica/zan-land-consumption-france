@@ -1,0 +1,1267 @@
+code_insee,nom_commune,code_dep,nom_dep,epci_nom,pop_2018,pop_var_13_18,surface_km2,conso_11_21_ha,conso_hab_11_21_ha,conso_act_11_21_ha,conso_mix_11_21_ha,budget_zan_21_31_ha,conso_pct_surf,artif_ocsge_2021_pct
+75056,Paris,75,Paris,Métropole du Grand Paris,2175601,-54020,105.432,0.023,0.0,0.0,0.023,0.012,0.0,83.31
+77001,Achères-la-Forêt,77,Seine-et-Marne,CA du Pays de Fontainebleau,1134,-67,12.609,6.518,6.252,0.0,0.127,3.259,0.52,10.41
+77002,Amillis,77,Seine-et-Marne,CA Coulommiers Pays de Brie,830,17,20.146,7.031,4.955,1.906,0.17,3.515,0.35,5.39
+77003,Amponville,77,Seine-et-Marne,CC Pays de Nemours,344,-44,11.928,3.723,1.073,1.882,0.0,1.862,0.31,4.08
+77004,Andrezel,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,287,3,8.078,0.39,0.39,0.0,0.0,0.195,0.05,5.13
+77005,Annet-sur-Marne,77,Seine-et-Marne,CC Plaines et Monts de France,3274,29,13.137,7.295,0.696,2.832,3.529,3.647,0.56,17.93
+77006,Arbonne-la-Forêt,77,Seine-et-Marne,CA du Pays de Fontainebleau,982,-58,15.03,5.831,2.015,1.492,0.0,2.916,0.39,6.49
+77007,Argentières,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,366,-27,2.569,1.133,1.132,0.0,0.002,0.567,0.44,8.94
+77008,Armentières-en-Brie,77,Seine-et-Marne,CC du Pays de l'Ourcq,1234,-103,7.206,1.4,1.28,0.12,0.0,0.7,0.19,7.88
+77009,Arville,77,Seine-et-Marne,CC Gâtinais Val de Loing,124,3,11.417,0.533,0.418,0.0,0.0,0.267,0.05,2.41
+77010,Aubepierre-Ozouer-le-Repos,77,Seine-et-Marne,CC Brie Nangissienne,921,40,26.814,2.67,1.23,1.44,0.0,1.335,0.1,6.42
+77011,Aufferville,77,Seine-et-Marne,CC Gâtinais Val de Loing,506,-36,17.747,0.517,0.472,0.0,0.0,0.258,0.03,3.0
+77012,Augers-en-Brie,77,Seine-et-Marne,CC du Provinois,297,-8,13.397,3.338,2.121,1.052,0.16,1.669,0.25,2.94
+77013,Aulnoy,77,Seine-et-Marne,CA Coulommiers Pays de Brie,358,-21,14.267,3.011,1.222,0.0,0.0,1.506,0.21,3.99
+77014,Avon,77,Seine-et-Marne,CA du Pays de Fontainebleau,13662,-99,3.809,1.097,0.14,0.881,0.0,0.549,0.29,62.26
+77015,Baby,77,Seine-et-Marne,CC Bassée-Montois,95,-4,4.11,0.081,0.081,0.0,0.0,0.041,0.02,3.5
+77016,Bagneaux-sur-Loing,77,Seine-et-Marne,CC Pays de Nemours,1645,-45,5.318,1.498,1.498,0.0,0.0,0.749,0.28,22.89
+77018,Bailly-Romainvilliers,77,Seine-et-Marne,CA Val d'Europe Agglomération,7411,43,8.525,95.584,6.99,63.264,0.518,47.792,11.21,46.38
+77019,Balloy,77,Seine-et-Marne,CC Bassée-Montois,329,1,13.388,4.506,2.331,0.41,0.0,2.253,0.34,4.05
+77020,Bannost-Villegagnon,77,Seine-et-Marne,CC du Provinois,648,-25,19.466,11.479,10.131,0.03,1.067,5.74,0.59,3.96
+77021,Barbey,77,Seine-et-Marne,CC Pays de Montereau,150,-17,4.307,0.403,0.403,0.0,0.0,0.201,0.09,6.01
+77022,Barbizon,77,Seine-et-Marne,CA du Pays de Fontainebleau,1169,-108,5.351,3.124,3.124,0.0,0.0,1.562,0.58,28.35
+77023,Barcy,77,Seine-et-Marne,CA du Pays de Meaux,310,35,7.017,7.655,3.28,0.0,0.0,3.827,1.09,6.09
+77024,Bassevelle,77,Seine-et-Marne,CA Coulommiers Pays de Brie,377,35,17.502,3.042,3.042,0.0,0.0,1.521,0.17,2.83
+77025,Bazoches-lès-Bray,77,Seine-et-Marne,CC Bassée-Montois,862,21,22.648,8.069,4.02,0.367,0.0,4.035,0.36,4.25
+77026,Beauchery-Saint-Martin,77,Seine-et-Marne,CC du Provinois,363,-48,27.839,4.028,2.714,0.685,0.629,2.014,0.14,2.47
+77027,Beaumont-du-Gâtinais,77,Seine-et-Marne,CC Gâtinais Val de Loing,1188,21,16.575,1.966,1.951,0.015,0.0,0.983,0.12,6.28
+77029,Beauvoir,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,198,1,3.957,0.268,0.268,0.0,0.0,0.134,0.07,6.13
+77030,Bellot,77,Seine-et-Marne,CC des Deux Morin,769,-12,16.348,1.828,1.547,0.281,0.0,0.914,0.11,4.97
+77031,Bernay-Vilbert,77,Seine-et-Marne,CC Val Briard,864,19,16.883,15.165,7.397,6.863,0.904,7.582,0.9,6.56
+77032,Beton-Bazoches,77,Seine-et-Marne,CC du Provinois,917,43,18.172,2.283,1.494,0.441,0.349,1.142,0.13,4.98
+77033,Bezalles,77,Seine-et-Marne,CC du Provinois,235,-17,2.651,0.108,0.108,0.0,0.0,0.054,0.04,7.59
+77034,Blandy,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,741,40,14.073,9.132,2.092,0.64,0.0,4.566,0.65,6.84
+77035,Blennes,77,Seine-et-Marne,CC Pays de Montereau,556,-10,20.244,8.866,8.866,0.0,0.0,4.433,0.44,4.55
+77036,Boisdon,77,Seine-et-Marne,CC du Provinois,136,15,4.355,1.244,1.185,0.058,0.0,0.622,0.29,3.38
+77037,Bois-le-Roi,77,Seine-et-Marne,CA du Pays de Fontainebleau,5882,265,6.94,9.077,5.924,2.221,0.503,4.538,1.31,54.6
+77038,Boissettes,77,Seine-et-Marne,CA Melun Val de Seine,404,-38,1.564,0.392,0.392,0.0,0.0,0.196,0.25,32.85
+77039,Boissise-la-Bertrand,77,Seine-et-Marne,CA Melun Val de Seine,1149,-10,7.778,7.148,7.148,0.0,0.0,3.574,0.92,17.61
+77040,Boissise-le-Roi,77,Seine-et-Marne,CA Melun Val de Seine,3768,-8,7.129,6.622,3.014,3.608,0.0,3.311,0.93,29.32
+77041,Boissy-aux-Cailles,77,Seine-et-Marne,CA du Pays de Fontainebleau,285,-22,16.371,0.673,0.629,0.0,0.0,0.337,0.04,2.95
+77042,Boissy-le-Châtel,77,Seine-et-Marne,CA Coulommiers Pays de Brie,3182,77,9.95,20.8,18.454,1.93,0.374,10.4,2.09,22.54
+77043,Boitron,77,Seine-et-Marne,CC des Deux Morin,362,-28,5.136,2.145,1.386,0.692,0.0,1.073,0.42,8.49
+77044,Bombon,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,965,105,15.005,0.609,0.606,0.0,0.0,0.304,0.04,4.92
+77045,Bougligny,77,Seine-et-Marne,CC Gâtinais Val de Loing,719,-11,16.364,0.736,0.645,0.0,0.0,0.368,0.04,4.52
+77046,Boulancourt,77,Seine-et-Marne,CC Pays de Nemours,341,-36,6.473,1.68,1.68,0.0,0.0,0.84,0.26,9.28
+77047,Bouleurs,77,Seine-et-Marne,CA Coulommiers Pays de Brie,1663,200,8.204,6.967,3.141,0.0,0.0,3.483,0.85,12.08
+77048,Bourron-Marlotte,77,Seine-et-Marne,CA du Pays de Fontainebleau,2759,69,11.249,3.492,3.395,0.098,0.0,1.746,0.31,20.71
+77049,Boutigny,77,Seine-et-Marne,CA du Pays de Meaux,854,-23,9.862,5.778,2.57,3.035,0.173,2.889,0.59,14.67
+77050,Bransles,77,Seine-et-Marne,CC Gâtinais Val de Loing,553,15,13.838,1.219,1.206,0.0,0.0,0.609,0.09,5.79
+77051,Bray-sur-Seine,77,Seine-et-Marne,CC Bassée-Montois,2276,-18,2.138,1.193,0.122,0.335,0.735,0.596,0.56,49.16
+77052,Bréau,77,Seine-et-Marne,CC Brie Nangissienne,336,1,1.351,0.859,0.859,0.0,0.0,0.429,0.64,23.53
+77053,Brie-Comte-Robert,77,Seine-et-Marne,CC l'Orée de la Brie,18237,1708,19.947,40.907,5.409,34.865,0.63,20.453,2.05,29.76
+77054,La Brosse-Montceaux,77,Seine-et-Marne,CC Pays de Montereau,752,-17,12.02,13.418,3.758,9.496,0.16,6.709,1.12,7.48
+77055,Brou-sur-Chantereine,77,Seine-et-Marne,CA Paris,4440,26,4.376,11.837,0.0,0.0,0.0,5.918,2.7,20.4
+77056,Burcy,77,Seine-et-Marne,CC Pays de Nemours,149,-13,6.992,0.223,0.223,0.0,0.0,0.112,0.03,2.79
+77057,Bussières,77,Seine-et-Marne,CA Coulommiers Pays de Brie,521,20,8.36,3.146,2.922,0.0,0.224,1.573,0.38,6.29
+77058,Bussy-Saint-Georges,77,Seine-et-Marne,CA Marne et Gondoire,26806,1387,15.288,111.929,33.966,71.3,1.916,55.964,7.32,43.92
+77059,Bussy-Saint-Martin,77,Seine-et-Marne,CA Marne et Gondoire,657,-62,2.449,5.679,1.861,3.804,0.0,2.84,2.32,43.65
+77060,Buthiers,77,Seine-et-Marne,CC Pays de Nemours,726,-24,19.594,1.529,1.529,0.0,0.0,0.764,0.08,5.54
+77061,Cannes-Écluse,77,Seine-et-Marne,CC Pays de Montereau,2472,-108,8.619,1.162,1.107,0.055,0.0,0.581,0.13,18.47
+77062,Carnetin,77,Seine-et-Marne,CA Marne et Gondoire,455,-9,1.603,0.683,0.683,0.0,0.0,0.342,0.43,15.44
+77063,La Celle-sur-Morin,77,Seine-et-Marne,CA Coulommiers Pays de Brie,1284,-6,7.578,3.698,3.693,0.0,0.0,1.849,0.49,10.67
+77065,Cély,77,Seine-et-Marne,CA du Pays de Fontainebleau,1210,30,6.182,5.68,5.52,0.0,0.0,2.84,0.92,25.85
+77066,Cerneux,77,Seine-et-Marne,CC du Provinois,325,8,21.994,7.018,4.609,2.208,0.201,3.509,0.32,3.0
+77067,Cesson,77,Seine-et-Marne,CA Grand Paris Sud Seine Essonne Sénart,10625,1057,7.006,16.873,4.587,10.885,1.4,8.436,2.41,49.88
+77068,Cessoy-en-Montois,77,Seine-et-Marne,CC Bassée-Montois,215,4,5.278,1.851,1.378,0.144,0.0,0.926,0.35,4.91
+77069,Chailly-en-Bière,77,Seine-et-Marne,CA du Pays de Fontainebleau,2064,82,13.113,10.088,7.835,1.128,0.862,5.044,0.77,15.41
+77070,Chailly-en-Brie,77,Seine-et-Marne,CA Coulommiers Pays de Brie,1437,-25,17.938,9.395,8.506,0.889,0.0,4.698,0.52,7.71
+77071,Chaintreaux,77,Seine-et-Marne,CC Gâtinais Val de Loing,887,-30,23.826,4.088,1.21,2.878,0.0,2.044,0.17,6.8
+77072,Chalautre-la-Grande,77,Seine-et-Marne,CC du Provinois,692,-23,18.261,2.78,2.013,0.767,0.0,1.39,0.15,3.66
+77073,Chalautre-la-Petite,77,Seine-et-Marne,CC du Provinois,565,-34,9.373,25.035,1.225,14.266,0.0,12.517,2.67,5.54
+77075,Chalifert,77,Seine-et-Marne,CA Marne et Gondoire,1281,1,2.422,4.656,4.645,0.0,0.011,2.328,1.92,31.25
+77076,Chalmaison,77,Seine-et-Marne,CC Bassée-Montois,754,0,10.058,0.523,0.263,0.202,0.058,0.261,0.05,6.66
+77077,Chambry,77,Seine-et-Marne,CA du Pays de Meaux,986,39,9.745,3.243,2.203,1.04,0.0,1.621,0.33,8.78
+77078,Chamigny,77,Seine-et-Marne,CA Coulommiers Pays de Brie,1331,-45,14.224,5.076,4.494,0.0,0.469,2.538,0.36,8.04
+77079,Champagne-sur-Seine,77,Seine-et-Marne,CC Moret Seine et Loing,6292,3,7.301,3.134,1.915,1.218,0.0,1.567,0.43,28.49
+77080,Champcenest,77,Seine-et-Marne,CC du Provinois,202,22,12.722,1.561,1.482,0.0,0.079,0.78,0.12,2.72
+77081,Champdeuil,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,727,15,4.018,2.038,2.038,0.0,0.0,1.019,0.51,11.44
+77082,Champeaux,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,819,5,13.077,0.806,0.806,0.0,0.0,0.403,0.06,5.38
+77083,Champs-sur-Marne,77,Seine-et-Marne,CA Paris,25610,697,7.685,42.186,8.771,28.517,4.898,21.093,5.49,56.73
+77084,Changis-sur-Marne,77,Seine-et-Marne,CA Coulommiers Pays de Brie,1320,213,7.007,9.03,7.406,1.624,0.0,4.515,1.29,12.74
+77085,Chanteloup-en-Brie,77,Seine-et-Marne,CA Marne et Gondoire,3966,1010,3.184,25.397,6.013,16.674,2.71,12.699,7.98,43.66
+77086,La Chapelle-Gauthier,77,Seine-et-Marne,CC Brie Nangissienne,1447,-27,17.327,8.212,1.424,6.787,0.0,4.106,0.47,5.56
+77087,La Chapelle-Iger,77,Seine-et-Marne,CC Val Briard,170,15,8.728,0.405,0.403,0.0,0.002,0.202,0.05,3.17
+77088,La Chapelle-la-Reine,77,Seine-et-Marne,CA du Pays de Fontainebleau,2400,-121,15.955,2.645,0.602,1.389,0.224,1.323,0.17,9.76
+77089,La Chapelle-Rablais,77,Seine-et-Marne,CC Brie Nangissienne,928,-57,15.456,16.482,10.876,4.527,0.516,8.241,1.07,6.53
+77090,La Chapelle-Saint-Sulpice,77,Seine-et-Marne,CC du Provinois,242,10,6.385,0.416,0.209,0.0,0.207,0.208,0.07,3.36
+77091,Les Chapelles-Bourbon,77,Seine-et-Marne,CC Val Briard,473,64,6.442,0.731,0.729,0.002,0.0,0.366,0.11,5.92
+77093,La Chapelle-Moutils,77,Seine-et-Marne,CC des Deux Morin,443,18,19.468,3.611,3.171,0.0,0.418,1.806,0.19,4.13
+77094,Charmentray,77,Seine-et-Marne,CC Plaines et Monts de France,293,33,4.682,0.871,0.855,0.0,0.0,0.435,0.19,7.27
+77095,Charny,77,Seine-et-Marne,CC Plaines et Monts de France,1347,97,12.548,16.942,10.706,5.776,0.459,8.471,1.35,18.42
+77096,Chartrettes,77,Seine-et-Marne,CA du Pays de Fontainebleau,2544,-58,10.096,3.855,3.011,0.599,0.244,1.927,0.38,18.97
+77097,Chartronges,77,Seine-et-Marne,CC des Deux Morin,295,0,8.238,1.017,1.017,0.0,0.0,0.509,0.12,7.35
+77098,Châteaubleau,77,Seine-et-Marne,CC Brie Nangissienne,361,12,3.386,0.318,0.318,0.0,0.0,0.159,0.09,7.78
+77099,Château-Landon,77,Seine-et-Marne,CC Gâtinais Val de Loing,2945,-253,29.498,8.445,6.727,1.669,0.038,4.222,0.29,10.29
+77100,Le Châtelet-en-Brie,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,4396,-21,22.712,16.096,3.919,7.776,0.0,8.048,0.71,11.32
+77101,Châtenay-sur-Seine,77,Seine-et-Marne,CC Bassée-Montois,1046,78,13.384,2.218,2.218,0.0,0.0,1.109,0.17,6.4
+77102,Châtenoy,77,Seine-et-Marne,CC Pays de Nemours,165,-1,4.964,0.0,0.0,0.0,0.0,0.0,0.0,3.57
+77103,Châtillon-la-Borde,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,217,-1,7.242,4.821,0.265,2.548,0.0,2.411,0.67,4.82
+77104,Châtres,77,Seine-et-Marne,CC Val Briard,689,67,15.154,4.866,4.81,0.056,0.0,2.433,0.32,12.29
+77106,Chauffry,77,Seine-et-Marne,CA Coulommiers Pays de Brie,1023,0,5.15,1.344,1.054,0.29,0.0,0.672,0.26,15.6
+77107,Chaumes-en-Brie,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,3304,328,20.034,11.993,9.526,2.289,0.0,5.997,0.6,11.83
+77108,Chelles,77,Seine-et-Marne,CA Paris,55148,1579,16.01,11.989,1.876,6.189,3.861,5.995,0.75,75.7
+77109,Chenoise-Cucharmoy,77,Seine-et-Marne,CC du Provinois,1633,79,48.748,3.997,1.716,0.856,0.711,1.999,0.08,3.13
+77110,Chenou,77,Seine-et-Marne,CC Gâtinais Val de Loing,320,6,13.788,1.879,1.353,0.0,0.526,0.939,0.14,3.31
+77111,Chessy,77,Seine-et-Marne,CA Val d'Europe Agglomération,5969,1290,5.8,82.597,46.777,32.446,2.763,41.299,14.24,72.57
+77112,Chevrainvilliers,77,Seine-et-Marne,CC Pays de Nemours,250,29,8.945,1.287,0.845,0.442,0.0,0.644,0.14,3.86
+77113,Chevru,77,Seine-et-Marne,CA Coulommiers Pays de Brie,1102,6,13.971,2.124,1.692,0.432,0.0,1.062,0.15,5.03
+77114,Chevry-Cossigny,77,Seine-et-Marne,CC l'Orée de la Brie,3939,-25,16.792,2.106,2.106,0.0,0.0,1.053,0.13,11.77
+77115,Chevry-en-Sereine,77,Seine-et-Marne,CC Pays de Montereau,518,2,22.853,2.291,2.205,0.0,0.0,1.145,0.1,3.23
+77116,Choisy-en-Brie,77,Seine-et-Marne,CC des Deux Morin,1320,-54,25.134,8.592,7.61,0.912,0.07,4.296,0.34,5.58
+77117,Citry,77,Seine-et-Marne,CA Coulommiers Pays de Brie,937,109,5.056,3.003,3.003,0.0,0.0,1.501,0.59,11.92
+77118,Claye-Souilly,77,Seine-et-Marne,CA Roissy Pays de France,12264,665,15.085,60.673,8.823,42.788,9.029,30.337,4.02,37.12
+77119,Clos-Fontaine,77,Seine-et-Marne,CC Brie Nangissienne,255,-15,5.975,7.941,1.413,6.443,0.0,3.97,1.33,6.7
+77120,Cocherel,77,Seine-et-Marne,CC du Pays de l'Ourcq,630,-1,8.301,0.299,0.299,0.0,0.0,0.149,0.04,4.44
+77121,Collégien,77,Seine-et-Marne,CA Marne et Gondoire,3380,141,3.385,36.669,1.062,35.606,0.0,18.334,10.83,60.68
+77122,Combs-la-Ville,77,Seine-et-Marne,CA Grand Paris Sud Seine Essonne Sénart,21811,-275,14.527,13.08,1.108,11.939,0.033,6.54,0.9,43.73
+77123,Compans,77,Seine-et-Marne,CA Roissy Pays de France,811,19,5.304,6.667,1.087,5.539,0.041,3.334,1.26,39.95
+77124,Conches-sur-Gondoire,77,Seine-et-Marne,CA Marne et Gondoire,1756,32,1.515,1.941,1.939,0.0,0.0,0.97,1.28,49.54
+77125,Condé-Sainte-Libiaire,77,Seine-et-Marne,CA Coulommiers Pays de Brie,1425,5,2.124,4.614,4.166,0.0,0.018,2.307,2.17,36.25
+77126,Congis-sur-Thérouanne,77,Seine-et-Marne,CC du Pays de l'Ourcq,1762,-39,15.223,2.691,1.498,1.166,0.0,1.346,0.18,8.08
+77127,Coubert,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,1881,-198,8.392,2.942,0.714,1.996,0.001,1.471,0.35,15.38
+77128,Couilly-Pont-aux-Dames,77,Seine-et-Marne,CA Coulommiers Pays de Brie,2125,-50,4.721,5.372,4.704,0.662,0.0,2.686,1.14,28.21
+77129,Coulombs-en-Valois,77,Seine-et-Marne,CC du Pays de l'Ourcq,565,-67,22.531,0.68,0.233,0.0,0.0,0.34,0.03,4.4
+77130,Coulommes,77,Seine-et-Marne,CA Coulommiers Pays de Brie,459,47,3.667,3.867,3.534,0.2,0.0,1.933,1.05,9.73
+77131,Coulommiers,77,Seine-et-Marne,CA Coulommiers Pays de Brie,14757,32,10.921,28.263,5.416,22.817,0.03,14.131,2.59,49.44
+77132,Coupvray,77,Seine-et-Marne,CA Val d'Europe Agglomération,2860,266,8.095,33.942,12.031,4.154,0.056,16.971,4.19,37.8
+77133,Courcelles-en-Bassée,77,Seine-et-Marne,CC Pays de Montereau,201,-40,10.793,0.466,0.466,0.0,0.0,0.233,0.04,5.68
+77134,Courchamp,77,Seine-et-Marne,CC du Provinois,147,-6,12.442,0.134,0.134,0.0,0.0,0.067,0.01,2.94
+77135,Courpalay,77,Seine-et-Marne,CC Val Briard,1305,-144,14.74,6.572,6.288,0.097,0.166,3.286,0.45,7.15
+77136,Courquetaine,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,192,-11,7.807,0.0,0.0,0.0,0.0,0.0,0.0,5.39
+77137,Courtacon,77,Seine-et-Marne,CC du Provinois,235,-13,12.132,2.795,1.167,0.975,0.0,1.397,0.23,3.22
+77138,Courtomer,77,Seine-et-Marne,CC Val Briard,537,15,4.617,1.897,1.758,0.139,0.0,0.948,0.41,9.27
+77139,Courtry,77,Seine-et-Marne,CA Paris,6658,232,4.166,11.419,4.253,7.166,0.0,5.709,2.74,49.27
+77140,Coutençon,77,Seine-et-Marne,CC Bassée-Montois,290,-1,6.28,0.604,0.604,0.0,0.0,0.302,0.1,3.46
+77141,Coutevroult,77,Seine-et-Marne,CA Coulommiers Pays de Brie,1138,74,7.204,16.281,2.374,1.066,0.0,8.141,2.26,15.8
+77142,Crécy-la-Chapelle,77,Seine-et-Marne,CA Coulommiers Pays de Brie,4669,416,15.456,13.579,10.99,0.214,0.197,6.789,0.88,22.03
+77143,Crégy-lès-Meaux,77,Seine-et-Marne,CA du Pays de Meaux,5145,434,3.659,11.702,8.944,2.758,0.0,5.851,3.2,35.02
+77144,Crèvecœur-en-Brie,77,Seine-et-Marne,CC Val Briard,417,56,9.232,1.058,1.058,0.0,0.0,0.529,0.11,4.82
+77145,Crisenoy,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,640,-7,12.896,8.08,1.493,6.587,0.0,4.04,0.63,6.6
+77146,Croissy-Beaubourg,77,Seine-et-Marne,CA Paris,2007,1,10.875,5.995,0.0,5.488,0.0,2.998,0.55,25.69
+77147,La Croix-en-Brie,77,Seine-et-Marne,CC Brie Nangissienne,669,-4,29.517,2.112,2.112,0.0,0.0,1.056,0.07,2.81
+77148,Crouy-sur-Ourcq,77,Seine-et-Marne,CC du Pays de l'Ourcq,1869,18,19.419,3.401,2.412,0.0,0.137,1.701,0.18,6.16
+77150,Cuisy,77,Seine-et-Marne,CC Plaines et Monts de France,447,23,3.353,1.228,1.228,0.0,0.0,0.614,0.37,8.85
+77151,Dagny,77,Seine-et-Marne,CA Coulommiers Pays de Brie,285,-48,7.887,0.525,0.37,0.0,0.155,0.263,0.07,5.08
+77152,Dammarie-les-Lys,77,Seine-et-Marne,CA Melun Val de Seine,22177,1083,10.255,12.07,3.316,6.593,2.162,6.035,1.18,55.25
+77153,Dammartin-en-Goële,77,Seine-et-Marne,CA Roissy Pays de France,10196,1527,8.971,50.809,30.029,19.101,1.19,25.404,5.66,39.52
+77154,Dammartin-sur-Tigeaux,77,Seine-et-Marne,CA Coulommiers Pays de Brie,1101,136,9.052,5.934,5.42,0.492,0.022,2.967,0.66,8.64
+77155,Dampmart,77,Seine-et-Marne,CA Marne et Gondoire,3404,209,5.958,5.204,4.835,0.363,0.0,2.602,0.87,21.07
+77156,Darvault,77,Seine-et-Marne,CC Pays de Nemours,890,54,7.82,14.663,1.071,0.935,0.0,7.331,1.88,9.85
+77157,Dhuisy,77,Seine-et-Marne,CC du Pays de l'Ourcq,305,12,8.148,1.804,1.437,0.084,0.0,0.902,0.22,10.05
+77158,Diant,77,Seine-et-Marne,CC Pays de Montereau,198,15,10.984,1.452,1.355,0.0,0.0,0.726,0.13,2.93
+77159,Donnemarie-Dontilly,77,Seine-et-Marne,CC Bassée-Montois,2790,-123,12.079,3.286,1.916,0.251,1.119,1.643,0.27,13.65
+77161,Dormelles,77,Seine-et-Marne,CC Moret Seine et Loing,805,-16,12.996,0.781,0.781,0.0,0.0,0.391,0.06,6.9
+77162,Doue,77,Seine-et-Marne,CC des Deux Morin,1045,46,20.04,6.788,4.464,2.324,0.0,3.394,0.34,5.06
+77163,Douy-la-Ramée,77,Seine-et-Marne,CC du Pays de l'Ourcq,347,27,7.956,2.156,2.156,0.0,0.0,1.078,0.27,4.48
+77164,Échouboulains,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,557,21,20.882,5.534,0.843,4.19,0.501,2.767,0.27,3.75
+77165,Les Écrennes,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,606,9,18.539,5.755,0.885,4.87,0.0,2.877,0.31,4.86
+77167,Égligny,77,Seine-et-Marne,CC Bassée-Montois,327,8,16.632,0.555,0.356,0.0,0.0,0.277,0.03,3.51
+77168,Égreville,77,Seine-et-Marne,CC Gâtinais Val de Loing,2148,-4,31.693,6.68,4.328,2.282,0.0,3.34,0.21,7.75
+77169,Émerainville,77,Seine-et-Marne,CA Paris,7689,245,5.365,6.31,0.294,6.016,0.0,3.155,1.18,47.7
+77171,Esbly,77,Seine-et-Marne,CA Val d'Europe Agglomération,6339,150,3.112,5.063,4.29,0.398,0.0,2.532,1.63,65.42
+77172,Esmans,77,Seine-et-Marne,CC Pays de Montereau,893,-4,17.832,2.762,0.989,1.773,0.0,1.381,0.15,5.78
+77173,Étrépilly,77,Seine-et-Marne,CC du Pays de l'Ourcq,864,6,13.24,0.134,0.134,0.0,0.0,0.067,0.01,3.44
+77174,Everly,77,Seine-et-Marne,CC Bassée-Montois,586,-19,8.772,0.743,0.743,0.0,0.0,0.372,0.08,5.5
+77175,Évry-Grégy-sur-Yerre,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,2942,354,19.09,15.2,11.98,1.603,1.523,7.6,0.8,10.09
+77176,Faremoutiers,77,Seine-et-Marne,CA Coulommiers Pays de Brie,2885,372,10.9,10.461,6.918,3.047,0.166,5.23,0.96,13.34
+77177,Favières,77,Seine-et-Marne,CC Val Briard,1125,37,28.352,4.438,4.438,0.0,0.0,2.219,0.16,3.58
+77178,Faÿ-lès-Nemours,77,Seine-et-Marne,CC Pays de Nemours,491,12,7.822,4.021,3.996,0.0,0.0,2.01,0.51,6.45
+77179,Féricy,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,586,5,9.308,0.574,0.574,0.0,0.0,0.287,0.06,5.93
+77180,Férolles-Attilly,77,Seine-et-Marne,CC Les Portes Briardes entre Villes et Forêts,1260,102,12.772,4.508,2.082,1.857,0.24,2.254,0.35,11.02
+77181,Ferrières-en-Brie,77,Seine-et-Marne,CA Marne et Gondoire,3483,690,6.16,92.909,15.836,77.073,0.0,46.455,15.08,40.5
+77182,La Ferté-Gaucher,77,Seine-et-Marne,CC des Deux Morin,4902,132,17.376,3.613,1.721,1.812,0.04,1.806,0.21,16.25
+77183,La Ferté-sous-Jouarre,77,Seine-et-Marne,CA Coulommiers Pays de Brie,9586,82,10.05,17.361,11.797,5.503,0.061,8.681,1.73,33.44
+77184,Flagy,77,Seine-et-Marne,CC Moret Seine et Loing,635,-9,7.182,1.766,1.766,0.0,0.0,0.883,0.25,6.0
+77185,Fleury-en-Bière,77,Seine-et-Marne,CA du Pays de Fontainebleau,652,-1,13.955,4.984,0.156,4.168,0.0,2.492,0.36,6.69
+77186,Fontainebleau,77,Seine-et-Marne,CA du Pays de Fontainebleau,15407,568,172.287,2.168,0.889,1.132,0.0,1.084,0.01,4.51
+77187,Fontaine-Fourches,77,Seine-et-Marne,CC Bassée-Montois,595,-1,11.989,1.141,0.574,0.018,0.548,0.57,0.1,5.65
+77188,Fontaine-le-Port,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,1010,51,7.908,1.355,1.316,0.0,0.0,0.677,0.17,12.33
+77190,Fontains,77,Seine-et-Marne,CC Brie Nangissienne,255,21,14.359,2.391,1.131,0.0,0.143,1.195,0.17,2.97
+77191,Fontenailles,77,Seine-et-Marne,CC Brie Nangissienne,1058,-18,27.402,8.372,4.339,4.034,0.0,4.186,0.31,5.0
+77192,Fontenay-Trésigny,77,Seine-et-Marne,CC Val Briard,5678,361,22.168,8.067,4.641,2.575,0.575,4.034,0.36,16.2
+77193,Forfry,77,Seine-et-Marne,CA du Pays de Meaux,226,-30,5.818,0.167,0.167,0.0,0.0,0.083,0.03,3.72
+77194,Forges,77,Seine-et-Marne,CC Pays de Montereau,408,-15,13.327,4.683,1.694,2.972,0.0,2.341,0.35,8.35
+77195,Fouju,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,573,-15,7.787,4.421,0.598,3.823,0.0,2.211,0.57,10.04
+77196,Fresnes-sur-Marne,77,Seine-et-Marne,CC Plaines et Monts de France,931,253,7.487,37.534,0.204,29.632,0.508,18.767,5.01,30.63
+77197,Frétoy,77,Seine-et-Marne,CC du Provinois,167,6,6.564,1.558,1.06,0.184,0.314,0.779,0.24,3.64
+77198,Fromont,77,Seine-et-Marne,CC Pays de Nemours,242,35,10.665,0.202,0.202,0.0,0.0,0.101,0.02,2.76
+77199,Fublaines,77,Seine-et-Marne,CA du Pays de Meaux,1386,232,5.48,5.286,5.099,0.071,0.113,2.643,0.96,11.48
+77200,Garentreville,77,Seine-et-Marne,CC Pays de Nemours,116,10,6.396,0.746,0.401,0.0,0.0,0.373,0.12,2.24
+77201,Gastins,77,Seine-et-Marne,CC Brie Nangissienne,682,-28,14.94,7.585,5.516,2.069,0.0,3.793,0.51,4.04
+77202,La Genevraye,77,Seine-et-Marne,CC Moret Seine et Loing,796,131,13.31,7.936,5.674,2.249,0.012,3.968,0.6,6.87
+77203,Germigny-l'Évêque,77,Seine-et-Marne,CA du Pays de Meaux,1316,-29,11.744,3.971,1.999,1.973,0.0,1.986,0.34,10.26
+77204,Germigny-sous-Coulombs,77,Seine-et-Marne,CC du Pays de l'Ourcq,210,1,6.547,0.167,0.167,0.0,0.0,0.084,0.03,6.26
+77205,Gesvres-le-Chapitre,77,Seine-et-Marne,CA du Pays de Meaux,149,-10,4.237,0.07,0.0,0.0,0.0,0.035,0.02,2.83
+77206,Giremoutiers,77,Seine-et-Marne,CA Coulommiers Pays de Brie,179,32,6.005,25.484,2.121,23.363,0.0,12.742,4.24,5.47
+77207,Gironville,77,Seine-et-Marne,CC Gâtinais Val de Loing,153,-6,13.736,1.452,1.452,0.0,0.0,0.726,0.11,2.08
+77208,Gouaix,77,Seine-et-Marne,CC Bassée-Montois,1440,-13,14.103,1.76,1.638,0.0,0.122,0.88,0.12,9.86
+77209,Gouvernes,77,Seine-et-Marne,CA Marne et Gondoire,1183,65,2.766,2.327,2.084,0.178,0.064,1.163,0.84,26.15
+77210,La Grande-Paroisse,77,Seine-et-Marne,CC Pays de Montereau,2809,113,29.071,85.556,4.993,80.094,0.469,42.778,2.94,11.56
+77211,Grandpuits-Bailly-Carrois,77,Seine-et-Marne,CC Brie Nangissienne,1025,10,24.461,9.461,2.835,6.625,0.0,4.73,0.39,12.44
+77212,Gravon,77,Seine-et-Marne,CC Bassée-Montois,164,15,7.591,0.702,0.071,0.008,0.0,0.351,0.09,7.71
+77214,Gressy,77,Seine-et-Marne,CA Roissy Pays de France,821,-62,3.347,0.323,0.181,0.0,0.0,0.162,0.1,12.46
+77215,Gretz-Armainvilliers,77,Seine-et-Marne,CC Les Portes Briardes entre Villes et Forêts,8566,158,13.55,15.523,2.32,13.001,0.203,7.762,1.15,32.46
+77216,Grez-sur-Loing,77,Seine-et-Marne,CC Pays de Nemours,1413,-4,13.054,3.72,2.212,0.88,0.049,1.86,0.28,11.61
+77217,Grisy-Suisnes,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,2505,124,18.279,17.764,7.352,9.851,0.393,8.882,0.97,12.98
+77218,Grisy-sur-Seine,77,Seine-et-Marne,CC Bassée-Montois,110,5,6.568,12.603,0.093,0.115,0.0,6.301,1.92,3.35
+77219,Guérard,77,Seine-et-Marne,CA Coulommiers Pays de Brie,2551,268,19.788,10.702,10.5,0.115,0.087,5.351,0.54,10.37
+77220,Guercheville,77,Seine-et-Marne,CC Pays de Nemours,268,-15,9.209,0.356,0.356,0.0,0.0,0.178,0.04,2.96
+77221,Guermantes,77,Seine-et-Marne,CA Marne et Gondoire,1151,-14,1.261,0.097,0.047,0.05,0.0,0.048,0.08,73.02
+77222,Guignes,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,4253,895,5.715,16.175,11.766,4.357,0.0,8.088,2.83,24.96
+77223,Gurcy-le-Châtel,77,Seine-et-Marne,CC Bassée-Montois,568,-6,12.702,1.158,1.158,0.0,0.0,0.579,0.09,5.77
+77224,Hautefeuille,77,Seine-et-Marne,CA Coulommiers Pays de Brie,256,-68,9.802,0.422,0.422,0.0,0.0,0.211,0.04,4.3
+77225,La Haute-Maison,77,Seine-et-Marne,CA Coulommiers Pays de Brie,309,-17,12.962,4.334,4.041,0.0,0.0,2.167,0.33,3.21
+77226,Héricy,77,Seine-et-Marne,CA du Pays de Fontainebleau,2572,45,10.718,4.385,2.229,2.086,0.052,2.193,0.41,15.89
+77227,Hermé,77,Seine-et-Marne,CC Bassée-Montois,633,-13,15.956,3.443,2.826,0.0,0.0,1.721,0.22,6.3
+77228,Hondevilliers,77,Seine-et-Marne,CC des Deux Morin,254,6,5.526,1.511,1.511,0.0,0.0,0.755,0.27,6.3
+77229,La Houssaye-en-Brie,77,Seine-et-Marne,CC Val Briard,1633,12,12.447,10.498,7.053,3.106,0.338,5.249,0.84,12.02
+77230,Ichy,77,Seine-et-Marne,CC Gâtinais Val de Loing,163,-23,7.761,0.494,0.494,0.0,0.0,0.247,0.06,2.34
+77231,Isles-les-Meldeuses,77,Seine-et-Marne,CC du Pays de l'Ourcq,813,15,6.86,0.787,0.787,0.0,0.0,0.394,0.11,24.75
+77232,Isles-lès-Villenoy,77,Seine-et-Marne,CA du Pays de Meaux,1082,163,7.007,27.301,4.202,23.094,0.0,13.65,3.9,25.24
+77233,Iverny,77,Seine-et-Marne,CC Plaines et Monts de France,586,10,1.755,0.0,0.0,0.0,0.0,0.0,0.0,14.74
+77234,Jablines,77,Seine-et-Marne,CA Marne et Gondoire,691,8,8.082,0.812,0.704,0.108,0.0,0.406,0.1,17.23
+77235,Jaignes,77,Seine-et-Marne,CC du Pays de l'Ourcq,311,46,10.154,1.832,1.832,0.0,0.0,0.916,0.18,5.2
+77236,Jaulnes,77,Seine-et-Marne,CC Bassée-Montois,353,-19,15.855,0.839,0.109,0.73,0.0,0.42,0.05,3.78
+77237,Jossigny,77,Seine-et-Marne,CA Marne et Gondoire,671,19,9.626,19.953,2.271,15.145,0.0,9.976,2.07,11.89
+77238,Jouarre,77,Seine-et-Marne,CA Coulommiers Pays de Brie,4350,160,42.306,6.453,6.242,0.191,0.02,3.227,0.15,5.38
+77239,Jouy-le-Châtel,77,Seine-et-Marne,CC du Provinois,1504,-29,37.671,11.711,6.857,2.165,0.268,5.856,0.31,4.8
+77240,Jouy-sur-Morin,77,Seine-et-Marne,CC des Deux Morin,2129,-28,18.449,7.08,6.918,0.112,0.0,3.54,0.38,9.81
+77241,Juilly,77,Seine-et-Marne,CA Roissy Pays de France,1989,-253,7.765,0.098,0.098,0.0,0.0,0.049,0.01,9.98
+77242,Jutigny,77,Seine-et-Marne,CC Bassée-Montois,542,1,4.594,0.377,0.377,0.0,0.0,0.189,0.08,7.99
+77243,Lagny-sur-Marne,77,Seine-et-Marne,CA Marne et Gondoire,21354,636,5.784,17.411,3.541,13.849,0.0,8.706,3.01,81.89
+77244,Larchant,77,Seine-et-Marne,CC Pays de Nemours,686,-74,29.272,8.214,5.032,1.182,0.0,4.107,0.28,3.38
+77245,Laval-en-Brie,77,Seine-et-Marne,CC Pays de Montereau,429,-34,20.253,14.32,12.737,0.488,0.0,7.16,0.71,2.8
+77246,Léchelle,77,Seine-et-Marne,CC du Provinois,592,21,21.941,2.602,2.085,0.158,0.0,1.301,0.12,4.25
+77247,Lescherolles,77,Seine-et-Marne,CC des Deux Morin,453,-32,11.03,1.446,1.425,0.0,0.0,0.723,0.13,4.31
+77248,Lesches,77,Seine-et-Marne,CA Marne et Gondoire,758,75,4.115,2.791,2.351,0.441,0.0,1.396,0.68,10.54
+77249,Lésigny,77,Seine-et-Marne,CC Les Portes Briardes entre Villes et Forêts,7157,-264,10.026,0.14,0.14,0.0,0.0,0.07,0.01,39.35
+77250,Leudon-en-Brie,77,Seine-et-Marne,CC des Deux Morin,163,-4,4.328,0.431,0.431,0.0,0.0,0.215,0.1,4.05
+77251,Lieusaint,77,Seine-et-Marne,CA Grand Paris Sud Seine Essonne Sénart,13410,2377,11.953,90.427,6.056,54.935,0.935,45.214,7.57,50.56
+77252,Limoges-Fourches,77,Seine-et-Marne,CA Melun Val de Seine,508,54,7.975,9.269,3.583,4.378,0.157,4.634,1.16,11.93
+77253,Lissy,77,Seine-et-Marne,CA Melun Val de Seine,259,60,6.736,3.035,2.842,0.108,0.085,1.518,0.45,3.55
+77254,Liverdy-en-Brie,77,Seine-et-Marne,CC Val Briard,1300,-10,9.127,5.039,4.996,0.042,0.0,2.519,0.55,11.48
+77255,Livry-sur-Seine,77,Seine-et-Marne,CA Melun Val de Seine,2081,175,5.348,3.494,1.308,2.186,0.0,1.747,0.65,18.14
+77256,Lizines,77,Seine-et-Marne,CC Bassée-Montois,186,1,5.815,0.559,0.499,0.0,0.0,0.28,0.1,4.17
+77257,Lizy-sur-Ourcq,77,Seine-et-Marne,CC du Pays de l'Ourcq,3535,-77,11.179,0.774,0.297,0.324,0.153,0.387,0.07,14.33
+77258,Lognes,77,Seine-et-Marne,CA Paris,14268,247,3.999,14.401,5.044,7.676,1.681,7.201,3.6,78.19
+77259,Longperrier,77,Seine-et-Marne,CA Roissy Pays de France,2344,-126,4.647,14.705,7.269,7.399,0.0,7.352,3.16,15.68
+77260,Longueville,77,Seine-et-Marne,CC du Provinois,1785,-17,5.597,3.449,0.649,0.901,1.899,1.725,0.62,19.11
+77261,Lorrez-le-Bocage-Préaux,77,Seine-et-Marne,CC Gâtinais Val de Loing,1199,-84,19.848,8.968,4.304,4.314,0.02,4.484,0.45,7.14
+77262,Louan-Villegruis-Fontaine,77,Seine-et-Marne,CC du Provinois,484,-30,37.98,4.499,2.875,1.044,0.321,2.25,0.12,2.39
+77263,Luisetaines,77,Seine-et-Marne,CC Bassée-Montois,240,-1,5.06,0.304,0.304,0.0,0.0,0.152,0.06,5.45
+77264,Lumigny-Nesles-Ormeaux,77,Seine-et-Marne,CC Val Briard,1527,-16,36.359,6.124,5.662,0.206,0.049,3.062,0.17,5.45
+77265,Luzancy,77,Seine-et-Marne,CA Coulommiers Pays de Brie,1112,11,6.615,2.301,2.301,0.0,0.0,1.15,0.35,13.09
+77266,Machault,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,781,10,16.272,2.648,2.601,0.0,0.048,1.324,0.16,4.28
+77267,La Madeleine-sur-Loing,77,Seine-et-Marne,CC Gâtinais Val de Loing,357,13,6.168,0.276,0.276,0.0,0.0,0.138,0.04,6.79
+77268,Magny-le-Hongre,77,Seine-et-Marne,CA Val d'Europe Agglomération,8876,1154,4.674,87.677,34.007,35.127,1.175,43.838,18.76,61.12
+77269,Maincy,77,Seine-et-Marne,CA Melun Val de Seine,1798,83,10.27,8.185,7.036,0.0,0.0,4.092,0.8,14.07
+77270,Maisoncelles-en-Brie,77,Seine-et-Marne,CA Coulommiers Pays de Brie,917,55,13.539,14.44,4.517,9.882,0.0,7.22,1.07,8.03
+77271,Maisoncelles-en-Gâtinais,77,Seine-et-Marne,CC Gâtinais Val de Loing,134,6,8.576,0.088,0.088,0.0,0.0,0.044,0.01,2.2
+77272,Maison-Rouge,77,Seine-et-Marne,CC du Provinois,870,-22,13.888,11.62,5.894,4.241,0.666,5.81,0.84,5.69
+77273,Marchémoret,77,Seine-et-Marne,CC Plaines et Monts de France,568,15,7.035,4.611,4.611,0.0,0.0,2.306,0.66,5.91
+77274,Marcilly,77,Seine-et-Marne,CC du Pays de l'Ourcq,457,-6,6.955,0.742,0.59,0.152,0.0,0.371,0.11,4.44
+77275,Les Marêts,77,Seine-et-Marne,CC du Provinois,149,-4,5.385,1.44,1.16,0.28,0.0,0.72,0.27,3.38
+77276,Mareuil-lès-Meaux,77,Seine-et-Marne,CA du Pays de Meaux,3155,425,7.165,16.452,4.057,12.38,0.0,8.226,2.3,30.88
+77277,Marles-en-Brie,77,Seine-et-Marne,CC Val Briard,1730,246,12.818,7.303,5.982,1.32,0.0,3.651,0.57,8.36
+77278,Marolles-en-Brie,77,Seine-et-Marne,CA Coulommiers Pays de Brie,406,9,9.087,1.177,0.995,0.17,0.0,0.588,0.13,5.9
+77279,Marolles-sur-Seine,77,Seine-et-Marne,CC Pays de Montereau,1784,138,20.207,60.71,9.335,8.573,12.334,30.355,3.0,14.48
+77280,Mary-sur-Marne,77,Seine-et-Marne,CC du Pays de l'Ourcq,1132,-79,2.234,0.63,0.0,0.0,0.63,0.315,0.28,33.12
+77281,Mauperthuis,77,Seine-et-Marne,CA Coulommiers Pays de Brie,479,-18,1.971,0.779,0.779,0.0,0.0,0.39,0.4,18.69
+77282,Mauregard,77,Seine-et-Marne,CA Roissy Pays de France,357,22,8.76,6.784,2.821,0.615,0.034,3.392,0.77,52.72
+77283,May-en-Multien,77,Seine-et-Marne,CC du Pays de l'Ourcq,926,18,19.073,1.674,1.602,0.072,0.0,0.837,0.09,4.27
+77284,Meaux,77,Seine-et-Marne,CA du Pays de Meaux,55416,1650,15.388,23.076,0.834,21.166,1.076,11.538,1.5,67.46
+77285,Le Mée-sur-Seine,77,Seine-et-Marne,CA Melun Val de Seine,21071,358,5.568,1.5,0.534,0.702,0.264,0.75,0.27,59.75
+77286,Meigneux,77,Seine-et-Marne,CC Bassée-Montois,229,-15,7.808,0.176,0.176,0.0,0.0,0.088,0.02,2.79
+77287,Meilleray,77,Seine-et-Marne,CC des Deux Morin,499,-8,7.775,0.288,0.288,0.0,0.0,0.144,0.04,6.45
+77288,Melun,77,Seine-et-Marne,CA Melun Val de Seine,39947,-119,8.006,62.587,3.475,59.112,0.0,31.293,7.82,81.84
+77289,Melz-sur-Seine,77,Seine-et-Marne,CC du Provinois,349,-14,18.46,0.393,0.301,0.0,0.0,0.197,0.02,3.1
+77290,Méry-sur-Marne,77,Seine-et-Marne,CA Coulommiers Pays de Brie,668,22,5.745,4.256,4.205,0.052,0.0,2.128,0.74,11.02
+77291,Le Mesnil-Amelot,77,Seine-et-Marne,CA Roissy Pays de France,1043,199,9.812,13.171,0.505,3.808,0.412,6.585,1.34,52.2
+77292,Messy,77,Seine-et-Marne,CC Plaines et Monts de France,1174,61,10.336,4.844,0.0,4.844,0.0,2.422,0.47,6.82
+77293,Misy-sur-Yonne,77,Seine-et-Marne,CC Pays de Montereau,953,-35,6.266,2.204,1.764,0.0,0.0,1.102,0.35,18.39
+77294,Mitry-Mory,77,Seine-et-Marne,CA Roissy Pays de France,20353,1086,29.894,63.898,16.57,43.723,2.098,31.949,2.14,41.55
+77295,Moisenay,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,1383,69,8.727,1.816,1.156,0.66,0.0,0.908,0.21,14.57
+77296,Moissy-Cramayel,77,Seine-et-Marne,CA Grand Paris Sud Seine Essonne Sénart,17882,382,14.27,76.628,8.144,68.183,0.0,38.314,5.37,50.87
+77297,Mondreville,77,Seine-et-Marne,CC Gâtinais Val de Loing,329,-33,20.139,3.329,1.674,1.49,0.0,1.665,0.17,2.96
+77298,Mons-en-Montois,77,Seine-et-Marne,CC Bassée-Montois,449,-29,6.272,4.348,2.834,0.401,0.0,2.174,0.69,7.35
+77300,Montceaux-lès-Meaux,77,Seine-et-Marne,CA du Pays de Meaux,602,1,4.725,0.595,0.595,0.0,0.0,0.297,0.13,10.08
+77301,Montceaux-lès-Provins,77,Seine-et-Marne,CC du Provinois,324,-19,15.357,4.099,2.372,1.15,0.0,2.05,0.27,3.57
+77302,Montcourt-Fromonville,77,Seine-et-Marne,CC Pays de Nemours,1970,-76,8.061,2.412,1.886,0.526,0.0,1.206,0.3,13.71
+77303,Montdauphin,77,Seine-et-Marne,CC des Deux Morin,243,5,9.84,0.835,0.835,0.0,0.0,0.418,0.08,4.11
+77304,Montenils,77,Seine-et-Marne,CC des Deux Morin,25,-5,5.309,0.31,0.31,0.0,0.0,0.155,0.06,2.17
+77305,Montereau-Fault-Yonne,77,Seine-et-Marne,CC Pays de Montereau,20712,3539,9.033,15.691,4.609,10.874,0.135,7.846,1.74,63.31
+77306,Montereau-sur-le-Jard,77,Seine-et-Marne,CA Melun Val de Seine,510,-32,11.401,34.63,22.451,11.78,0.0,17.315,3.04,24.55
+77307,Montévrain,77,Seine-et-Marne,CA Marne et Gondoire,12764,3139,5.381,33.154,20.855,10.556,1.743,16.577,6.16,57.71
+77308,Montgé-en-Goële,77,Seine-et-Marne,CC Plaines et Monts de France,757,47,11.52,1.681,1.681,0.0,0.0,0.84,0.15,4.84
+77309,Monthyon,77,Seine-et-Marne,CA du Pays de Meaux,1730,46,12.13,8.4,6.445,1.044,0.071,4.2,0.69,10.17
+77310,Montigny-le-Guesdier,77,Seine-et-Marne,CC Bassée-Montois,303,4,7.922,0.712,0.712,0.0,0.0,0.356,0.09,4.27
+77311,Montigny-Lencoup,77,Seine-et-Marne,CC Bassée-Montois,1403,101,20.805,2.067,2.067,0.0,0.0,1.034,0.1,5.05
+77312,Montigny-sur-Loing,77,Seine-et-Marne,CC Moret Seine et Loing,2680,-61,9.187,3.708,3.39,0.0,0.075,1.854,0.4,23.5
+77313,Montmachoux,77,Seine-et-Marne,CC Pays de Montereau,250,17,4.43,0.725,0.725,0.0,0.0,0.363,0.16,5.16
+77314,Montolivet,77,Seine-et-Marne,CC des Deux Morin,237,-5,16.397,1.002,1.002,0.0,0.0,0.501,0.06,2.91
+77315,Montry,77,Seine-et-Marne,CA Val d'Europe Agglomération,3688,285,2.858,17.628,12.311,3.928,0.0,8.814,6.17,56.51
+77316,Moret-Loing-et-Orvanne,77,Seine-et-Marne,CC Moret Seine et Loing,12110,-266,33.388,28.855,13.325,13.076,0.816,14.427,0.86,22.3
+77317,Mormant,77,Seine-et-Marne,CC Brie Nangissienne,4924,352,16.611,43.323,6.357,36.284,0.682,21.662,2.61,13.26
+77318,Mortcerf,77,Seine-et-Marne,CC Val Briard,1438,-16,17.854,1.088,0.836,0.0,0.0,0.544,0.06,5.41
+77319,Mortery,77,Seine-et-Marne,CC du Provinois,147,-11,13.182,2.273,2.124,0.149,0.0,1.136,0.17,2.1
+77320,Mouroux,77,Seine-et-Marne,CA Coulommiers Pays de Brie,5557,385,16.751,24.381,16.93,5.878,1.525,12.19,1.46,20.59
+77321,Mousseaux-lès-Bray,77,Seine-et-Marne,CC Bassée-Montois,674,-64,8.678,2.32,0.735,1.585,0.0,1.16,0.27,8.61
+77322,Moussy-le-Neuf,77,Seine-et-Marne,CA Roissy Pays de France,3108,150,14.839,24.658,7.924,7.489,0.0,12.329,1.66,11.93
+77323,Moussy-le-Vieux,77,Seine-et-Marne,CA Roissy Pays de France,1460,415,7.207,9.872,0.561,3.138,0.0,4.936,1.37,7.95
+77325,Mouy-sur-Seine,77,Seine-et-Marne,CC Bassée-Montois,357,-6,8.622,2.318,1.448,0.869,0.0,1.159,0.27,6.99
+77326,Nandy,77,Seine-et-Marne,CA Grand Paris Sud Seine Essonne Sénart,6179,312,8.604,14.339,12.189,2.132,0.018,7.17,1.67,19.0
+77327,Nangis,77,Seine-et-Marne,CC Brie Nangissienne,8775,330,24.116,1.55,0.788,0.085,0.582,0.775,0.06,13.43
+77328,Nanteau-sur-Essonne,77,Seine-et-Marne,CC Pays de Nemours,431,-18,12.896,1.574,1.574,0.0,0.0,0.787,0.12,4.67
+77329,Nanteau-sur-Lunain,77,Seine-et-Marne,CC Moret Seine et Loing,691,-11,13.32,4.514,4.51,0.0,0.0,2.257,0.34,6.02
+77330,Nanteuil-lès-Meaux,77,Seine-et-Marne,CA du Pays de Meaux,6218,328,7.599,27.565,15.611,11.848,0.106,13.782,3.63,33.19
+77331,Nanteuil-sur-Marne,77,Seine-et-Marne,CA Coulommiers Pays de Brie,431,-40,1.259,0.258,0.2,0.0,0.0,0.129,0.2,15.19
+77332,Nantouillet,77,Seine-et-Marne,CC Plaines et Monts de France,279,1,5.154,0.888,0.888,0.0,0.0,0.444,0.17,4.05
+77333,Nemours,77,Seine-et-Marne,CC Pays de Nemours,13165,341,10.116,6.43,4.331,1.937,0.154,3.215,0.64,46.2
+77335,Chauconin-Neufmontiers,77,Seine-et-Marne,CA du Pays de Meaux,3422,511,17.382,33.01,8.999,21.426,0.0,16.505,1.9,9.17
+77336,Neufmoutiers-en-Brie,77,Seine-et-Marne,CC Val Briard,1162,241,16.234,5.203,4.3,0.597,0.306,2.601,0.32,5.67
+77337,Noisiel,77,Seine-et-Marne,CA Paris,15676,38,4.322,2.529,0.465,2.001,0.063,1.265,0.59,64.98
+77338,Noisy-Rudignon,77,Seine-et-Marne,CC Pays de Montereau,603,-10,4.164,0.374,0.374,0.0,0.0,0.187,0.09,9.48
+77339,Noisy-sur-École,77,Seine-et-Marne,CA du Pays de Fontainebleau,1829,-80,29.929,1.591,1.254,0.0,0.336,0.796,0.05,6.3
+77340,Nonville,77,Seine-et-Marne,CC Moret Seine et Loing,612,10,11.616,3.271,2.36,0.05,0.0,1.635,0.28,7.62
+77341,Noyen-sur-Seine,77,Seine-et-Marne,CC Bassée-Montois,378,23,12.225,1.063,1.063,0.0,0.0,0.531,0.09,4.98
+77342,Obsonville,77,Seine-et-Marne,CC Gâtinais Val de Loing,114,16,7.048,1.479,0.833,0.646,0.0,0.74,0.21,2.49
+77343,Ocquerre,77,Seine-et-Marne,CC du Pays de l'Ourcq,410,-35,10.167,19.431,7.67,3.243,0.098,9.716,1.91,9.24
+77344,Oissery,77,Seine-et-Marne,CC Plaines et Monts de France,2354,229,15.16,5.056,2.426,0.109,0.0,2.528,0.33,7.38
+77345,Orly-sur-Morin,77,Seine-et-Marne,CC des Deux Morin,671,-5,5.874,3.604,1.971,1.498,0.136,1.802,0.61,9.55
+77347,Les Ormes-sur-Voulzie,77,Seine-et-Marne,CC Bassée-Montois,857,1,12.249,1.388,1.164,0.225,0.0,0.694,0.11,7.75
+77348,Ormesson,77,Seine-et-Marne,CC Pays de Nemours,240,-57,3.81,0.0,0.0,0.0,0.0,0.0,0.0,6.08
+77349,Othis,77,Seine-et-Marne,CA Roissy Pays de France,6739,276,13.086,6.848,4.129,1.985,0.345,3.424,0.52,14.49
+77350,Ozoir-la-Ferrière,77,Seine-et-Marne,CC Les Portes Briardes entre Villes et Forêts,20191,274,15.602,4.803,2.186,2.618,0.0,2.402,0.31,40.04
+77352,Ozouer-le-Voulgis,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,1912,75,11.355,3.815,3.535,0.28,0.0,1.908,0.34,10.46
+77353,Paley,77,Seine-et-Marne,CC Moret Seine et Loing,423,-19,9.302,4.605,3.131,1.358,0.094,2.302,0.5,9.31
+77354,Pamfou,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,939,1,10.411,7.854,2.489,5.364,0.0,3.927,0.75,9.91
+77355,Paroy,77,Seine-et-Marne,CC Bassée-Montois,163,-16,4.256,0.0,0.0,0.0,0.0,0.0,0.0,4.79
+77356,Passy-sur-Seine,77,Seine-et-Marne,CC Bassée-Montois,46,-6,4.561,0.0,0.0,0.0,0.0,0.0,0.0,2.55
+77357,Pécy,77,Seine-et-Marne,CC Val Briard,857,20,21.132,13.155,3.711,0.274,0.0,6.578,0.62,3.91
+77358,Penchard,77,Seine-et-Marne,CA du Pays de Meaux,1291,218,4.335,12.249,1.161,9.126,0.0,6.125,2.83,16.58
+77359,Perthes,77,Seine-et-Marne,CA du Pays de Fontainebleau,1986,-151,12.294,6.559,4.373,0.78,1.283,3.28,0.53,12.81
+77360,Pézarches,77,Seine-et-Marne,CA Coulommiers Pays de Brie,388,-21,8.985,3.016,1.484,1.522,0.0,1.508,0.34,5.31
+77361,Pierre-Levée,77,Seine-et-Marne,CA Coulommiers Pays de Brie,468,-15,13.003,1.821,1.37,0.0,0.0,0.91,0.14,3.58
+77363,Le Pin,77,Seine-et-Marne,CC Plaines et Monts de France,1517,144,6.711,28.324,2.181,3.609,0.0,14.162,4.22,15.2
+77364,Le Plessis-aux-Bois,77,Seine-et-Marne,CC Plaines et Monts de France,270,8,3.411,0.608,0.208,0.0,0.0,0.304,0.18,5.01
+77365,Le Plessis-Feu-Aussoux,77,Seine-et-Marne,CC Val Briard,601,64,5.592,1.644,1.618,0.026,0.0,0.822,0.29,7.7
+77366,Le Plessis-l'Évêque,77,Seine-et-Marne,CC Plaines et Monts de France,295,27,3.582,0.915,0.895,0.0,0.0,0.458,0.26,4.9
+77367,Le Plessis-Placy,77,Seine-et-Marne,CC du Pays de l'Ourcq,271,-7,8.248,2.815,0.3,0.0,0.293,1.408,0.34,4.0
+77368,Poigny,77,Seine-et-Marne,CC du Provinois,521,20,5.973,4.193,1.153,2.64,0.4,2.097,0.7,9.89
+77369,Poincy,77,Seine-et-Marne,CA du Pays de Meaux,708,12,6.166,6.018,2.489,2.97,0.559,3.009,0.98,22.93
+77370,Poligny,77,Seine-et-Marne,CC Gâtinais Val de Loing,789,-38,27.281,3.53,2.53,0.436,0.0,1.765,0.13,4.71
+77371,Pommeuse,77,Seine-et-Marne,CA Coulommiers Pays de Brie,2953,94,12.824,10.494,8.62,1.004,0.014,5.247,0.82,21.73
+77372,Pomponne,77,Seine-et-Marne,CA Marne et Gondoire,4108,468,7.299,14.761,6.69,7.94,0.0,7.38,2.02,28.81
+77373,Pontault-Combault,77,Seine-et-Marne,CA Paris,37867,20,13.582,21.429,4.212,15.835,1.383,10.714,1.58,60.44
+77374,Pontcarré,77,Seine-et-Marne,CA Marne et Gondoire,2219,152,9.648,2.02,1.927,0.04,0.0,1.01,0.21,8.43
+77376,Précy-sur-Marne,77,Seine-et-Marne,CC Plaines et Monts de France,811,0,4.821,0.928,0.5,0.0,0.0,0.464,0.19,6.41
+77377,Presles-en-Brie,77,Seine-et-Marne,CC Val Briard,2313,69,17.479,35.007,14.513,16.148,0.362,17.504,2.0,10.89
+77378,Pringy,77,Seine-et-Marne,CA Melun Val de Seine,2894,159,4.114,11.291,7.018,0.663,3.61,5.646,2.74,35.62
+77379,Provins,77,Seine-et-Marne,CC du Provinois,12000,60,14.715,6.646,2.506,4.119,0.021,3.323,0.45,31.36
+77380,Puisieux,77,Seine-et-Marne,CC du Pays de l'Ourcq,320,2,9.254,0.549,0.549,0.0,0.0,0.275,0.06,2.91
+77381,Quiers,77,Seine-et-Marne,CC Brie Nangissienne,667,-13,11.792,4.982,4.464,0.386,0.132,2.491,0.42,5.93
+77382,Quincy-Voisins,77,Seine-et-Marne,CA du Pays de Meaux,5439,375,10.32,24.568,10.328,7.889,5.188,12.284,2.38,25.38
+77383,Rampillon,77,Seine-et-Marne,CC Brie Nangissienne,828,22,23.039,2.499,1.974,0.341,0.144,1.249,0.11,3.7
+77384,Réau,77,Seine-et-Marne,CA Grand Paris Sud Seine Essonne Sénart,1855,80,13.322,74.36,0.341,22.266,0.415,37.18,5.58,29.68
+77385,Rebais,77,Seine-et-Marne,CC des Deux Morin,2290,88,11.028,6.604,5.381,0.862,0.36,3.302,0.6,13.07
+77386,Recloses,77,Seine-et-Marne,CA du Pays de Fontainebleau,623,-81,9.355,8.463,1.003,0.126,0.0,4.232,0.9,7.42
+77387,Remauville,77,Seine-et-Marne,CC Moret Seine et Loing,463,-8,10.867,0.601,0.366,0.08,0.0,0.3,0.06,4.76
+77388,Reuil-en-Brie,77,Seine-et-Marne,CA Coulommiers Pays de Brie,830,1,5.952,2.555,1.135,1.42,0.0,1.278,0.43,11.47
+77389,La Rochette,77,Seine-et-Marne,CA Melun Val de Seine,3749,511,5.841,2.402,0.641,1.761,0.0,1.201,0.41,27.2
+77390,Roissy-en-Brie,77,Seine-et-Marne,CA Paris,22836,277,13.631,48.971,11.767,37.204,0.0,24.486,3.59,34.01
+77391,Rouilly,77,Seine-et-Marne,CC du Provinois,488,-5,7.759,2.092,1.862,0.0,0.0,1.046,0.27,6.71
+77392,Rouvres,77,Seine-et-Marne,CA Roissy Pays de France,905,199,4.158,6.521,6.521,0.0,0.0,3.26,1.57,13.32
+77393,Rozay-en-Brie,77,Seine-et-Marne,CC Val Briard,2807,-56,3.16,3.317,1.123,1.953,0.241,1.658,1.05,43.28
+77394,Rubelles,77,Seine-et-Marne,CA Melun Val de Seine,2554,542,3.916,19.297,19.216,0.026,0.03,9.648,4.93,32.77
+77395,Rumont,77,Seine-et-Marne,CC Pays de Nemours,122,-1,6.595,1.096,0.819,0.0,0.0,0.548,0.17,3.11
+77396,Rupéreux,77,Seine-et-Marne,CC du Provinois,99,-3,6.311,0.828,0.172,0.652,0.0,0.414,0.13,2.52
+77397,Saâcy-sur-Marne,77,Seine-et-Marne,CA Coulommiers Pays de Brie,1828,35,13.635,2.852,1.86,0.991,0.0,1.426,0.21,9.5
+77398,Sablonnières,77,Seine-et-Marne,CC des Deux Morin,721,18,13.97,3.9,3.493,0.0,0.0,1.95,0.28,6.42
+77400,Saint-Augustin,77,Seine-et-Marne,CA Coulommiers Pays de Brie,1742,-9,10.364,5.434,3.873,0.0,1.561,2.717,0.52,17.53
+77401,Sainte-Aulde,77,Seine-et-Marne,CA Coulommiers Pays de Brie,668,-30,8.628,3.515,3.515,0.0,0.0,1.757,0.41,9.15
+77402,Saint-Barthélemy,77,Seine-et-Marne,CC des Deux Morin,334,-27,15.028,0.811,0.811,0.0,0.0,0.406,0.05,3.48
+77403,Saint-Brice,77,Seine-et-Marne,CC du Provinois,793,127,11.463,4.776,3.176,1.244,0.338,2.388,0.42,6.85
+77404,Sainte-Colombe,77,Seine-et-Marne,CC du Provinois,1820,6,8.149,8.575,1.25,1.194,0.308,4.288,1.05,14.97
+77405,Saint-Cyr-sur-Morin,77,Seine-et-Marne,CC des Deux Morin,1960,34,19.095,6.37,3.358,0.334,2.371,3.185,0.33,8.12
+77406,Saint-Denis-lès-Rebais,77,Seine-et-Marne,CC des Deux Morin,994,58,15.112,4.191,3.961,0.23,0.0,2.096,0.28,6.99
+77407,Saint-Fargeau-Ponthierry,77,Seine-et-Marne,CA Melun Val de Seine,14109,612,16.614,30.974,12.247,18.416,0.312,15.487,1.86,34.49
+77408,Saint-Fiacre,77,Seine-et-Marne,CA du Pays de Meaux,403,-4,2.756,2.028,1.444,0.0,0.406,1.014,0.74,8.74
+77409,Saint-Germain-Laval,77,Seine-et-Marne,CC Pays de Montereau,2732,-89,8.861,4.014,2.156,0.94,0.861,2.007,0.45,16.73
+77410,Saint-Germain-Laxis,77,Seine-et-Marne,CA Melun Val de Seine,741,106,7.22,10.174,7.046,3.126,0.0,5.087,1.41,11.41
+77411,Saint-Germain-sous-Doue,77,Seine-et-Marne,CC des Deux Morin,544,48,10.015,3.639,3.639,0.0,0.0,1.819,0.36,4.68
+77412,Saint-Germain-sur-École,77,Seine-et-Marne,CA du Pays de Fontainebleau,379,34,2.528,0.67,0.67,0.0,0.0,0.335,0.27,14.13
+77413,Saint-Germain-sur-Morin,77,Seine-et-Marne,CA Val d'Europe Agglomération,3755,203,4.784,12.915,9.077,3.479,0.0,6.458,2.7,31.37
+77414,Saint-Hilliers,77,Seine-et-Marne,CC du Provinois,477,13,19.078,2.598,0.591,0.573,0.0,1.299,0.14,3.13
+77415,Saint-Jean-les-Deux-Jumeaux,77,Seine-et-Marne,CA Coulommiers Pays de Brie,1273,115,13.391,4.635,4.266,0.069,0.0,2.317,0.35,9.1
+77416,Saint-Just-en-Brie,77,Seine-et-Marne,CC Brie Nangissienne,241,10,7.359,5.971,2.708,3.263,0.0,2.986,0.81,5.06
+77417,Saint-Léger,77,Seine-et-Marne,CC des Deux Morin,260,30,9.821,8.643,8.212,0.0,0.432,4.322,0.88,2.89
+77418,Saint-Loup-de-Naud,77,Seine-et-Marne,CC du Provinois,879,-8,10.959,0.848,0.829,0.019,0.0,0.424,0.08,7.22
+77419,Saint-Mammès,77,Seine-et-Marne,CC Moret Seine et Loing,3376,195,2.253,3.801,3.091,0.371,0.0,1.9,1.69,58.2
+77420,Saint-Mard,77,Seine-et-Marne,CA Roissy Pays de France,3905,64,6.263,75.716,4.605,71.102,0.009,37.858,12.09,35.77
+77421,Saint-Mars-Vieux-Maisons,77,Seine-et-Marne,CC des Deux Morin,274,3,19.058,1.733,1.733,0.0,0.0,0.866,0.09,3.11
+77423,Saint-Martin-des-Champs,77,Seine-et-Marne,CC des Deux Morin,653,-52,10.418,4.434,2.886,1.548,0.0,2.217,0.43,7.56
+77424,Saint-Martin-du-Boschet,77,Seine-et-Marne,CC du Provinois,282,-8,17.101,4.054,3.171,0.883,0.0,2.027,0.24,2.98
+77425,Saint-Martin-en-Bière,77,Seine-et-Marne,CA du Pays de Fontainebleau,744,-43,7.853,6.674,5.314,1.36,0.0,3.337,0.85,10.61
+77426,Saint-Méry,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,343,-31,9.968,13.421,0.056,13.365,0.0,6.71,1.35,9.39
+77427,Saint-Mesmes,77,Seine-et-Marne,CC Plaines et Monts de France,612,12,7.702,1.989,0.614,0.222,0.0,0.995,0.26,5.18
+77428,Saint-Ouen-en-Brie,77,Seine-et-Marne,CC Brie Nangissienne,838,-20,5.681,2.279,2.047,0.232,0.0,1.14,0.4,8.12
+77429,Saint-Ouen-sur-Morin,77,Seine-et-Marne,CC des Deux Morin,540,-13,3.786,1.505,1.485,0.02,0.0,0.753,0.4,17.41
+77430,Saint-Pathus,77,Seine-et-Marne,CC Plaines et Monts de France,6094,176,5.364,8.902,3.296,2.293,0.252,4.451,1.66,41.79
+77431,Saint-Pierre-lès-Nemours,77,Seine-et-Marne,CC Pays de Nemours,5444,-111,21.698,15.646,1.855,13.184,0.0,7.823,0.72,18.86
+77432,Saint-Rémy-la-Vanne,77,Seine-et-Marne,CC des Deux Morin,987,0,15.135,6.74,5.56,1.18,0.0,3.37,0.45,6.88
+77433,Beautheil-Saints,77,Seine-et-Marne,CA Coulommiers Pays de Brie,1992,-105,38.369,13.821,10.344,0.0,1.192,6.911,0.36,6.12
+77434,Saint-Sauveur-lès-Bray,77,Seine-et-Marne,CC Bassée-Montois,361,11,6.461,0.719,0.409,0.31,0.0,0.36,0.11,9.57
+77435,Saint-Sauveur-sur-École,77,Seine-et-Marne,CA du Pays de Fontainebleau,1113,4,7.35,2.982,2.91,0.072,0.0,1.491,0.41,12.75
+77436,Saint-Siméon,77,Seine-et-Marne,CC des Deux Morin,894,2,12.886,2.433,2.335,0.0,0.0,1.217,0.19,7.04
+77437,Saint-Soupplets,77,Seine-et-Marne,CA du Pays de Meaux,3233,-13,13.718,14.21,3.855,8.291,2.063,7.105,1.04,13.92
+77438,Saint-Thibault-des-Vignes,77,Seine-et-Marne,CA Marne et Gondoire,6400,104,4.624,15.688,5.032,8.764,0.0,7.844,3.39,61.6
+77439,Salins,77,Seine-et-Marne,CC Pays de Montereau,1138,109,10.547,10.689,8.492,0.599,0.0,5.344,1.01,7.63
+77440,Sammeron,77,Seine-et-Marne,CA Coulommiers Pays de Brie,1127,32,6.102,1.229,1.069,0.16,0.0,0.615,0.2,10.24
+77441,Samois-sur-Seine,77,Seine-et-Marne,CA du Pays de Fontainebleau,2047,-48,6.31,4.857,4.802,0.055,0.0,2.429,0.77,22.92
+77442,Samoreau,77,Seine-et-Marne,CA du Pays de Fontainebleau,2351,26,5.64,2.432,1.269,0.0,0.596,1.216,0.43,28.6
+77443,Sancy,77,Seine-et-Marne,CA Coulommiers Pays de Brie,386,7,5.463,0.938,0.917,0.0,0.0,0.469,0.17,4.95
+77444,Sancy-lès-Provins,77,Seine-et-Marne,CC du Provinois,317,-26,18.184,3.639,1.804,0.089,0.155,1.819,0.2,3.02
+77445,Savigny-le-Temple,77,Seine-et-Marne,CA Grand Paris Sud Seine Essonne Sénart,29792,-276,12.019,5.999,2.8,3.127,0.073,3.0,0.5,55.73
+77446,Savins,77,Seine-et-Marne,CC Bassée-Montois,607,4,6.608,1.677,1.627,0.0,0.0,0.839,0.25,8.76
+77447,Seine-Port,77,Seine-et-Marne,CA Melun Val de Seine,1870,-47,8.575,5.772,5.772,0.0,0.0,2.886,0.67,18.46
+77448,Sept-Sorts,77,Seine-et-Marne,CA Coulommiers Pays de Brie,512,80,3.079,5.829,4.407,1.422,0.0,2.914,1.89,19.93
+77449,Serris,77,Seine-et-Marne,CA Val d'Europe Agglomération,9236,867,5.668,195.826,33.363,158.574,2.935,97.913,34.55,62.72
+77450,Servon,77,Seine-et-Marne,CC l'Orée de la Brie,3269,131,7.419,31.248,1.685,28.784,0.0,15.624,4.21,38.55
+77451,Signy-Signets,77,Seine-et-Marne,CA Coulommiers Pays de Brie,584,-23,13.44,1.821,1.821,0.0,0.0,0.91,0.14,4.14
+77452,Sigy,77,Seine-et-Marne,CC Bassée-Montois,61,9,4.766,1.278,0.315,0.964,0.0,0.639,0.27,4.08
+77453,Sivry-Courtry,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,1184,30,22.421,5.246,0.161,4.03,0.0,2.623,0.23,6.81
+77454,Sognolles-en-Montois,77,Seine-et-Marne,CC Bassée-Montois,384,-22,10.233,0.492,0.415,0.0,0.077,0.246,0.05,3.57
+77455,Soignolles-en-Brie,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,1981,-74,10.781,4.438,2.439,1.986,0.013,2.219,0.41,15.86
+77456,Soisy-Bouy,77,Seine-et-Marne,CC du Provinois,817,4,11.704,3.342,2.64,0.701,0.0,1.671,0.29,6.35
+77457,Solers,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,1186,-75,6.271,4.693,2.702,1.992,0.0,2.347,0.75,11.11
+77458,Souppes-sur-Loing,77,Seine-et-Marne,CC Gâtinais Val de Loing,5387,-107,27.574,23.171,4.322,18.124,0.725,11.586,0.84,17.31
+77459,Sourdun,77,Seine-et-Marne,CC du Provinois,1494,29,23.328,16.359,1.26,15.099,0.0,8.18,0.7,7.22
+77460,Tancrou,77,Seine-et-Marne,CC du Pays de l'Ourcq,353,-19,12.229,2.101,1.366,0.0,0.212,1.05,0.17,3.69
+77461,Thénisy,77,Seine-et-Marne,CC Bassée-Montois,293,9,5.405,0.563,0.562,0.0,0.0,0.282,0.1,5.65
+77462,Thieux,77,Seine-et-Marne,CA Roissy Pays de France,892,81,12.075,3.877,1.422,0.65,0.565,1.939,0.32,7.06
+77463,Thomery,77,Seine-et-Marne,CC Moret Seine et Loing,3444,-24,3.736,4.161,3.338,0.202,0.62,2.08,1.11,54.5
+77464,Thorigny-sur-Marne,77,Seine-et-Marne,CA Marne et Gondoire,10263,1113,5.136,10.185,3.545,5.841,0.799,5.093,1.98,50.93
+77465,Thoury-Férottes,77,Seine-et-Marne,CC Pays de Montereau,664,-29,16.436,0.388,0.388,0.0,0.0,0.194,0.02,6.29
+77466,Tigeaux,77,Seine-et-Marne,CA Coulommiers Pays de Brie,383,5,6.12,1.995,1.995,0.0,0.0,0.997,0.33,5.58
+77467,La Tombe,77,Seine-et-Marne,CC Bassée-Montois,216,-5,7.844,1.386,0.301,1.062,0.022,0.693,0.18,4.33
+77468,Torcy,77,Seine-et-Marne,CA Paris,22361,-1308,6.159,10.624,9.218,1.406,0.0,5.312,1.72,67.47
+77469,Touquin,77,Seine-et-Marne,CA Coulommiers Pays de Brie,1213,48,11.762,5.961,5.883,0.078,0.0,2.98,0.51,8.25
+77470,Tournan-en-Brie,77,Seine-et-Marne,CC Les Portes Briardes entre Villes et Forêts,8613,174,15.51,15.109,2.969,12.141,0.0,7.555,0.97,33.47
+77471,Tousson,77,Seine-et-Marne,CA du Pays de Fontainebleau,377,9,13.233,0.242,0.242,0.0,0.0,0.121,0.02,2.59
+77472,La Trétoire,77,Seine-et-Marne,CC des Deux Morin,498,44,9.276,2.911,2.883,0.028,0.0,1.456,0.31,6.19
+77473,Treuzy-Levelay,77,Seine-et-Marne,CC Moret Seine et Loing,418,-37,14.106,2.07,2.07,0.0,0.0,1.035,0.15,4.08
+77474,Trilbardou,77,Seine-et-Marne,CA du Pays de Meaux,651,-28,7.994,1.14,0.846,0.123,0.17,0.57,0.14,5.53
+77475,Trilport,77,Seine-et-Marne,CA du Pays de Meaux,5061,131,10.96,6.018,6.018,0.0,0.0,3.009,0.55,17.99
+77476,Trocy-en-Multien,77,Seine-et-Marne,CC du Pays de l'Ourcq,236,-11,7.524,6.868,0.088,0.0,0.0,3.434,0.91,3.94
+77477,Ury,77,Seine-et-Marne,CA du Pays de Fontainebleau,848,29,8.28,6.389,1.824,4.565,0.0,3.194,0.77,13.12
+77478,Ussy-sur-Marne,77,Seine-et-Marne,CA Coulommiers Pays de Brie,1077,61,13.908,6.5,6.46,0.04,0.0,3.25,0.47,8.3
+77479,Vaires-sur-Marne,77,Seine-et-Marne,CA Paris,13383,183,6.063,1.783,1.058,0.725,0.0,0.891,0.29,56.04
+77480,Valence-en-Brie,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,1016,113,11.021,4.404,4.062,0.165,0.0,2.202,0.4,7.86
+77481,Vanvillé,77,Seine-et-Marne,CC Brie Nangissienne,186,33,7.562,0.229,0.229,0.0,0.0,0.114,0.03,3.43
+77482,Varennes-sur-Seine,77,Seine-et-Marne,CC Pays de Montereau,3542,126,9.976,14.091,4.781,1.834,7.477,7.046,1.41,30.14
+77483,Varreddes,77,Seine-et-Marne,CA du Pays de Meaux,2021,137,8.034,5.305,1.398,3.907,0.0,2.653,0.66,13.31
+77484,Vaucourtois,77,Seine-et-Marne,CA Coulommiers Pays de Brie,266,45,4.66,2.087,0.479,0.394,0.0,1.044,0.45,6.61
+77485,Le Vaudoué,77,Seine-et-Marne,CA du Pays de Fontainebleau,729,-38,17.14,1.791,1.791,0.0,0.0,0.896,0.1,4.26
+77486,Vaudoy-en-Brie,77,Seine-et-Marne,CC Val Briard,900,21,27.638,3.766,2.376,0.01,0.0,1.883,0.14,4.62
+77487,Vaux-le-Pénil,77,Seine-et-Marne,CA Melun Val de Seine,10985,221,11.822,9.718,3.395,6.323,0.0,4.859,0.82,42.68
+77489,Vaux-sur-Lunain,77,Seine-et-Marne,CC Gâtinais Val de Loing,228,24,8.483,0.073,0.073,0.0,0.0,0.036,0.01,3.78
+77490,Vendrest,77,Seine-et-Marne,CC du Pays de l'Ourcq,713,-26,17.694,6.647,2.606,4.008,0.0,3.323,0.38,3.84
+77492,Verdelot,77,Seine-et-Marne,CC des Deux Morin,674,-25,25.554,1.95,1.615,0.0,0.0,0.975,0.08,5.22
+77493,Verneuil-l'Étang,77,Seine-et-Marne,CC Brie Nangissienne,3223,-16,7.81,1.168,0.648,0.521,0.0,0.584,0.15,19.14
+77494,Vernou-la-Celle-sur-Seine,77,Seine-et-Marne,CC Moret Seine et Loing,2662,-51,22.41,5.853,3.486,2.367,0.0,2.926,0.26,10.88
+77495,Vert-Saint-Denis,77,Seine-et-Marne,CA Grand Paris Sud Seine Essonne Sénart,7874,720,16.186,29.373,12.137,15.742,0.978,14.687,1.81,28.99
+77496,Vieux-Champagne,77,Seine-et-Marne,CC Brie Nangissienne,190,5,8.912,1.153,0.366,0.0,0.0,0.576,0.13,2.73
+77498,Vignely,77,Seine-et-Marne,CA du Pays de Meaux,308,35,3.58,0.537,0.389,0.148,0.0,0.268,0.15,5.59
+77500,Villebéon,77,Seine-et-Marne,CC Gâtinais Val de Loing,473,0,16.414,0.504,0.343,0.16,0.0,0.252,0.03,4.31
+77501,Villecerf,77,Seine-et-Marne,CC Moret Seine et Loing,719,19,10.916,1.209,1.209,0.0,0.0,0.605,0.11,6.89
+77504,Villemaréchal,77,Seine-et-Marne,CC Moret Seine et Loing,1105,39,17.483,4.3,3.495,0.682,0.123,2.15,0.25,7.17
+77505,Villemareuil,77,Seine-et-Marne,CA du Pays de Meaux,395,-9,10.671,0.879,0.027,0.323,0.0,0.44,0.08,4.22
+77506,Villemer,77,Seine-et-Marne,CC Moret Seine et Loing,745,39,18.52,1.292,1.003,0.191,0.0,0.646,0.07,5.15
+77507,Villenauxe-la-Petite,77,Seine-et-Marne,CC Bassée-Montois,419,-84,20.746,1.543,1.219,0.324,0.0,0.771,0.07,3.45
+77508,Villeneuve-le-Comte,77,Seine-et-Marne,CA Val d'Europe Agglomération,1833,-3,19.097,68.308,3.077,18.951,0.0,34.154,3.58,8.79
+77509,Villeneuve-les-Bordes,77,Seine-et-Marne,CC Bassée-Montois,611,7,20.802,1.058,1.058,0.0,0.0,0.529,0.05,3.2
+77510,Villeneuve-Saint-Denis,77,Seine-et-Marne,CA Val d'Europe Agglomération,955,201,7.411,7.951,6.82,0.328,0.0,3.976,1.07,8.92
+77511,Villeneuve-sous-Dammartin,77,Seine-et-Marne,CA Roissy Pays de France,643,-3,7.578,0.852,0.852,0.0,0.0,0.426,0.11,4.08
+77512,Villeneuve-sur-Bellot,77,Seine-et-Marne,CC des Deux Morin,1130,-13,9.509,5.871,5.584,0.287,0.0,2.935,0.62,10.1
+77513,Villenoy,77,Seine-et-Marne,CA du Pays de Meaux,4941,667,7.353,23.211,1.858,13.85,1.466,11.605,3.16,30.16
+77514,Villeparisis,77,Seine-et-Marne,CA Roissy Pays de France,26471,582,8.347,21.126,0.47,20.656,0.0,10.563,2.53,61.06
+77515,Villeroy,77,Seine-et-Marne,CC Plaines et Monts de France,713,2,5.722,17.213,2.194,0.0,0.0,8.607,3.01,7.69
+77516,Ville-Saint-Jacques,77,Seine-et-Marne,CC Moret Seine et Loing,842,123,10.693,4.007,2.38,1.438,0.087,2.003,0.37,6.31
+77517,Villevaudé,77,Seine-et-Marne,CC Plaines et Monts de France,2134,81,9.998,27.184,14.934,11.246,1.004,13.592,2.72,21.04
+77518,Villiers-en-Bière,77,Seine-et-Marne,CA Melun Val de Seine,210,-16,10.682,3.913,3.358,0.209,0.211,1.957,0.37,6.38
+77519,Villiers-Saint-Georges,77,Seine-et-Marne,CC du Provinois,1210,0,33.252,7.273,4.533,2.456,0.0,3.636,0.22,3.37
+77520,Villiers-sous-Grez,77,Seine-et-Marne,CC Pays de Nemours,651,-99,12.143,2.698,1.005,1.653,0.0,1.349,0.22,7.56
+77521,Villiers-sur-Morin,77,Seine-et-Marne,CA Coulommiers Pays de Brie,1941,23,6.268,15.422,6.977,0.047,0.0,7.711,2.46,16.03
+77522,Villiers-sur-Seine,77,Seine-et-Marne,CC Bassée-Montois,299,-2,11.432,0.144,0.144,0.0,0.0,0.072,0.01,4.56
+77523,Villuis,77,Seine-et-Marne,CC Bassée-Montois,260,-8,9.339,0.513,0.484,0.0,0.029,0.257,0.05,4.71
+77524,Vimpelles,77,Seine-et-Marne,CC Bassée-Montois,521,8,11.364,11.727,1.367,0.674,0.0,5.864,1.03,5.93
+77525,Vinantes,77,Seine-et-Marne,CC Plaines et Monts de France,384,20,5.299,2.888,1.084,1.678,0.0,1.444,0.55,4.73
+77526,Vincy-Manœuvre,77,Seine-et-Marne,CC du Pays de l'Ourcq,283,34,4.981,0.846,0.846,0.0,0.0,0.423,0.17,4.98
+77527,Voinsles,77,Seine-et-Marne,CC Val Briard,586,-15,28.488,3.456,3.456,0.0,0.0,1.728,0.12,3.46
+77528,Voisenon,77,Seine-et-Marne,CA Melun Val de Seine,1140,130,3.398,4.22,2.824,1.192,0.0,2.11,1.24,16.48
+77529,Voulangis,77,Seine-et-Marne,CA Coulommiers Pays de Brie,1508,-33,9.581,8.276,8.178,0.0,0.0,4.138,0.86,12.76
+77530,Voulton,77,Seine-et-Marne,CC du Provinois,316,15,26.349,5.591,3.491,2.1,0.0,2.795,0.21,2.35
+77531,Voulx,77,Seine-et-Marne,CC Pays de Montereau,1697,-59,12.61,5.082,2.601,1.105,1.377,2.541,0.4,9.86
+77532,Vulaines-lès-Provins,77,Seine-et-Marne,CC du Provinois,66,-4,10.746,0.522,0.002,0.52,0.0,0.261,0.05,2.42
+77533,Vulaines-sur-Seine,77,Seine-et-Marne,CA du Pays de Fontainebleau,2732,82,4.433,3.219,2.799,0.031,0.0,1.61,0.73,39.0
+77534,Yèbles,77,Seine-et-Marne,CC Brie des Rivières et Châteaux,956,232,11.703,16.762,7.652,8.999,0.0,8.381,1.43,6.15
+78003,Ablis,78,Yvelines,CA Rambouillet Territoires,3443,193,26.193,19.565,16.986,2.561,0.0,9.782,0.75,10.69
+78005,Achères,78,Yvelines,CU Grand Paris Seine et Oise,21098,1113,9.483,5.721,1.582,4.138,0.0,2.86,0.6,46.1
+78006,Adainville,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),696,-63,10.192,6.982,6.982,0.0,0.0,3.491,0.69,10.2
+78007,Aigremont,78,Yvelines,CA Saint-Germain Boucles de Seine,1080,-59,3.047,4.935,2.483,2.301,0.067,2.468,1.62,17.76
+78009,Allainville,78,Yvelines,CA Rambouillet Territoires,299,2,16.276,1.491,0.0,0.0,0.0,0.746,0.09,4.1
+78010,Les Alluets-le-Roi,78,Yvelines,CU Grand Paris Seine et Oise,1207,-22,7.484,4.67,4.62,0.0,0.05,2.335,0.62,16.7
+78013,Andelu,78,Yvelines,CC Gally Mauldre,477,3,3.994,3.816,3.816,0.0,0.0,1.908,0.96,8.2
+78015,Andrésy,78,Yvelines,CU Grand Paris Seine et Oise,13078,829,6.912,1.725,1.093,0.127,0.505,0.862,0.25,41.06
+78020,Arnouville-lès-Mantes,78,Yvelines,CU Grand Paris Seine et Oise,941,41,9.911,7.02,3.593,2.634,0.793,3.51,0.71,8.69
+78029,Aubergenville,78,Yvelines,CU Grand Paris Seine et Oise,11974,398,9.071,6.877,2.227,4.33,0.0,3.438,0.76,51.39
+78030,Auffargis,78,Yvelines,CA Rambouillet Territoires,1973,7,17.308,1.986,1.865,0.024,0.0,0.993,0.11,9.57
+78031,Auffreville-Brasseuil,78,Yvelines,CU Grand Paris Seine et Oise,649,20,2.348,1.182,1.076,0.0,0.106,0.591,0.5,20.98
+78033,Aulnay-sur-Mauldre,78,Yvelines,CU Grand Paris Seine et Oise,1137,-17,2.239,0.54,0.54,0.0,0.0,0.27,0.24,29.88
+78034,Auteuil,78,Yvelines,CC Cœur d'Yvelines,969,76,4.417,4.957,4.316,0.243,0.398,2.478,1.12,14.86
+78036,Autouillet,78,Yvelines,CC Cœur d'Yvelines,547,74,5.061,3.465,3.463,0.0,0.0,1.733,0.68,9.5
+78043,Bailly,78,Yvelines,CA Versailles Grand Parc (C.A.V.G.P.),3615,-271,6.627,0.024,0.024,0.0,0.0,0.012,0.0,23.83
+78048,Bazainville,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),1455,12,12.044,4.542,2.712,1.174,0.048,2.271,0.38,12.2
+78049,Bazemont,78,Yvelines,CC Gally Mauldre,1615,96,6.71,6.592,6.592,0.0,0.0,3.296,0.98,17.41
+78050,Bazoches-sur-Guyonne,78,Yvelines,CC Cœur d'Yvelines,627,65,5.62,7.759,5.833,0.954,0.0,3.88,1.38,16.11
+78053,Béhoust,78,Yvelines,CC Cœur d'Yvelines,469,-12,5.427,2.282,2.282,0.0,0.0,1.141,0.42,11.03
+78057,Bennecourt,78,Yvelines,CC Les Portes de l'Ile de France,1892,99,6.926,4.074,2.696,1.378,0.0,2.037,0.59,14.78
+78062,Beynes,78,Yvelines,CC Cœur d'Yvelines,7651,68,18.651,31.383,24.887,0.037,1.592,15.692,1.68,21.62
+78068,Blaru,78,Yvelines,CC Les Portes de l'Ile de France,893,-27,14.992,5.565,5.01,0.0,0.555,2.782,0.37,8.4
+78070,Boinville-en-Mantois,78,Yvelines,CU Grand Paris Seine et Oise,292,-33,4.918,0.182,0.182,0.0,0.0,0.091,0.04,10.55
+78071,Boinville-le-Gaillard,78,Yvelines,CA Rambouillet Territoires,607,-6,12.669,1.62,0.685,0.935,0.0,0.81,0.13,6.54
+78072,Boinvilliers,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),277,6,3.604,2.583,0.643,1.94,0.0,1.291,0.72,8.62
+78073,Bois-d'Arcy,78,Yvelines,CA Versailles Grand Parc (C.A.V.G.P.),15220,1212,5.596,24.226,5.332,18.151,0.743,12.113,4.33,54.66
+78076,Boissets,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),275,19,3.93,1.044,1.044,0.0,0.0,0.522,0.27,10.96
+78077,La Boissière-École,78,Yvelines,CA Rambouillet Territoires,759,2,25.593,2.609,2.03,0.579,0.0,1.304,0.1,5.46
+78082,Boissy-Mauvoisin,78,Yvelines,CC Les Portes de l'Ile de France,619,-2,5.169,1.122,1.122,0.0,0.0,0.561,0.22,10.13
+78084,Boissy-sans-Avoir,78,Yvelines,CC Cœur d'Yvelines,652,62,4.074,0.776,0.776,0.0,0.0,0.388,0.19,9.96
+78087,Bonnelles,78,Yvelines,CA Rambouillet Territoires,2021,81,10.811,1.148,0.255,0.0,0.0,0.574,0.11,10.47
+78089,Bonnières-sur-Seine,78,Yvelines,CC Les Portes de l'Ile de France,4700,132,7.864,10.261,2.153,7.614,0.199,5.13,1.3,23.18
+78090,Bouafle,78,Yvelines,CU Grand Paris Seine et Oise,2177,94,6.963,3.603,1.971,1.205,0.0,1.801,0.52,15.99
+78092,Bougival,78,Yvelines,CA Versailles Grand Parc (C.A.V.G.P.),8795,66,2.758,0.349,0.295,0.0,0.054,0.175,0.13,55.55
+78096,Bourdonné,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),492,-26,10.918,5.916,4.945,0.573,0.086,2.958,0.54,6.85
+78104,Breuil-Bois-Robert,78,Yvelines,CU Grand Paris Seine et Oise,741,20,3.769,3.296,3.296,0.0,0.0,1.648,0.87,15.0
+78107,Bréval,78,Yvelines,CC Les Portes de l'Ile de France,1801,-69,11.524,18.044,15.897,1.285,0.861,9.022,1.57,14.36
+78108,Les Bréviaires,78,Yvelines,CA Rambouillet Territoires,1275,15,19.775,4.346,4.292,0.0,0.0,2.173,0.22,7.64
+78113,Brueil-en-Vexin,78,Yvelines,CU Grand Paris Seine et Oise,696,-8,7.436,10.48,0.257,10.224,0.0,5.24,1.41,7.73
+78117,Buc,78,Yvelines,CA Versailles Grand Parc (C.A.V.G.P.),5858,252,8.057,4.228,0.23,3.894,0.104,2.114,0.52,33.96
+78118,Buchelay,78,Yvelines,CU Grand Paris Seine et Oise,3111,300,4.934,28.737,3.626,24.121,0.391,14.369,5.82,54.27
+78120,Bullion,78,Yvelines,CA Rambouillet Territoires,1910,-32,21.257,5.683,3.995,1.547,0.0,2.842,0.27,6.45
+78123,Carrières-sous-Poissy,78,Yvelines,CU Grand Paris Seine et Oise,16248,1146,7.275,31.157,21.93,7.644,0.869,15.578,4.28,48.81
+78124,Carrières-sur-Seine,78,Yvelines,CA Saint-Germain Boucles de Seine,15003,-202,5.099,8.833,1.805,3.748,0.0,4.417,1.73,64.02
+78125,La Celle-les-Bordes,78,Yvelines,CA Rambouillet Territoires,838,-22,22.892,1.19,0.329,0.862,0.0,0.595,0.05,3.35
+78126,La Celle-Saint-Cloud,78,Yvelines,CA Versailles Grand Parc (C.A.V.G.P.),20830,-434,5.842,0.066,0.049,0.015,0.002,0.033,0.01,58.92
+78128,Cernay-la-Ville,78,Yvelines,CA Rambouillet Territoires,1570,-63,10.083,1.998,1.698,0.0,0.0,0.999,0.2,9.55
+78133,Chambourcy,78,Yvelines,CA Saint-Germain Boucles de Seine,5607,-228,7.985,6.105,0.505,5.522,0.0,3.052,0.76,45.22
+78138,Chanteloup-les-Vignes,78,Yvelines,CU Grand Paris Seine et Oise,10341,328,3.427,16.874,1.978,13.817,0.034,8.437,4.92,66.39
+78140,Chapet,78,Yvelines,CU Grand Paris Seine et Oise,1339,115,5.202,5.047,4.988,0.0,0.059,2.524,0.97,14.64
+78143,Châteaufort,78,Yvelines,CA Versailles Grand Parc (C.A.V.G.P.),1408,20,4.894,0.433,0.295,0.0,0.138,0.217,0.09,39.37
+78146,Chatou,78,Yvelines,CA Saint-Germain Boucles de Seine,30330,-479,5.071,3.011,1.532,0.094,1.385,1.505,0.59,86.82
+78147,Chaufour-lès-Bonnières,78,Yvelines,CC Les Portes de l'Ile de France,475,19,3.054,1.402,1.402,0.0,0.0,0.701,0.46,12.69
+78152,Chavenay,78,Yvelines,CC Gally Mauldre,1791,-64,6.104,4.858,1.487,2.851,0.519,2.429,0.8,21.58
+78158,Le Chesnay-Rocquencourt,78,Yvelines,CA Versailles Grand Parc (C.A.V.G.P.),31306,-550,7.16,4.765,0.33,4.076,0.0,2.382,0.67,64.24
+78160,Chevreuse,78,Yvelines,CC de la Haute Vallée de Chevreuse,5647,-103,13.58,3.004,2.971,0.032,0.0,1.502,0.22,16.31
+78162,Choisel,78,Yvelines,CC de la Haute Vallée de Chevreuse,551,12,8.977,2.389,2.389,0.0,0.0,1.194,0.27,7.45
+78163,Civry-la-Forêt,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),335,-31,9.395,0.282,0.282,0.0,0.0,0.141,0.03,15.59
+78164,Clairefontaine-en-Yvelines,78,Yvelines,CA Rambouillet Territoires,825,7,17.276,11.04,11.04,0.0,0.0,5.52,0.64,6.93
+78165,Les Clayes-sous-Bois,78,Yvelines,CA de Saint-Quentin-en-Yvelines,17560,-175,6.11,3.511,2.991,0.52,0.0,1.756,0.57,55.26
+78168,Coignières,78,Yvelines,CA de Saint-Quentin-en-Yvelines,4334,21,8.09,4.703,1.723,1.624,0.18,2.352,0.58,44.91
+78171,Condé-sur-Vesgre,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),1222,65,10.782,2.557,2.492,0.066,0.0,1.279,0.24,10.12
+78172,Conflans-Sainte-Honorine,78,Yvelines,CU Grand Paris Seine et Oise,35656,443,9.885,10.601,4.476,6.126,0.0,5.301,1.07,78.9
+78185,Courgent,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),369,-25,2.014,2.338,2.338,0.0,0.0,1.169,1.16,22.74
+78188,Cravent,78,Yvelines,CC Les Portes de l'Ile de France,422,-14,6.108,12.642,12.52,0.0,0.0,6.321,2.07,8.42
+78189,Crespières,78,Yvelines,CC Gally Mauldre,1641,80,15.006,4.237,3.326,0.356,0.555,2.118,0.28,10.66
+78190,Croissy-sur-Seine,78,Yvelines,CA Saint-Germain Boucles de Seine,9602,-388,3.443,1.145,0.601,0.45,0.095,0.573,0.33,77.25
+78192,Dammartin-en-Serve,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),1341,233,13.868,10.175,8.0,2.123,0.0,5.087,0.73,6.07
+78193,Dampierre-en-Yvelines,78,Yvelines,CC de la Haute Vallée de Chevreuse,1030,-33,11.281,5.1,4.923,0.0,0.137,2.55,0.45,7.68
+78194,Dannemarie,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),202,-27,3.456,0.664,0.625,0.0,0.04,0.332,0.19,9.41
+78196,Davron,78,Yvelines,CC Gally Mauldre,299,-18,6.083,5.942,5.184,0.759,0.0,2.971,0.98,5.42
+78202,Drocourt,78,Yvelines,CU Grand Paris Seine et Oise,562,16,3.869,1.528,1.15,0.378,0.0,0.764,0.39,14.81
+78206,Ecquevilly,78,Yvelines,CU Grand Paris Seine et Oise,4205,174,11.305,8.612,7.22,1.393,0.0,4.306,0.76,16.46
+78208,Élancourt,78,Yvelines,CA de Saint-Quentin-en-Yvelines,25575,-715,9.245,31.218,17.816,13.402,0.0,15.609,3.38,63.0
+78209,Émancé,78,Yvelines,CA Rambouillet Territoires,880,2,12.175,2.446,2.446,0.0,0.0,1.223,0.2,7.43
+78217,Épône,78,Yvelines,CU Grand Paris Seine et Oise,6500,38,13.365,9.413,8.955,0.458,0.0,4.706,0.7,24.02
+78220,Les Essarts-le-Roi,78,Yvelines,CA Rambouillet Territoires,6688,28,19.629,7.87,7.028,0.843,0.0,3.935,0.4,15.71
+78224,L'Étang-la-Ville,78,Yvelines,CA Saint-Germain Boucles de Seine,4459,-286,5.381,3.88,3.546,0.161,0.172,1.94,0.72,28.99
+78227,Évecquemont,78,Yvelines,CU Grand Paris Seine et Oise,788,-6,2.531,0.388,0.388,0.0,0.0,0.194,0.15,16.65
+78230,La Falaise,78,Yvelines,CU Grand Paris Seine et Oise,590,5,3.064,0.0,0.0,0.0,0.0,0.0,0.0,9.55
+78231,Favrieux,78,Yvelines,CU Grand Paris Seine et Oise,149,-1,3.187,0.923,0.85,0.073,0.0,0.462,0.29,5.36
+78233,Feucherolles,78,Yvelines,CC Gally Mauldre,2951,159,13.203,7.911,6.691,0.176,0.536,3.956,0.6,19.83
+78234,Flacourt,78,Yvelines,CU Grand Paris Seine et Oise,178,43,4.361,0.822,0.659,0.0,0.0,0.411,0.19,4.89
+78236,Flexanville,78,Yvelines,CC Cœur d'Yvelines,589,4,8.884,2.401,2.252,0.05,0.0,1.2,0.27,7.3
+78237,Flins-Neuve-Église,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),155,-7,1.244,0.184,0.184,0.0,0.0,0.092,0.15,12.9
+78238,Flins-sur-Seine,78,Yvelines,CU Grand Paris Seine et Oise,2419,79,8.789,3.082,1.604,1.477,0.0,1.541,0.35,30.0
+78239,Follainville-Dennemont,78,Yvelines,CU Grand Paris Seine et Oise,2131,238,9.765,8.194,4.452,2.19,1.459,4.097,0.84,11.65
+78242,Fontenay-le-Fleury,78,Yvelines,CA Versailles Grand Parc (C.A.V.G.P.),13494,408,5.57,1.48,0.532,0.532,0.0,0.74,0.27,30.36
+78245,Fontenay-Mauvoisin,78,Yvelines,CU Grand Paris Seine et Oise,387,-22,3.32,11.16,0.976,10.184,0.0,5.58,3.36,12.73
+78246,Fontenay-Saint-Père,78,Yvelines,CU Grand Paris Seine et Oise,968,-25,13.081,1.332,1.099,0.0,0.126,0.666,0.1,6.7
+78255,Freneuse,78,Yvelines,CC Les Portes de l'Ile de France,4339,184,10.404,10.54,6.504,3.594,0.134,5.27,1.01,22.38
+78261,Gaillon-sur-Montcient,78,Yvelines,CU Grand Paris Seine et Oise,671,-4,4.985,14.726,4.673,0.0,0.0,7.363,2.95,16.74
+78262,Galluis,78,Yvelines,CC Cœur d'Yvelines,1218,82,4.499,4.93,1.409,0.744,0.186,2.465,1.1,22.36
+78263,Gambais,78,Yvelines,CC Cœur d'Yvelines,2479,77,22.746,25.03,18.164,6.28,0.586,12.515,1.1,12.54
+78264,Gambaiseuil,78,Yvelines,CA Rambouillet Territoires,60,-11,19.209,0.25,0.25,0.0,0.0,0.125,0.01,0.94
+78265,Garancières,78,Yvelines,CC Cœur d'Yvelines,2387,10,10.41,9.341,8.258,1.083,0.0,4.671,0.9,16.44
+78267,Gargenville,78,Yvelines,CU Grand Paris Seine et Oise,7490,613,8.662,7.248,3.578,3.635,0.0,3.624,0.84,37.51
+78269,Gazeran,78,Yvelines,CA Rambouillet Territoires,1285,13,25.767,45.082,12.693,27.992,0.542,22.541,1.75,6.77
+78276,Gommecourt,78,Yvelines,CC Les Portes de l'Ile de France,673,-10,5.766,1.259,1.259,0.0,0.0,0.629,0.22,7.97
+78278,Goupillières,78,Yvelines,CC Cœur d'Yvelines,512,0,5.646,5.568,4.0,1.508,0.0,2.784,0.99,12.47
+78281,Goussonville,78,Yvelines,CU Grand Paris Seine et Oise,625,12,4.683,2.013,1.697,0.214,0.0,1.006,0.43,9.84
+78283,Grandchamp,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),314,-7,6.099,1.703,1.514,0.08,0.109,0.851,0.28,6.59
+78285,Gressey,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),544,-10,7.212,0.95,0.95,0.0,0.0,0.475,0.13,8.71
+78289,Grosrouvre,78,Yvelines,CC Cœur d'Yvelines,908,-53,12.564,10.243,8.491,0.234,1.176,5.121,0.82,15.58
+78290,Guernes,78,Yvelines,CU Grand Paris Seine et Oise,1078,21,8.638,3.537,3.388,0.15,0.0,1.769,0.41,6.65
+78291,Guerville,78,Yvelines,CU Grand Paris Seine et Oise,2162,27,10.123,18.8,1.986,16.658,0.123,9.4,1.86,19.36
+78296,Guitrancourt,78,Yvelines,CU Grand Paris Seine et Oise,619,-16,7.382,1.921,1.651,0.27,0.0,0.961,0.26,10.65
+78297,Guyancourt,78,Yvelines,CA de Saint-Quentin-en-Yvelines,29332,1786,13.209,5.183,1.476,3.706,0.0,2.592,0.39,50.58
+78299,Hardricourt,78,Yvelines,CU Grand Paris Seine et Oise,2392,328,3.354,3.609,0.614,2.857,0.0,1.805,1.08,37.18
+78300,Hargeville,78,Yvelines,CU Grand Paris Seine et Oise,446,10,7.015,3.235,3.235,0.0,0.0,1.618,0.46,5.66
+78302,La Hauteville,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),170,-7,4.899,1.886,1.886,0.0,0.0,0.943,0.38,10.45
+78305,Herbeville,78,Yvelines,CC Gally Mauldre,251,-9,6.414,0.0,0.0,0.0,0.0,0.0,0.0,5.8
+78307,Hermeray,78,Yvelines,CA Rambouillet Territoires,952,3,18.393,4.144,3.628,0.312,0.136,2.072,0.23,6.05
+78310,Houdan,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),3655,232,10.416,9.276,1.975,7.264,0.016,4.638,0.89,18.63
+78311,Houilles,78,Yvelines,CA Saint-Germain Boucles de Seine,32449,162,4.479,0.174,0.174,0.0,0.0,0.087,0.04,97.76
+78314,Issou,78,Yvelines,CU Grand Paris Seine et Oise,3997,-362,4.791,3.115,2.572,0.151,0.378,1.557,0.65,38.14
+78317,Jambville,78,Yvelines,CU Grand Paris Seine et Oise,815,-22,4.885,6.564,6.266,0.0,0.0,3.282,1.34,14.93
+78320,Notre-Dame-de-la-Mer,78,Yvelines,CC Les Portes de l'Ile de France,670,1,9.007,3.675,3.675,0.0,0.0,1.838,0.41,10.11
+78321,Jouars-Pontchartrain,78,Yvelines,CC Cœur d'Yvelines,5715,432,9.74,13.745,8.809,4.503,0.433,6.873,1.41,27.69
+78322,Jouy-en-Josas,78,Yvelines,CA Versailles Grand Parc (C.A.V.G.P.),8124,-167,10.22,34.022,1.826,31.834,0.361,17.011,3.33,35.88
+78324,Jouy-Mauvoisin,78,Yvelines,CU Grand Paris Seine et Oise,556,0,2.845,1.73,1.638,0.0,0.092,0.865,0.61,11.03
+78325,Jumeauville,78,Yvelines,CU Grand Paris Seine et Oise,609,12,7.672,3.668,3.668,0.0,0.0,1.834,0.48,5.69
+78327,Juziers,78,Yvelines,CU Grand Paris Seine et Oise,3873,22,8.754,4.053,3.891,0.0,0.023,2.026,0.46,20.15
+78329,Lainville-en-Vexin,78,Yvelines,CU Grand Paris Seine et Oise,782,-41,7.754,0.155,0.155,0.0,0.0,0.078,0.02,8.5
+78334,Lévis-Saint-Nom,78,Yvelines,CC de la Haute Vallée de Chevreuse,1601,-75,8.375,3.613,2.374,0.0,1.171,1.807,0.43,12.6
+78335,Limay,78,Yvelines,CU Grand Paris Seine et Oise,17147,1107,11.471,22.322,4.17,17.706,0.154,11.161,1.95,51.84
+78337,Limetz-Villez,78,Yvelines,CC Les Portes de l'Ile de France,1936,2,9.472,8.922,8.817,0.104,0.0,4.461,0.94,14.12
+78343,Les Loges-en-Josas,78,Yvelines,CA Versailles Grand Parc (C.A.V.G.P.),1596,69,2.507,2.547,2.472,0.075,0.0,1.274,1.02,40.21
+78344,Lommoye,78,Yvelines,CC Les Portes de l'Ile de France,665,0,9.524,1.623,1.045,0.0,0.291,0.811,0.17,6.75
+78346,Longnes,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),1475,19,13.992,9.041,5.066,3.316,0.158,4.52,0.65,9.41
+78349,Longvilliers,78,Yvelines,CA Rambouillet Territoires,504,5,14.061,1.388,1.191,0.0,0.198,0.694,0.1,12.66
+78350,Louveciennes,78,Yvelines,CA Saint-Germain Boucles de Seine,7055,1,5.45,2.587,2.376,0.211,0.0,1.294,0.47,39.22
+78354,Magnanville,78,Yvelines,CU Grand Paris Seine et Oise,6104,161,4.284,0.877,0.105,0.772,0.0,0.439,0.2,45.18
+78356,Magny-les-Hameaux,78,Yvelines,CA de Saint-Quentin-en-Yvelines,9337,274,16.71,10.041,3.846,6.194,0.0,5.02,0.6,24.03
+78358,Maisons-Laffitte,78,Yvelines,CA Saint-Germain Boucles de Seine,23611,417,6.938,0.009,0.0,0.009,0.0,0.005,0.0,76.91
+78361,Mantes-la-Jolie,78,Yvelines,CU Grand Paris Seine et Oise,44227,-825,9.444,14.101,1.193,12.908,0.0,7.05,1.49,63.69
+78362,Mantes-la-Ville,78,Yvelines,CU Grand Paris Seine et Oise,20499,248,6.249,9.012,1.194,7.745,0.072,4.506,1.44,72.57
+78364,Marcq,78,Yvelines,CC Cœur d'Yvelines,766,31,4.806,2.084,1.885,0.0,0.042,1.042,0.43,12.08
+78366,Mareil-le-Guyon,78,Yvelines,CC Cœur d'Yvelines,385,19,4.083,3.058,1.548,0.868,0.06,1.529,0.75,10.89
+78367,Mareil-Marly,78,Yvelines,CA Saint-Germain Boucles de Seine,3447,-95,1.776,5.37,5.038,0.242,0.09,2.685,3.02,63.68
+78368,Mareil-sur-Mauldre,78,Yvelines,CC Gally Mauldre,1685,-56,4.38,5.203,3.352,1.299,0.0,2.602,1.19,22.68
+78372,Marly-le-Roi,78,Yvelines,CA Saint-Germain Boucles de Seine,16335,-150,6.689,1.132,1.132,0.0,0.0,0.566,0.17,45.16
+78380,Maule,78,Yvelines,CC Gally Mauldre,5878,203,17.449,8.053,6.564,1.213,0.176,4.027,0.46,16.41
+78381,Maulette,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),992,152,7.911,9.129,5.092,2.927,1.11,4.564,1.15,14.25
+78382,Maurecourt,78,Yvelines,CA de Cergy-Pontoise,4327,-84,3.69,0.17,0.17,0.0,0.0,0.085,0.05,30.58
+78383,Maurepas,78,Yvelines,CA de Saint-Quentin-en-Yvelines,18019,-808,8.415,3.639,3.032,0.203,0.0,1.82,0.43,51.39
+78384,Médan,78,Yvelines,CU Grand Paris Seine et Oise,1356,-50,2.89,2.986,2.558,0.128,0.0,1.493,1.03,28.02
+78385,Ménerville,78,Yvelines,CC Les Portes de l'Ile de France,210,-9,3.498,0.528,0.528,0.0,0.0,0.264,0.15,6.76
+78389,Méré,78,Yvelines,CC Cœur d'Yvelines,1673,-17,10.528,9.014,2.684,5.112,0.057,4.507,0.86,16.96
+78391,Méricourt,78,Yvelines,CU Grand Paris Seine et Oise,408,15,2.439,0.74,0.74,0.0,0.0,0.37,0.3,12.84
+78396,Le Mesnil-le-Roi,78,Yvelines,CA Saint-Germain Boucles de Seine,6292,-73,3.815,1.707,1.662,0.044,0.0,0.853,0.45,45.84
+78397,Le Mesnil-Saint-Denis,78,Yvelines,CC de la Haute Vallée de Chevreuse,6814,209,9.076,7.199,4.75,2.412,0.037,3.6,0.79,27.38
+78398,Les Mesnuls,78,Yvelines,CC Cœur d'Yvelines,853,12,6.564,9.286,7.57,1.65,0.065,4.643,1.41,17.64
+78401,Meulan-en-Yvelines,78,Yvelines,CU Grand Paris Seine et Oise,9005,13,3.452,1.009,0.851,0.0,0.0,0.504,0.29,55.98
+78402,Mézières-sur-Seine,78,Yvelines,CU Grand Paris Seine et Oise,3707,81,10.834,10.502,4.266,6.236,0.0,5.251,0.97,20.12
+78403,Mézy-sur-Seine,78,Yvelines,CU Grand Paris Seine et Oise,2282,278,4.816,2.999,2.32,0.353,0.099,1.499,0.62,26.01
+78404,Millemont,78,Yvelines,CC Cœur d'Yvelines,266,23,5.799,0.131,0.131,0.0,0.0,0.065,0.02,4.48
+78406,Milon-la-Chapelle,78,Yvelines,CC de la Haute Vallée de Chevreuse,286,14,3.087,3.955,3.955,0.0,0.0,1.977,1.28,15.78
+78407,Mittainville,78,Yvelines,CA Rambouillet Territoires,617,21,10.651,7.039,6.554,0.0,0.485,3.519,0.66,7.28
+78410,Moisson,78,Yvelines,CC Les Portes de l'Ile de France,978,55,10.103,1.49,1.49,0.0,0.0,0.745,0.15,15.72
+78413,Mondreville,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),408,2,4.482,1.027,0.927,0.1,0.0,0.513,0.23,6.87
+78415,Montainville,78,Yvelines,CC Gally Mauldre,501,-28,4.756,5.141,4.07,1.071,0.0,2.57,1.08,9.95
+78416,Montalet-le-Bois,78,Yvelines,CU Grand Paris Seine et Oise,312,-26,3.032,1.248,1.125,0.0,0.0,0.624,0.41,7.16
+78417,Montchauvet,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),291,20,7.99,0.33,0.33,0.0,0.0,0.165,0.04,5.1
+78418,Montesson,78,Yvelines,CA Saint-Germain Boucles de Seine,15013,-170,7.344,12.224,1.764,8.968,0.475,6.112,1.66,48.04
+78420,Montfort-l'Amaury,78,Yvelines,CC Cœur d'Yvelines,2938,-81,5.736,5.421,4.965,0.126,0.33,2.711,0.95,28.78
+78423,Montigny-le-Bretonneux,78,Yvelines,CA de Saint-Quentin-en-Yvelines,32575,-1050,10.706,12.209,2.557,9.152,0.193,6.105,1.14,63.46
+78431,Morainvilliers,78,Yvelines,CU Grand Paris Seine et Oise,3027,407,7.442,13.192,12.907,0.0,0.155,6.596,1.77,20.55
+78437,Mousseaux-sur-Seine,78,Yvelines,CU Grand Paris Seine et Oise,680,22,7.213,2.423,2.423,0.0,0.0,1.212,0.34,9.79
+78439,Mulcent,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),111,12,3.587,0.18,0.015,0.0,0.0,0.09,0.05,3.91
+78440,Les Mureaux,78,Yvelines,CU Grand Paris Seine et Oise,32949,1462,12.384,8.869,2.929,4.458,1.481,4.435,0.72,64.83
+78442,Neauphle-le-Château,78,Yvelines,CC Cœur d'Yvelines,3385,288,2.178,6.847,5.622,1.225,0.0,3.424,3.14,51.13
+78443,Neauphle-le-Vieux,78,Yvelines,CC Cœur d'Yvelines,919,-7,7.639,0.845,0.845,0.0,0.0,0.423,0.11,7.89
+78444,Neauphlette,78,Yvelines,CC Les Portes de l'Ile de France,817,-51,9.756,4.674,4.674,0.0,0.0,2.337,0.48,7.65
+78451,Nézel,78,Yvelines,CU Grand Paris Seine et Oise,1041,-75,1.322,1.297,1.297,0.0,0.0,0.649,0.98,34.26
+78455,Noisy-le-Roi,78,Yvelines,CA Versailles Grand Parc (C.A.V.G.P.),7577,-107,5.55,6.015,2.37,3.644,0.0,3.007,1.08,43.87
+78460,Oinville-sur-Montcient,78,Yvelines,CU Grand Paris Seine et Oise,1069,-36,3.82,3.476,3.476,0.0,0.0,1.738,0.91,19.23
+78464,Orcemont,78,Yvelines,CA Rambouillet Territoires,1008,143,10.564,1.956,1.363,0.569,0.0,0.978,0.19,6.2
+78465,Orgerus,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),2409,84,14.493,6.591,6.591,0.0,0.0,3.296,0.45,12.54
+78466,Orgeval,78,Yvelines,CU Grand Paris Seine et Oise,6479,494,15.474,20.233,15.947,2.13,2.014,10.116,1.31,24.86
+78470,Orphin,78,Yvelines,CA Rambouillet Territoires,895,-4,16.655,0.081,0.081,0.0,0.0,0.04,0.0,5.39
+78472,Orsonville,78,Yvelines,CA Rambouillet Territoires,332,-6,9.753,0.099,0.092,0.0,0.008,0.05,0.01,4.91
+78474,Orvilliers,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),924,183,5.931,3.66,3.66,0.0,0.0,1.83,0.62,10.51
+78475,Osmoy,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),372,8,2.57,1.515,1.515,0.0,0.0,0.757,0.59,13.67
+78478,Paray-Douaville,78,Yvelines,CA Rambouillet Territoires,262,11,10.2,1.846,0.801,1.0,0.045,0.923,0.18,4.42
+78481,Le Pecq,78,Yvelines,CA Saint-Germain Boucles de Seine,15949,-288,2.888,0.114,0.114,0.0,0.0,0.057,0.04,73.88
+78484,Perdreauville,78,Yvelines,CU Grand Paris Seine et Oise,635,6,11.206,7.381,6.583,0.798,0.0,3.691,0.66,6.14
+78486,Le Perray-en-Yvelines,78,Yvelines,CA Rambouillet Territoires,6656,-57,13.56,4.167,3.315,0.851,0.0,2.083,0.31,26.42
+78490,Plaisir,78,Yvelines,CA de Saint-Quentin-en-Yvelines,31013,-329,17.661,17.26,13.502,3.383,0.374,8.63,0.98,48.23
+78497,Poigny-la-Forêt,78,Yvelines,CA Rambouillet Territoires,919,-30,23.585,3.807,3.634,0.172,0.0,1.903,0.16,5.25
+78498,Poissy,78,Yvelines,CU Grand Paris Seine et Oise,38313,852,12.892,20.306,0.76,19.52,0.026,10.153,1.58,62.32
+78499,Ponthévrard,78,Yvelines,CA Rambouillet Territoires,650,36,2.648,3.084,3.084,0.0,0.0,1.542,1.16,18.37
+78501,Porcheville,78,Yvelines,CU Grand Paris Seine et Oise,3193,142,4.627,8.417,2.719,5.574,0.123,4.208,1.82,60.03
+78502,Le Port-Marly,78,Yvelines,CA Saint-Germain Boucles de Seine,5509,174,1.439,1.23,1.009,0.221,0.0,0.615,0.85,61.21
+78505,Prunay-le-Temple,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),415,-17,6.748,1.651,1.571,0.08,0.0,0.826,0.24,5.47
+78506,Prunay-en-Yvelines,78,Yvelines,CA Rambouillet Territoires,878,67,27.269,4.132,3.633,0.0,0.0,2.066,0.15,4.41
+78513,La Queue-les-Yvelines,78,Yvelines,CC Cœur d'Yvelines,2175,4,5.78,8.008,3.532,4.477,0.0,4.004,1.39,30.2
+78516,Raizeux,78,Yvelines,CA Rambouillet Territoires,966,66,10.36,3.772,3.219,0.0,0.554,1.886,0.36,7.8
+78517,Rambouillet,78,Yvelines,CA Rambouillet Territoires,26933,1007,35.878,24.694,15.494,9.062,0.138,12.347,0.69,23.56
+78518,Rennemoulin,78,Yvelines,CA Versailles Grand Parc (C.A.V.G.P.),109,-4,2.219,10.068,0.182,0.0,9.886,5.034,4.54,5.34
+78520,Richebourg,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),1454,-88,10.647,1.707,1.623,0.084,0.0,0.853,0.16,11.26
+78522,Rochefort-en-Yvelines,78,Yvelines,CA Rambouillet Territoires,916,26,12.773,13.356,5.9,7.456,0.0,6.678,1.05,8.61
+78528,Rolleboise,78,Yvelines,CU Grand Paris Seine et Oise,386,-12,3.041,0.615,0.615,0.0,0.0,0.308,0.2,7.81
+78530,Rosay,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),371,-1,4.511,1.552,1.473,0.079,0.0,0.776,0.34,10.17
+78531,Rosny-sur-Seine,78,Yvelines,CU Grand Paris Seine et Oise,6658,892,19.254,14.239,4.444,9.31,0.454,7.12,0.74,18.06
+78536,Sailly,78,Yvelines,CU Grand Paris Seine et Oise,367,-14,5.499,2.653,2.35,0.0,0.0,1.327,0.48,16.15
+78537,Saint-Arnoult-en-Yvelines,78,Yvelines,CA Rambouillet Territoires,5910,-193,12.692,4.379,3.566,0.528,0.286,2.19,0.35,24.0
+78545,Saint-Cyr-l'École,78,Yvelines,CA Versailles Grand Parc (C.A.V.G.P.),19011,922,5.11,0.643,0.136,0.507,0.0,0.322,0.13,72.45
+78548,Saint-Forget,78,Yvelines,CC de la Haute Vallée de Chevreuse,495,18,6.005,0.677,0.677,0.0,0.0,0.338,0.11,7.82
+78550,Saint-Germain-de-la-Grange,78,Yvelines,CC Cœur d'Yvelines,1859,16,5.283,9.693,6.275,2.419,0.0,4.847,1.83,20.55
+78551,Saint-Germain-en-Laye,78,Yvelines,CA Saint-Germain Boucles de Seine,44750,1168,53.134,11.044,2.948,7.591,0.258,5.522,0.21,24.12
+78557,Saint-Hilarion,78,Yvelines,CA Rambouillet Territoires,941,47,14.267,6.457,6.29,0.0,0.0,3.228,0.45,7.35
+78558,Saint-Illiers-la-Ville,78,Yvelines,CC Les Portes de l'Ile de France,396,53,6.627,0.252,0.252,0.0,0.0,0.126,0.04,10.59
+78559,Saint-Illiers-le-Bois,78,Yvelines,CC Les Portes de l'Ile de France,427,-27,4.426,0.535,0.535,0.0,0.0,0.267,0.12,7.92
+78561,Saint-Lambert,78,Yvelines,CC de la Haute Vallée de Chevreuse,449,5,6.621,0.085,0.085,0.0,0.0,0.042,0.01,8.17
+78562,Saint-Léger-en-Yvelines,78,Yvelines,CA Rambouillet Territoires,1385,-71,35.106,4.244,3.8,0.03,0.394,2.122,0.12,4.6
+78564,Saint-Martin-de-Bréthencourt,78,Yvelines,CA Rambouillet Territoires,655,13,16.62,0.314,0.314,0.0,0.0,0.157,0.02,8.47
+78565,Saint-Martin-des-Champs,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),303,-19,6.212,1.416,1.416,0.0,0.0,0.708,0.23,7.42
+78567,Saint-Martin-la-Garenne,78,Yvelines,CU Grand Paris Seine et Oise,952,-12,15.949,98.599,95.784,0.466,0.0,49.299,6.18,6.09
+78569,Sainte-Mesme,78,Yvelines,CA Rambouillet Territoires,930,19,8.311,0.672,0.04,0.426,0.098,0.336,0.08,10.74
+78571,Saint-Nom-la-Bretèche,78,Yvelines,CC Gally Mauldre,4915,-122,11.81,3.117,2.559,0.048,0.497,1.559,0.26,32.05
+78575,Saint-Rémy-lès-Chevreuse,78,Yvelines,CC de la Haute Vallée de Chevreuse,7810,85,9.8,1.907,1.907,0.0,0.0,0.954,0.19,30.89
+78576,Saint-Rémy-l'Honoré,78,Yvelines,CC Cœur d'Yvelines,1578,216,10.249,4.024,3.415,0.0,0.0,2.012,0.39,15.25
+78586,Sartrouville,78,Yvelines,CA Saint-Germain Boucles de Seine,52269,670,8.477,2.417,0.799,1.618,0.0,1.208,0.29,90.11
+78588,Saulx-Marchais,78,Yvelines,CC Cœur d'Yvelines,946,31,2.155,2.47,1.126,1.344,0.0,1.235,1.15,21.12
+78590,Senlisse,78,Yvelines,CC de la Haute Vallée de Chevreuse,495,-30,8.103,1.013,1.013,0.0,0.0,0.506,0.13,6.8
+78591,Septeuil,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),2343,9,9.574,3.0,2.881,0.017,0.102,1.5,0.31,14.77
+78597,Soindres,78,Yvelines,CU Grand Paris Seine et Oise,682,33,5.233,5.107,4.446,0.661,0.0,2.554,0.98,9.13
+78601,Sonchamp,78,Yvelines,CA Rambouillet Territoires,1619,12,46.349,2.725,1.748,0.323,0.0,1.362,0.06,4.89
+78605,Tacoignières,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),1037,-6,3.201,3.14,1.647,1.493,0.0,1.57,0.98,25.01
+78606,Le Tartre-Gaudran,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),36,4,4.304,0.0,0.0,0.0,0.0,0.0,0.0,3.38
+78608,Le Tertre-Saint-Denis,78,Yvelines,CU Grand Paris Seine et Oise,125,9,2.908,1.744,1.334,0.12,0.0,0.872,0.6,5.52
+78609,Tessancourt-sur-Aubette,78,Yvelines,CU Grand Paris Seine et Oise,1041,77,4.451,3.642,1.593,1.888,0.0,1.821,0.82,14.25
+78615,Thiverval-Grignon,78,Yvelines,CC Cœur d'Yvelines,1030,-65,11.308,24.885,4.031,10.576,10.279,12.443,2.2,17.25
+78616,Thoiry,78,Yvelines,CC Cœur d'Yvelines,1419,172,7.142,19.103,3.87,2.124,2.902,9.552,2.67,18.21
+78618,Tilly,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),522,-23,7.758,3.219,2.536,0.683,0.0,1.61,0.41,7.81
+78620,Toussus-le-Noble,78,Yvelines,CA Versailles Grand Parc (C.A.V.G.P.),1168,17,4.022,0.201,0.192,0.009,0.0,0.101,0.05,41.03
+78621,Trappes,78,Yvelines,CA de Saint-Quentin-en-Yvelines,32120,1141,13.7,46.538,1.746,44.064,0.728,23.269,3.4,63.77
+78623,Le Tremblay-sur-Mauldre,78,Yvelines,CC Cœur d'Yvelines,940,4,6.067,3.247,0.638,0.783,0.186,1.623,0.54,14.54
+78624,Triel-sur-Seine,78,Yvelines,CU Grand Paris Seine et Oise,12081,509,13.834,23.853,13.643,9.811,0.328,11.927,1.72,30.61
+78638,Vaux-sur-Seine,78,Yvelines,CU Grand Paris Seine et Oise,4929,180,8.448,7.811,7.002,0.809,0.0,3.905,0.92,26.8
+78640,Vélizy-Villacoublay,78,Yvelines,CA Versailles Grand Parc (C.A.V.G.P.),22649,1652,8.937,0.928,0.385,0.542,0.0,0.464,0.1,63.66
+78642,Verneuil-sur-Seine,78,Yvelines,CU Grand Paris Seine et Oise,15982,932,9.602,14.308,1.802,12.505,0.0,7.154,1.49,44.83
+78643,Vernouillet,78,Yvelines,CU Grand Paris Seine et Oise,10077,379,6.733,12.959,5.104,7.594,0.261,6.48,1.92,42.8
+78644,La Verrière,78,Yvelines,CA de Saint-Quentin-en-Yvelines,6551,573,2.135,1.185,0.0,1.185,0.0,0.592,0.56,69.3
+78646,Versailles,78,Yvelines,CA Versailles Grand Parc (C.A.V.G.P.),85205,-67,26.166,9.734,1.585,8.15,0.0,4.867,0.37,53.92
+78647,Vert,78,Yvelines,CU Grand Paris Seine et Oise,835,14,3.723,1.005,1.005,0.0,0.0,0.503,0.27,14.84
+78650,Le Vésinet,78,Yvelines,CA Saint-Germain Boucles de Seine,15865,18,5.024,0.1,0.1,0.0,0.0,0.05,0.02,84.28
+78653,Vicq,78,Yvelines,CC Cœur d'Yvelines,387,53,4.475,8.572,3.794,0.22,1.093,4.286,1.92,8.26
+78655,Vieille-Église-en-Yvelines,78,Yvelines,CA Rambouillet Territoires,659,-93,9.733,1.5,1.5,0.0,0.0,0.75,0.15,6.77
+78668,La Villeneuve-en-Chevrie,78,Yvelines,CC Les Portes de l'Ile de France,649,65,11.856,2.42,2.414,0.0,0.0,1.21,0.2,8.89
+78672,Villennes-sur-Seine,78,Yvelines,CU Grand Paris Seine et Oise,5331,204,5.011,7.034,6.131,0.055,0.798,3.517,1.4,57.84
+78674,Villepreux,78,Yvelines,CA de Saint-Quentin-en-Yvelines,10975,1000,10.466,22.201,15.147,6.321,0.733,11.1,2.12,25.38
+78677,Villette,78,Yvelines,CC du Pays Houdanais (C.C.P.H.),516,-8,4.638,4.952,4.952,0.0,0.0,2.476,1.07,10.73
+78681,Villiers-le-Mahieu,78,Yvelines,CC Cœur d'Yvelines,812,117,6.901,12.385,2.51,0.659,0.0,6.192,1.79,11.02
+78683,Villiers-Saint-Frédéric,78,Yvelines,CC Cœur d'Yvelines,2908,187,5.099,11.444,8.442,2.529,0.473,5.722,2.24,32.48
+78686,Viroflay,78,Yvelines,CA Versailles Grand Parc (C.A.V.G.P.),16406,672,3.481,0.05,0.05,0.0,0.0,0.025,0.01,54.68
+78688,Voisins-le-Bretonneux,78,Yvelines,CA de Saint-Quentin-en-Yvelines,10921,-543,3.61,3.859,1.127,1.485,1.247,1.93,1.07,79.74
+91001,Abbéville-la-Rivière,91,Essonne,CA Étampois Sud-Essonne,314,18,15.044,1.267,0.837,0.43,0.0,0.634,0.08,2.72
+91016,Angerville,91,Essonne,CA Étampois Sud-Essonne,4310,136,25.8,6.539,2.692,3.422,0.0,3.269,0.25,9.53
+91017,Angervilliers,91,Essonne,CC du Pays de Limours (CCPL),1666,24,9.111,19.624,4.524,14.342,0.0,9.812,2.15,11.82
+91021,Arpajon,91,Essonne,CA Cœur d'Essonne Agglomération,10920,213,2.389,1.812,0.836,0.976,0.0,0.906,0.76,86.67
+91022,Arrancourt,91,Essonne,CA Étampois Sud-Essonne,143,12,7.575,0.53,0.53,0.0,0.0,0.265,0.07,2.3
+91027,Athis-Mons,91,Essonne,Métropole du Grand Paris,35101,5007,8.61,23.424,0.681,22.743,0.0,11.712,2.72,88.07
+91035,Authon-la-Plaine,91,Essonne,CA Étampois Sud-Essonne,372,7,10.492,0.916,0.222,0.0,0.0,0.458,0.09,3.03
+91037,Auvernaux,91,Essonne,CC du Val d'Essonne (CCVE),323,-24,6.505,0.305,0.195,0.0,0.11,0.152,0.05,5.34
+91038,Auvers-Saint-Georges,91,Essonne,CC Entre Juine et Renarde (CCEJR),1272,-32,12.739,4.605,4.239,0.367,0.0,2.303,0.36,7.45
+91041,Avrainville,91,Essonne,CA Cœur d'Essonne Agglomération,973,72,9.283,19.909,3.412,15.798,0.7,9.955,2.14,14.32
+91044,Ballainvilliers,91,Essonne,CA Communauté Paris-Saclay,4575,575,3.982,16.126,5.298,9.661,0.571,8.063,4.05,44.58
+91045,Ballancourt-sur-Essonne,91,Essonne,CC du Val d'Essonne (CCVE),7595,113,11.417,14.902,12.96,1.759,0.183,7.451,1.31,24.26
+91047,Baulne,91,Essonne,CC du Val d'Essonne (CCVE),1310,13,8.185,2.684,2.54,0.144,0.0,1.342,0.33,10.25
+91064,Bièvres,91,Essonne,CA Versailles Grand Parc (C.A.V.G.P.),4662,179,9.718,16.192,6.348,9.538,0.306,8.096,1.67,40.01
+91067,Blandy,91,Essonne,CA Étampois Sud-Essonne,118,-3,7.89,0.278,0.278,0.0,0.0,0.139,0.04,2.31
+91069,Boigneville,91,Essonne,CC des Deux Vallées,387,-13,15.763,0.232,0.232,0.0,0.0,0.116,0.01,4.49
+91075,Bois-Herpin,91,Essonne,CA Étampois Sud-Essonne,79,3,3.917,2.609,0.322,2.287,0.0,1.304,0.67,3.2
+91079,Boissy-la-Rivière,91,Essonne,CA Étampois Sud-Essonne,517,-56,12.538,3.275,0.892,1.344,0.0,1.638,0.26,4.99
+91080,Boissy-le-Cutté,91,Essonne,CC Entre Juine et Renarde (CCEJR),1318,-1,4.639,2.681,2.654,0.028,0.0,1.341,0.58,12.66
+91081,Boissy-le-Sec,91,Essonne,CA Étampois Sud-Essonne,686,4,19.295,0.71,0.542,0.0,0.168,0.355,0.04,2.98
+91085,Boissy-sous-Saint-Yon,91,Essonne,CC Entre Juine et Renarde (CCEJR),3860,124,8.125,6.417,4.934,1.482,0.0,3.208,0.79,21.84
+91086,Bondoufle,91,Essonne,CA Grand Paris Sud Seine Essonne Sénart,9765,567,6.823,50.528,45.469,3.917,1.141,25.264,7.41,72.04
+91093,Boullay-les-Troux,91,Essonne,CC du Pays de Limours (CCPL),647,21,4.864,0.152,0.152,0.0,0.0,0.076,0.03,11.3
+91095,Bouray-sur-Juine,91,Essonne,CC Entre Juine et Renarde (CCEJR),2148,17,7.232,3.488,2.103,1.385,0.0,1.744,0.48,13.99
+91097,Boussy-Saint-Antoine,91,Essonne,CA Val d'Yerres Val de Seine,7767,1058,2.92,6.61,2.926,3.683,0.0,3.305,2.26,50.24
+91098,Boutervilliers,91,Essonne,CA Étampois Sud-Essonne,426,28,7.155,3.231,2.166,0.0,0.0,1.615,0.45,5.54
+91099,Boutigny-sur-Essonne,91,Essonne,CC des Deux Vallées,2974,-5,16.25,9.044,7.438,0.907,0.699,4.522,0.56,11.33
+91100,Bouville,91,Essonne,CA Étampois Sud-Essonne,647,8,20.889,8.093,7.825,0.13,0.105,4.046,0.39,4.15
+91103,Brétigny-sur-Orge,91,Essonne,CA Cœur d'Essonne Agglomération,26878,1254,14.637,71.303,11.484,47.835,9.896,35.652,4.87,60.53
+91105,Breuillet,91,Essonne,CA Cœur d'Essonne Agglomération,8347,-107,6.773,12.85,7.819,4.801,0.23,6.425,1.9,43.06
+91106,Breux-Jouy,91,Essonne,CC Le Dourdannais en Hurepoix (CCDH),1249,10,4.766,3.585,3.518,0.067,0.0,1.792,0.75,12.95
+91109,Brières-les-Scellés,91,Essonne,CA Étampois Sud-Essonne,1254,93,8.628,3.772,2.06,1.474,0.238,1.886,0.44,10.19
+91111,Briis-sous-Forges,91,Essonne,CC du Pays de Limours (CCPL),3316,-296,11.168,8.222,4.79,3.297,0.032,4.111,0.74,17.59
+91112,Brouy,91,Essonne,CA Étampois Sud-Essonne,127,-7,8.493,0.589,0.589,0.0,0.0,0.295,0.07,2.28
+91114,Brunoy,91,Essonne,CA Val d'Yerres Val de Seine,25354,-712,6.617,0.704,0.106,0.515,0.083,0.352,0.11,76.79
+91115,Bruyères-le-Châtel,91,Essonne,CA Cœur d'Essonne Agglomération,3399,-46,12.916,28.698,9.348,9.541,6.098,14.349,2.22,16.41
+91121,Buno-Bonnevaux,91,Essonne,CC des Deux Vallées,437,-47,15.969,0.836,0.652,0.184,0.0,0.418,0.05,5.09
+91122,Bures-sur-Yvette,91,Essonne,CA Communauté Paris-Saclay,9577,-148,4.504,0.432,0.382,0.05,0.0,0.216,0.1,64.12
+91129,Cerny,91,Essonne,CC du Val d'Essonne (CCVE),3354,1,17.173,6.736,4.521,1.89,0.324,3.368,0.39,14.85
+91130,Chalo-Saint-Mars,91,Essonne,CA Étampois Sud-Essonne,1044,-121,29.086,2.63,2.629,0.0,0.001,1.315,0.09,3.93
+91131,Chalou-Moulineux,91,Essonne,CA Étampois Sud-Essonne,417,-4,10.757,0.656,0.656,0.0,0.0,0.328,0.06,2.91
+91132,Chamarande,91,Essonne,CC Entre Juine et Renarde (CCEJR),1139,-4,5.753,3.893,2.297,1.594,0.0,1.946,0.68,15.77
+91135,Champcueil,91,Essonne,CC du Val d'Essonne (CCVE),2864,13,16.473,1.594,0.962,0.428,0.0,0.797,0.1,8.25
+91136,Champlan,91,Essonne,CA Communauté Paris-Saclay,2758,90,3.718,0.354,0.265,0.089,0.0,0.177,0.1,48.3
+91137,Champmotteux,91,Essonne,CA Étampois Sud-Essonne,367,-18,7.565,0.61,0.61,0.0,0.0,0.305,0.08,4.04
+91145,Chatignonville,91,Essonne,CA Étampois Sud-Essonne,67,13,5.161,0.014,0.014,0.0,0.0,0.007,0.0,3.01
+91148,Chauffour-lès-Étréchy,91,Essonne,CC Entre Juine et Renarde (CCEJR),137,-3,4.834,0.319,0.27,0.0,0.0,0.16,0.07,3.44
+91156,Cheptainville,91,Essonne,CA Cœur d'Essonne Agglomération,2125,220,7.213,3.636,2.615,1.021,0.0,1.818,0.5,12.29
+91159,Chevannes,91,Essonne,CC du Val d'Essonne (CCVE),1614,-112,10.258,6.747,0.461,6.286,0.0,3.373,0.66,12.22
+91161,Chilly-Mazarin,91,Essonne,CA Communauté Paris-Saclay,19858,356,5.604,7.106,1.119,5.823,0.164,3.553,1.27,81.25
+91174,Corbeil-Essonnes,91,Essonne,CA Grand Paris Sud Seine Essonne Sénart,50954,3322,11.027,8.8,3.462,5.338,0.0,4.4,0.8,80.51
+91175,Corbreuse,91,Essonne,CC Le Dourdannais en Hurepoix (CCDH),1731,-24,15.922,2.898,2.898,0.0,0.0,1.449,0.18,5.21
+91179,Le Coudray-Montceaux,91,Essonne,CA Grand Paris Sud Seine Essonne Sénart,4831,101,11.473,40.24,4.601,35.639,0.0,20.12,3.51,32.74
+91180,Courances,91,Essonne,CC des Deux Vallées,341,-5,8.305,0.079,0.079,0.0,0.0,0.039,0.01,5.53
+91184,Courdimanche-sur-Essonne,91,Essonne,CC des Deux Vallées,271,4,5.694,0.408,0.278,0.0,0.0,0.204,0.07,8.42
+91186,Courson-Monteloup,91,Essonne,CC du Pays de Limours (CCPL),573,-31,3.758,0.337,0.258,0.079,0.0,0.169,0.09,36.31
+91191,Crosne,91,Essonne,CA Val d'Yerres Val de Seine,9285,147,2.473,8.756,2.52,6.17,0.065,4.378,3.54,73.69
+91195,Dannemois,91,Essonne,CC des Deux Vallées,820,-26,8.455,1.276,1.276,0.0,0.0,0.638,0.15,7.37
+91198,D'Huison-Longueville,91,Essonne,CC du Val d'Essonne (CCVE),1502,31,9.924,5.836,5.836,0.0,0.0,2.918,0.59,11.98
+91200,Dourdan,91,Essonne,CC Le Dourdannais en Hurepoix (CCDH),10559,217,30.75,8.615,5.038,3.426,0.126,4.307,0.28,12.77
+91201,Draveil,91,Essonne,CA Val d'Yerres Val de Seine,28741,54,15.936,9.67,3.09,6.569,0.0,4.835,0.61,40.07
+91204,Écharcon,91,Essonne,CC du Val d'Essonne (CCVE),798,25,6.864,26.41,0.867,14.775,0.0,13.205,3.85,12.62
+91207,Égly,91,Essonne,CA Cœur d'Essonne Agglomération,6094,600,3.981,10.633,6.207,3.69,0.117,5.316,2.67,49.21
+91215,Épinay-sous-Sénart,91,Essonne,CA Val d'Yerres Val de Seine,12279,-286,3.589,0.318,0.024,0.294,0.0,0.159,0.09,40.01
+91216,Épinay-sur-Orge,91,Essonne,CA Communauté Paris-Saclay,11160,661,4.36,15.93,3.087,10.895,0.304,7.965,3.65,64.32
+91223,Étampes,91,Essonne,CA Étampois Sud-Essonne,25287,785,45.962,79.817,13.789,65.624,0.376,39.909,1.74,18.33
+91225,Étiolles,91,Essonne,CA Grand Paris Sud Seine Essonne Sénart,3165,-4,11.728,1.324,0.674,0.65,0.0,0.662,0.11,19.61
+91226,Étréchy,91,Essonne,CC Entre Juine et Renarde (CCEJR),6642,150,14.239,10.489,6.314,4.175,0.0,5.245,0.74,22.11
+91228,Évry-Courcouronnes,91,Essonne,CA Grand Paris Sud Seine Essonne Sénart,67131,428,13.099,1.01,1.003,0.007,0.0,0.505,0.08,75.78
+91232,La Ferté-Alais,91,Essonne,CC du Val d'Essonne (CCVE),3730,-230,4.566,2.823,2.5,0.323,0.0,1.412,0.62,30.74
+91235,Fleury-Mérogis,91,Essonne,CA Cœur d'Essonne Agglomération,13917,4698,6.378,34.174,9.741,23.394,1.039,17.087,5.36,52.47
+91240,Fontaine-la-Rivière,91,Essonne,CA Étampois Sud-Essonne,193,-41,3.733,0.058,0.058,0.0,0.0,0.029,0.02,5.41
+91243,Fontenay-lès-Briis,91,Essonne,CC du Pays de Limours (CCPL),2184,263,9.82,18.392,3.519,11.217,3.589,9.196,1.87,15.8
+91244,Fontenay-le-Vicomte,91,Essonne,CC du Val d'Essonne (CCVE),1561,281,6.887,0.0,0.0,0.0,0.0,0.0,0.0,11.75
+91247,La Forêt-le-Roi,91,Essonne,CC Le Dourdannais en Hurepoix (CCDH),521,16,7.969,0.249,0.243,0.0,0.0,0.124,0.03,4.38
+91248,La Forêt-Sainte-Croix,91,Essonne,CA Étampois Sud-Essonne,162,1,5.346,0.628,0.476,0.09,0.062,0.314,0.12,2.9
+91249,Forges-les-Bains,91,Essonne,CC du Pays de Limours (CCPL),3887,127,14.735,8.623,8.316,0.306,0.0,4.311,0.59,14.67
+91272,Gif-sur-Yvette,91,Essonne,CA Communauté Paris-Saclay,21308,677,11.899,37.646,14.234,20.773,2.639,18.823,3.16,57.46
+91273,Gironville-sur-Essonne,91,Essonne,CC des Deux Vallées,765,-28,13.296,1.107,0.633,0.473,0.0,0.553,0.08,4.78
+91274,Gometz-la-Ville,91,Essonne,CC du Pays de Limours (CCPL),1492,71,9.688,2.616,1.382,1.132,0.101,1.308,0.27,9.54
+91275,Gometz-le-Châtel,91,Essonne,CA Communauté Paris-Saclay,2711,118,5.056,2.755,1.826,0.929,0.0,1.378,0.54,19.82
+91284,Les Granges-le-Roi,91,Essonne,CC Le Dourdannais en Hurepoix (CCDH),1187,33,12.781,2.174,1.44,0.603,0.0,1.087,0.17,4.85
+91286,Grigny,91,Essonne,CA Grand Paris Sud Seine Essonne Sénart,28265,549,5.025,9.611,1.008,8.544,0.058,4.805,1.91,69.25
+91292,Guibeville,91,Essonne,CA Cœur d'Essonne Agglomération,698,-28,2.633,5.072,3.928,1.144,0.0,2.536,1.93,22.88
+91293,Guigneville-sur-Essonne,91,Essonne,CC du Val d'Essonne (CCVE),916,-37,9.227,6.422,6.168,0.255,0.0,3.211,0.7,12.39
+91294,Guillerval,91,Essonne,CA Étampois Sud-Essonne,823,16,17.321,4.81,3.224,1.586,0.0,2.405,0.28,12.73
+91312,Igny,91,Essonne,CA Communauté Paris-Saclay,9744,-484,3.839,11.851,6.628,3.673,1.549,5.925,3.09,70.52
+91315,Itteville,91,Essonne,CC du Val d'Essonne (CCVE),6537,-122,12.284,24.912,8.208,16.057,0.0,12.456,2.03,25.57
+91318,Janville-sur-Juine,91,Essonne,CC Entre Juine et Renarde (CCEJR),1965,1,10.63,2.398,2.263,0.0,0.135,1.199,0.23,10.29
+91319,Janvry,91,Essonne,CC du Pays de Limours (CCPL),636,16,8.322,6.547,2.054,4.493,0.0,3.273,0.79,12.89
+91326,Juvisy-sur-Orge,91,Essonne,Métropole du Grand Paris,17007,1462,2.245,0.0,0.0,0.0,0.0,0.0,0.0,91.12
+91330,Lardy,91,Essonne,CC Entre Juine et Renarde (CCEJR),5505,-45,7.669,16.766,9.619,7.068,0.078,8.383,2.19,38.8
+91332,Leudeville,91,Essonne,CC du Val d'Essonne (CCVE),1476,43,7.851,3.721,2.565,1.156,0.0,1.86,0.47,11.79
+91333,Leuville-sur-Orge,91,Essonne,CA Cœur d'Essonne Agglomération,4405,229,2.526,4.979,4.629,0.318,0.014,2.49,1.97,52.06
+91338,Limours,91,Essonne,CC du Pays de Limours (CCPL),6558,-64,14.125,19.452,3.87,15.557,0.024,9.726,1.38,22.87
+91339,Linas,91,Essonne,CA Communauté Paris-Saclay,6813,106,7.588,10.903,9.244,1.405,0.254,5.452,1.44,48.56
+91340,Lisses,91,Essonne,CA Grand Paris Sud Seine Essonne Sénart,7350,-229,10.45,28.407,0.883,27.524,0.0,14.203,2.72,44.3
+91345,Longjumeau,91,Essonne,CA Communauté Paris-Saclay,20964,-693,4.899,0.856,0.332,0.315,0.14,0.428,0.17,71.79
+91347,Longpont-sur-Orge,91,Essonne,CA Cœur d'Essonne Agglomération,6277,-317,5.094,9.355,9.189,0.156,0.0,4.677,1.84,50.56
+91359,Maisse,91,Essonne,CC des Deux Vallées,2751,36,21.514,33.454,17.97,15.485,0.0,16.727,1.55,8.72
+91363,Marcoussis,91,Essonne,CA Communauté Paris-Saclay,8171,60,16.73,24.676,14.939,9.669,0.068,12.338,1.47,29.11
+91374,Marolles-en-Beauce,91,Essonne,CA Étampois Sud-Essonne,235,28,5.98,0.668,0.668,0.0,0.0,0.334,0.11,2.86
+91376,Marolles-en-Hurepoix,91,Essonne,CA Cœur d'Essonne Agglomération,5588,507,6.529,5.662,4.358,1.288,0.016,2.831,0.87,37.81
+91377,Massy,91,Essonne,CA Communauté Paris-Saclay,50632,4730,9.403,20.904,0.672,18.3,1.931,10.452,2.22,76.8
+91378,Mauchamps,91,Essonne,CC Entre Juine et Renarde (CCEJR),278,2,3.185,10.126,0.75,8.075,0.0,5.063,3.18,13.7
+91386,Mennecy,91,Essonne,CC du Val d'Essonne (CCVE),14679,1485,11.182,30.934,16.299,14.595,0.04,15.467,2.77,47.36
+91390,Le Mérévillois,91,Essonne,CA Étampois Sud-Essonne,3312,-49,33.177,6.505,5.653,0.536,0.317,3.253,0.2,7.98
+91393,Mérobert,91,Essonne,CA Étampois Sud-Essonne,619,42,10.617,1.647,1.647,0.0,0.0,0.823,0.16,4.32
+91399,Mespuits,91,Essonne,CA Étampois Sud-Essonne,214,12,9.962,0.0,0.0,0.0,0.0,0.0,0.0,2.11
+91405,Milly-la-Forêt,91,Essonne,CC des Deux Vallées,4606,-200,33.722,20.048,5.65,14.143,0.199,10.024,0.59,9.78
+91408,Moigny-sur-École,91,Essonne,CC des Deux Vallées,1253,-31,12.244,6.194,4.961,1.033,0.006,3.097,0.51,8.17
+91411,Les Molières,91,Essonne,CC du Pays de Limours (CCPL),1895,-111,7.038,2.496,1.964,0.5,0.032,1.248,0.35,12.99
+91412,Mondeville,91,Essonne,CC des Deux Vallées,728,22,6.782,3.084,2.132,0.951,0.0,1.542,0.45,7.06
+91414,Monnerville,91,Essonne,CA Étampois Sud-Essonne,378,-21,8.284,1.571,0.654,0.917,0.0,0.785,0.19,6.09
+91421,Montgeron,91,Essonne,CA Val d'Yerres Val de Seine,23775,210,11.183,11.687,4.169,6.963,0.555,5.844,1.05,48.31
+91425,Montlhéry,91,Essonne,CA Communauté Paris-Saclay,7624,240,3.316,7.457,5.741,1.61,0.106,3.728,2.25,76.44
+91432,Morangis,91,Essonne,Métropole du Grand Paris,13453,997,4.817,7.374,2.361,4.53,0.0,3.687,1.53,82.35
+91433,Morigny-Champigny,91,Essonne,CA Étampois Sud-Essonne,4340,-48,30.985,6.537,5.505,0.554,0.478,3.269,0.21,9.7
+91434,Morsang-sur-Orge,91,Essonne,CA Cœur d'Essonne Agglomération,20619,-758,4.386,0.94,0.94,0.0,0.0,0.47,0.21,88.43
+91435,Morsang-sur-Seine,91,Essonne,CA Grand Paris Sud Seine Essonne Sénart,538,3,4.426,0.424,0.424,0.0,0.0,0.212,0.1,20.54
+91441,Nainville-les-Roches,91,Essonne,CC du Val d'Essonne (CCVE),487,24,5.99,4.662,1.154,2.782,0.726,2.331,0.78,9.69
+91457,La Norville,91,Essonne,CA Cœur d'Essonne Agglomération,4313,206,4.574,5.993,3.31,2.683,0.0,2.996,1.31,42.06
+91458,Nozay,91,Essonne,CA Communauté Paris-Saclay,4577,-201,7.371,8.756,3.687,5.02,0.029,4.378,1.19,23.83
+91461,Ollainville,91,Essonne,CA Cœur d'Essonne Agglomération,4712,47,11.416,20.512,11.743,7.454,0.742,10.256,1.8,30.51
+91463,Oncy-sur-École,91,Essonne,CC des Deux Vallées,1053,51,5.407,4.65,4.294,0.013,0.153,2.325,0.86,14.43
+91468,Ormoy,91,Essonne,CC du Val d'Essonne (CCVE),2076,129,1.891,18.971,1.81,16.663,0.498,9.486,10.03,54.53
+91469,Ormoy-la-Rivière,91,Essonne,CA Étampois Sud-Essonne,916,-17,10.475,2.568,2.307,0.078,0.0,1.284,0.25,7.62
+91471,Orsay,91,Essonne,CA Communauté Paris-Saclay,15844,-309,7.427,27.746,1.846,24.69,1.209,13.873,3.74,61.52
+91473,Orveau,91,Essonne,CC du Val d'Essonne (CCVE),180,-14,4.278,0.985,0.985,0.0,0.0,0.493,0.23,6.22
+91477,Palaiseau,91,Essonne,CA Communauté Paris-Saclay,35590,4326,11.67,163.191,7.266,146.639,8.323,81.595,13.98,64.99
+91479,Paray-Vieille-Poste,91,Essonne,Métropole du Grand Paris,7503,213,6.039,8.447,0.0,8.447,0.0,4.224,1.4,96.48
+91482,Pecqueuse,91,Essonne,CC du Pays de Limours (CCPL),548,-65,7.45,0.369,0.102,0.0,0.0,0.184,0.05,6.12
+91494,Le Plessis-Pâté,91,Essonne,CA Cœur d'Essonne Agglomération,4121,94,7.596,46.808,0.69,27.16,0.0,23.404,6.16,67.04
+91495,Plessis-Saint-Benoist,91,Essonne,CA Étampois Sud-Essonne,330,19,9.172,1.421,0.736,0.685,0.0,0.711,0.15,3.18
+91507,Prunay-sur-Essonne,91,Essonne,CC des Deux Vallées,292,-25,5.121,0.129,0.129,0.0,0.0,0.064,0.03,7.2
+91508,Puiselet-le-Marais,91,Essonne,CA Étampois Sud-Essonne,258,-29,11.28,0.102,0.102,0.0,0.0,0.051,0.01,2.94
+91511,Pussay,91,Essonne,CA Étampois Sud-Essonne,2153,115,11.59,2.506,1.822,0.563,0.121,1.253,0.22,7.81
+91514,Quincy-sous-Sénart,91,Essonne,CA Val d'Yerres Val de Seine,9018,574,5.239,2.552,0.131,1.969,0.453,1.276,0.49,37.27
+91519,Richarville,91,Essonne,CC Le Dourdannais en Hurepoix (CCDH),395,-5,10.491,0.09,0.039,0.0,0.0,0.045,0.01,3.28
+91521,Ris-Orangis,91,Essonne,CA Grand Paris Sud Seine Essonne Sénart,29589,2277,8.366,9.78,1.334,8.445,0.0,4.89,1.17,67.29
+91525,Roinville,91,Essonne,CC Le Dourdannais en Hurepoix (CCDH),1366,74,13.51,6.286,5.774,0.507,0.005,3.143,0.47,7.08
+91526,Roinvilliers,91,Essonne,CA Étampois Sud-Essonne,107,17,7.174,1.553,1.553,0.0,0.0,0.776,0.22,2.55
+91533,Saclas,91,Essonne,CA Étampois Sud-Essonne,1832,42,13.657,3.653,3.277,0.376,0.0,1.827,0.27,7.6
+91534,Saclay,91,Essonne,CA Communauté Paris-Saclay,4098,310,13.755,74.679,5.738,65.912,1.858,37.34,5.43,27.08
+91538,Saint-Aubin,91,Essonne,CA Communauté Paris-Saclay,703,5,3.565,4.81,0.506,4.304,0.0,2.405,1.35,43.77
+91540,Saint-Chéron,91,Essonne,CC Le Dourdannais en Hurepoix (CCDH),5134,285,11.533,7.976,6.678,1.195,0.0,3.988,0.69,21.8
+91544,Saint-Cyr-la-Rivière,91,Essonne,CA Étampois Sud-Essonne,517,21,8.822,0.395,0.395,0.0,0.0,0.198,0.04,5.39
+91546,Saint-Cyr-sous-Dourdan,91,Essonne,CC Le Dourdannais en Hurepoix (CCDH),957,-49,10.053,6.043,2.937,2.526,0.0,3.022,0.6,9.96
+91547,Saint-Escobille,91,Essonne,CA Étampois Sud-Essonne,534,51,12.011,0.764,0.714,0.05,0.0,0.382,0.06,4.09
+91549,Sainte-Geneviève-des-Bois,91,Essonne,CA Cœur d'Essonne Agglomération,36015,147,9.387,20.685,5.055,13.959,1.671,10.342,2.2,85.04
+91552,Saint-Germain-lès-Arpajon,91,Essonne,CA Cœur d'Essonne Agglomération,10877,1253,6.32,25.211,18.616,4.889,1.684,12.606,3.99,62.3
+91553,Saint-Germain-lès-Corbeil,91,Essonne,CA Grand Paris Sud Seine Essonne Sénart,7484,11,4.057,2.403,2.359,0.0,0.0,1.201,0.59,63.09
+91556,Saint-Hilaire,91,Essonne,CA Étampois Sud-Essonne,408,17,6.8,0.176,0.176,0.0,0.0,0.088,0.03,6.63
+91560,Saint-Jean-de-Beauregard,91,Essonne,CC du Pays de Limours (CCPL),461,172,4.014,0.771,0.535,0.236,0.0,0.385,0.19,9.86
+91568,Saint-Maurice-Montcouronne,91,Essonne,CC du Pays de Limours (CCPL),1555,-41,9.121,4.368,3.34,0.0,0.146,2.184,0.48,11.65
+91570,Saint-Michel-sur-Orge,91,Essonne,CA Cœur d'Essonne Agglomération,19965,-92,5.309,3.237,0.941,2.296,0.0,1.618,0.61,76.11
+91573,Saint-Pierre-du-Perray,91,Essonne,CA Grand Paris Sud Seine Essonne Sénart,10930,1172,11.76,61.808,9.971,51.521,0.316,30.904,5.26,36.33
+91577,Saintry-sur-Seine,91,Essonne,CA Grand Paris Sud Seine Essonne Sénart,5758,415,3.321,6.751,6.692,0.059,0.0,3.375,2.03,62.66
+91578,Saint-Sulpice-de-Favières,91,Essonne,CC Entre Juine et Renarde (CCEJR),286,-40,4.418,0.449,0.449,0.0,0.0,0.224,0.1,8.46
+91579,Saint-Vrain,91,Essonne,CC du Val d'Essonne (CCVE),3059,68,11.559,8.761,6.48,2.021,0.26,4.38,0.76,15.77
+91581,Saint-Yon,91,Essonne,CC Entre Juine et Renarde (CCEJR),901,22,4.718,2.026,2.026,0.0,0.0,1.013,0.43,12.96
+91587,Saulx-les-Chartreux,91,Essonne,CA Communauté Paris-Saclay,6240,1058,7.719,26.779,16.818,9.073,0.328,13.389,3.47,26.97
+91589,Savigny-sur-Orge,91,Essonne,Métropole du Grand Paris,36734,-472,6.974,1.449,0.37,0.995,0.084,0.725,0.21,94.18
+91593,Sermaise,91,Essonne,CC Le Dourdannais en Hurepoix (CCDH),1611,-37,13.824,5.823,5.69,0.133,0.0,2.911,0.42,8.41
+91599,Soisy-sur-École,91,Essonne,CC des Deux Vallées,1276,-91,11.519,3.538,2.588,0.468,0.35,1.769,0.31,9.79
+91600,Soisy-sur-Seine,91,Essonne,CA Grand Paris Sud Seine Essonne Sénart,7235,288,8.68,4.447,2.781,1.62,0.046,2.224,0.51,26.58
+91602,Souzy-la-Briche,91,Essonne,CC Entre Juine et Renarde (CCEJR),438,35,7.388,2.884,1.15,1.42,0.314,1.442,0.39,4.49
+91613,Congerville-Thionville,91,Essonne,CA Étampois Sud-Essonne,217,-15,8.417,0.0,0.0,0.0,0.0,0.0,0.0,2.58
+91617,Tigery,91,Essonne,CA Grand Paris Sud Seine Essonne Sénart,4209,965,9.4,2.19,0.78,1.41,0.0,1.095,0.23,27.36
+91619,Torfou,91,Essonne,CC Entre Juine et Renarde (CCEJR),273,8,3.52,0.396,0.396,0.0,0.0,0.198,0.11,6.12
+91629,Valpuiseaux,91,Essonne,CA Étampois Sud-Essonne,614,-2,18.777,2.431,1.536,0.818,0.077,1.215,0.13,3.39
+91630,Le Val-Saint-Germain,91,Essonne,CC Le Dourdannais en Hurepoix (CCDH),1492,65,12.618,5.405,4.54,0.0,0.864,2.702,0.43,9.04
+91631,Varennes-Jarcy,91,Essonne,CC l'Orée de la Brie,2307,-27,5.542,4.58,3.048,0.842,0.69,2.29,0.83,26.14
+91634,Vaugrigneuse,91,Essonne,CC du Pays de Limours (CCPL),1321,29,6.131,6.289,3.864,1.249,0.862,3.144,1.03,15.98
+91635,Vauhallan,91,Essonne,CA Communauté Paris-Saclay,2072,129,3.339,9.118,1.73,0.372,0.767,4.559,2.73,23.38
+91639,Vayres-sur-Essonne,91,Essonne,CC du Val d'Essonne (CCVE),945,45,8.413,2.68,2.68,0.0,0.0,1.34,0.32,7.83
+91645,Verrières-le-Buisson,91,Essonne,CA Communauté Paris-Saclay,14941,-768,10.003,5.262,1.712,3.55,0.0,2.631,0.53,41.74
+91648,Vert-le-Grand,91,Essonne,CC du Val d'Essonne (CCVE),2270,-119,16.131,78.018,6.957,70.626,0.0,39.009,4.84,17.27
+91649,Vert-le-Petit,91,Essonne,CC du Val d'Essonne (CCVE),2800,20,6.844,7.488,5.949,1.514,0.024,3.744,1.09,21.85
+91654,Videlles,91,Essonne,CC des Deux Vallées,599,-20,8.778,7.503,1.784,5.719,0.0,3.752,0.85,7.04
+91657,Vigneux-sur-Seine,91,Essonne,CA Val d'Yerres Val de Seine,31463,337,8.976,17.589,5.398,12.188,0.003,8.795,1.96,58.3
+91659,Villabé,91,Essonne,CA Grand Paris Sud Seine Essonne Sénart,5491,164,4.685,3.931,1.864,0.073,1.994,1.965,0.84,56.66
+91661,Villebon-sur-Yvette,91,Essonne,CA Communauté Paris-Saclay,10546,202,7.511,31.833,1.229,30.11,0.493,15.916,4.24,54.73
+91662,Villeconin,91,Essonne,CC Entre Juine et Renarde (CCEJR),731,10,14.664,4.078,3.756,0.164,0.159,2.039,0.28,4.83
+91665,La Ville-du-Bois,91,Essonne,CA Communauté Paris-Saclay,7970,748,3.542,5.277,3.558,1.694,0.025,2.638,1.49,66.27
+91666,Villejust,91,Essonne,CA Communauté Paris-Saclay,2405,127,5.363,20.718,2.947,16.789,0.892,10.359,3.86,35.17
+91667,Villemoisson-sur-Orge,91,Essonne,CA Cœur d'Essonne Agglomération,7038,88,2.321,0.784,0.128,0.655,0.0,0.392,0.34,78.47
+91671,Villeneuve-sur-Auvers,91,Essonne,CC Entre Juine et Renarde (CCEJR),611,8,7.109,1.836,1.55,0.0,0.286,0.918,0.26,6.53
+91679,Villiers-le-Bâcle,91,Essonne,CA Communauté Paris-Saclay,1223,-14,6.063,12.879,8.975,2.721,0.0,6.44,2.12,12.35
+91685,Villiers-sur-Orge,91,Essonne,CA Cœur d'Essonne Agglomération,4592,372,1.78,5.617,3.502,2.115,0.0,2.808,3.16,59.58
+91687,Viry-Châtillon,91,Essonne,Métropole du Grand Paris,30706,-426,6.12,2.36,1.705,0.655,0.0,1.18,0.39,85.45
+91689,Wissous,91,Essonne,CA Communauté Paris-Saclay,7301,158,9.147,34.818,2.86,31.959,0.0,17.409,3.81,66.16
+91691,Yerres,91,Essonne,CA Val d'Yerres Val de Seine,29338,541,9.972,4.55,3.886,0.274,0.391,2.275,0.46,58.21
+91692,Les Ulis,91,Essonne,CA Communauté Paris-Saclay,24764,-150,5.479,8.823,0.331,4.335,4.157,4.412,1.61,76.6
+92002,Antony,92,Hauts-de-Seine,Métropole du Grand Paris,62858,1131,9.566,0.727,0.706,0.0,0.021,0.363,0.08,88.84
+92004,Asnières-sur-Seine,92,Hauts-de-Seine,Métropole du Grand Paris,85946,-74,4.825,0.0,0.0,0.0,0.0,0.0,0.0,93.27
+92007,Bagneux,92,Hauts-de-Seine,Métropole du Grand Paris,40812,2292,4.186,0.486,0.402,0.084,0.0,0.243,0.12,94.13
+92009,Bois-Colombes,92,Hauts-de-Seine,Métropole du Grand Paris,28468,-93,1.927,0.0,0.0,0.0,0.0,0.0,0.0,98.68
+92012,Boulogne-Billancourt,92,Hauts-de-Seine,Métropole du Grand Paris,121334,4540,6.156,0.0,0.0,0.0,0.0,0.0,0.0,86.49
+92014,Bourg-la-Reine,92,Hauts-de-Seine,Métropole du Grand Paris,20769,1057,1.859,0.0,0.0,0.0,0.0,0.0,0.0,93.15
+92019,Châtenay-Malabry,92,Hauts-de-Seine,Métropole du Grand Paris,34170,1547,6.368,5.616,0.734,4.441,0.081,2.808,0.88,61.74
+92020,Châtillon,92,Hauts-de-Seine,Métropole du Grand Paris,37010,1046,2.925,0.702,0.613,0.09,0.0,0.351,0.24,93.95
+92022,Chaville,92,Hauts-de-Seine,Métropole du Grand Paris,20702,985,3.577,0.0,0.0,0.0,0.0,0.0,0.0,51.37
+92023,Clamart,92,Hauts-de-Seine,Métropole du Grand Paris,52926,723,8.764,2.505,1.537,0.588,0.381,1.253,0.29,70.4
+92024,Clichy,92,Hauts-de-Seine,Métropole du Grand Paris,62485,3230,3.082,0.067,0.0,0.05,0.016,0.033,0.02,89.49
+92025,Colombes,92,Hauts-de-Seine,Métropole du Grand Paris,86052,1475,7.785,0.0,0.0,0.0,0.0,0.0,0.0,93.7
+92026,Courbevoie,92,Hauts-de-Seine,Métropole du Grand Paris,82198,-3325,4.163,0.0,0.0,0.0,0.0,0.0,0.0,92.85
+92032,Fontenay-aux-Roses,92,Hauts-de-Seine,Métropole du Grand Paris,25342,2964,2.532,0.0,0.0,0.0,0.0,0.0,0.0,89.24
+92033,Garches,92,Hauts-de-Seine,Métropole du Grand Paris,17762,-7,2.722,0.0,0.0,0.0,0.0,0.0,0.0,83.5
+92035,La Garenne-Colombes,92,Hauts-de-Seine,Métropole du Grand Paris,29430,932,1.783,0.0,0.0,0.0,0.0,0.0,0.0,99.3
+92036,Gennevilliers,92,Hauts-de-Seine,Métropole du Grand Paris,47702,4483,11.636,22.955,0.754,22.201,0.0,11.478,1.97,84.54
+92040,Issy-les-Moulineaux,92,Hauts-de-Seine,Métropole du Grand Paris,68260,2598,4.247,0.0,0.0,0.0,0.0,0.0,0.0,87.71
+92044,Levallois-Perret,92,Hauts-de-Seine,Métropole du Grand Paris,65817,553,2.417,0.0,0.0,0.0,0.0,0.0,0.0,91.78
+92046,Malakoff,92,Hauts-de-Seine,Métropole du Grand Paris,30711,407,2.073,0.125,0.125,0.0,0.0,0.062,0.06,97.28
+92047,Marnes-la-Coquette,92,Hauts-de-Seine,Métropole du Grand Paris,1792,119,3.476,0.135,0.0,0.135,0.0,0.068,0.04,41.69
+92048,Meudon,92,Hauts-de-Seine,Métropole du Grand Paris,45748,705,9.948,0.028,0.028,0.0,0.0,0.014,0.0,48.78
+92049,Montrouge,92,Hauts-de-Seine,Métropole du Grand Paris,48734,-922,2.072,0.0,0.0,0.0,0.0,0.0,0.0,98.83
+92050,Nanterre,92,Hauts-de-Seine,Métropole du Grand Paris,96807,4580,12.234,1.358,0.585,0.64,0.133,0.679,0.11,92.36
+92051,Neuilly-sur-Seine,92,Hauts-de-Seine,Métropole du Grand Paris,59940,-2406,3.72,0.0,0.0,0.0,0.0,0.0,0.0,85.5
+92060,Le Plessis-Robinson,92,Hauts-de-Seine,Métropole du Grand Paris,29665,1165,3.409,0.01,0.0,0.01,0.0,0.005,0.0,80.66
+92062,Puteaux,92,Hauts-de-Seine,Métropole du Grand Paris,44837,946,3.192,0.0,0.0,0.0,0.0,0.0,0.0,86.94
+92063,Rueil-Malmaison,92,Hauts-de-Seine,Métropole du Grand Paris,77986,-1776,14.538,3.207,2.893,0.282,0.032,1.604,0.22,73.22
+92064,Saint-Cloud,92,Hauts-de-Seine,Métropole du Grand Paris,30038,929,7.514,0.0,0.0,0.0,0.0,0.0,0.0,56.11
+92071,Sceaux,92,Hauts-de-Seine,Métropole du Grand Paris,19606,-112,3.599,0.0,0.0,0.0,0.0,0.0,0.0,71.35
+92072,Sèvres,92,Hauts-de-Seine,Métropole du Grand Paris,23251,-153,3.93,0.493,0.093,0.4,0.0,0.246,0.13,62.78
+92073,Suresnes,92,Hauts-de-Seine,Métropole du Grand Paris,48763,697,3.799,0.0,0.0,0.0,0.0,0.0,0.0,88.51
+92075,Vanves,92,Hauts-de-Seine,Métropole du Grand Paris,27466,-704,1.556,0.0,0.0,0.0,0.0,0.0,0.0,94.45
+92076,Vaucresson,92,Hauts-de-Seine,Métropole du Grand Paris,8660,-156,3.096,4.098,0.0,4.098,0.0,2.049,1.32,76.36
+92077,Ville-d'Avray,92,Hauts-de-Seine,Métropole du Grand Paris,11050,-216,3.693,0.0,0.0,0.0,0.0,0.0,0.0,30.35
+92078,Villeneuve-la-Garenne,92,Hauts-de-Seine,Métropole du Grand Paris,24023,-1443,3.203,0.0,0.0,0.0,0.0,0.0,0.0,85.5
+93001,Aubervilliers,93,Seine-Saint-Denis,Métropole du Grand Paris,87572,10120,5.771,0.0,0.0,0.0,0.0,0.0,0.0,93.18
+93005,Aulnay-sous-Bois,93,Seine-Saint-Denis,Métropole du Grand Paris,86278,3644,16.168,0.482,0.482,0.0,0.0,0.241,0.03,88.9
+93006,Bagnolet,93,Seine-Saint-Denis,Métropole du Grand Paris,35442,-542,2.568,0.0,0.0,0.0,0.0,0.0,0.0,94.43
+93007,Le Blanc-Mesnil,93,Seine-Saint-Denis,Métropole du Grand Paris,57150,4353,8.085,2.613,1.962,0.651,0.0,1.307,0.32,95.92
+93008,Bobigny,93,Seine-Saint-Denis,Métropole du Grand Paris,54272,4470,6.783,1.867,0.473,1.223,0.171,0.934,0.28,94.7
+93010,Bondy,93,Seine-Saint-Denis,Métropole du Grand Paris,54055,1190,5.467,4.756,1.759,2.101,0.896,2.378,0.87,94.52
+93013,Le Bourget,93,Seine-Saint-Denis,Métropole du Grand Paris,16139,431,2.081,1.017,0.0,1.017,0.0,0.508,0.49,96.6
+93014,Clichy-sous-Bois,93,Seine-Saint-Denis,Métropole du Grand Paris,28992,-1733,3.963,0.213,0.0,0.213,0.0,0.106,0.05,67.83
+93015,Coubron,93,Seine-Saint-Denis,Métropole du Grand Paris,4866,153,4.176,3.699,3.532,0.166,0.0,1.849,0.89,29.76
+93027,La Courneuve,93,Seine-Saint-Denis,Métropole du Grand Paris,43946,3268,7.522,7.267,0.0,7.267,0.0,3.634,0.97,79.95
+93029,Drancy,93,Seine-Saint-Denis,Métropole du Grand Paris,72109,3868,7.767,0.408,0.0,0.408,0.0,0.204,0.05,98.07
+93030,Dugny,93,Seine-Saint-Denis,Métropole du Grand Paris,10757,541,3.876,1.003,0.0,0.0,1.003,0.501,0.26,88.64
+93031,Épinay-sur-Seine,93,Seine-Saint-Denis,Métropole du Grand Paris,54771,-86,4.58,1.338,0.971,0.367,0.0,0.669,0.29,87.83
+93032,Gagny,93,Seine-Saint-Denis,Métropole du Grand Paris,39618,342,6.97,0.0,0.0,0.0,0.0,0.0,0.0,83.21
+93033,Gournay-sur-Marne,93,Seine-Saint-Denis,Métropole du Grand Paris,6878,215,1.682,0.0,0.0,0.0,0.0,0.0,0.0,86.01
+93039,L'Île-Saint-Denis,93,Seine-Saint-Denis,Métropole du Grand Paris,8012,1030,1.744,0.0,0.0,0.0,0.0,0.0,0.0,48.85
+93045,Les Lilas,93,Seine-Saint-Denis,Métropole du Grand Paris,23402,583,1.257,0.0,0.0,0.0,0.0,0.0,0.0,93.54
+93046,Livry-Gargan,93,Seine-Saint-Denis,Métropole du Grand Paris,45012,1913,7.373,1.879,0.11,1.75,0.018,0.939,0.25,83.58
+93047,Montfermeil,93,Seine-Saint-Denis,Métropole du Grand Paris,27201,1256,5.444,2.921,2.824,0.03,0.067,1.46,0.54,87.51
+93048,Montreuil,93,Seine-Saint-Denis,Métropole du Grand Paris,109914,5775,8.913,1.447,0.702,0.72,0.025,0.723,0.16,92.66
+93049,Neuilly-Plaisance,93,Seine-Saint-Denis,Métropole du Grand Paris,20915,75,3.415,0.54,0.54,0.0,0.0,0.27,0.16,83.2
+93050,Neuilly-sur-Marne,93,Seine-Saint-Denis,Métropole du Grand Paris,35680,924,6.958,0.892,0.13,0.762,0.0,0.446,0.13,70.71
+93051,Noisy-le-Grand,93,Seine-Saint-Denis,Métropole du Grand Paris,68126,5292,13.138,15.332,6.613,8.452,0.267,7.666,1.17,67.84
+93053,Noisy-le-Sec,93,Seine-Saint-Denis,Métropole du Grand Paris,44223,3098,5.047,1.737,0.632,1.094,0.011,0.869,0.34,94.45
+93055,Pantin,93,Seine-Saint-Denis,Métropole du Grand Paris,59060,5589,5.008,0.037,0.035,0.001,0.0,0.018,0.01,94.55
+93057,Les Pavillons-sous-Bois,93,Seine-Saint-Denis,Métropole du Grand Paris,23960,1280,2.924,0.0,0.0,0.0,0.0,0.0,0.0,97.09
+93061,Le Pré-Saint-Gervais,93,Seine-Saint-Denis,Métropole du Grand Paris,17485,-423,0.703,0.0,0.0,0.0,0.0,0.0,0.0,98.08
+93062,Le Raincy,93,Seine-Saint-Denis,Métropole du Grand Paris,14708,447,2.229,0.0,0.0,0.0,0.0,0.0,0.0,90.82
+93063,Romainville,93,Seine-Saint-Denis,Métropole du Grand Paris,28536,2879,3.444,0.352,0.314,0.038,0.0,0.176,0.1,84.91
+93064,Rosny-sous-Bois,93,Seine-Saint-Denis,Métropole du Grand Paris,46043,2241,5.916,2.753,2.329,0.362,0.062,1.377,0.47,89.03
+93066,Saint-Denis,93,Seine-Saint-Denis,Métropole du Grand Paris,112091,2748,15.785,0.247,0.0,0.139,0.108,0.123,0.02,89.52
+93070,Saint-Ouen-sur-Seine,93,Seine-Saint-Denis,Métropole du Grand Paris,50670,3136,4.306,0.0,0.0,0.0,0.0,0.0,0.0,92.88
+93071,Sevran,93,Seine-Saint-Denis,Métropole du Grand Paris,51225,1760,7.262,5.525,0.03,4.728,0.767,2.763,0.76,79.23
+93072,Stains,93,Seine-Saint-Denis,Métropole du Grand Paris,38666,2301,5.413,3.319,0.572,2.747,0.0,1.66,0.61,87.51
+93073,Tremblay-en-France,93,Seine-Saint-Denis,Métropole du Grand Paris,36230,1616,22.68,136.431,2.051,124.287,0.0,68.215,6.02,69.8
+93074,Vaujours,93,Seine-Saint-Denis,Métropole du Grand Paris,7003,175,3.716,7.511,1.423,6.087,0.0,3.755,2.02,53.01
+93077,Villemomble,93,Seine-Saint-Denis,Métropole du Grand Paris,30005,840,4.041,0.573,0.0,0.316,0.257,0.286,0.14,96.2
+93078,Villepinte,93,Seine-Saint-Denis,Métropole du Grand Paris,37280,1951,10.392,16.609,1.761,13.659,1.19,8.305,1.6,77.09
+93079,Villetaneuse,93,Seine-Saint-Denis,Métropole du Grand Paris,13557,1106,2.306,0.03,0.0,0.03,0.0,0.015,0.01,83.67
+94001,Ablon-sur-Seine,94,Val-de-Marne,Métropole du Grand Paris,5818,430,1.142,0.0,0.0,0.0,0.0,0.0,0.0,77.3
+94002,Alfortville,94,Val-de-Marne,Métropole du Grand Paris,44287,-531,3.674,0.0,0.0,0.0,0.0,0.0,0.0,88.31
+94003,Arcueil,94,Val-de-Marne,Métropole du Grand Paris,21721,1975,2.336,0.0,0.0,0.0,0.0,0.0,0.0,94.18
+94004,Boissy-Saint-Léger,94,Val-de-Marne,Métropole du Grand Paris,16487,88,8.92,0.944,0.709,0.117,0.118,0.472,0.11,44.38
+94011,Bonneuil-sur-Marne,94,Val-de-Marne,Métropole du Grand Paris,18045,1403,5.493,11.089,0.015,11.061,0.012,5.544,2.02,84.59
+94015,Bry-sur-Marne,94,Val-de-Marne,Métropole du Grand Paris,16919,496,3.338,1.844,0.848,0.974,0.023,0.922,0.55,81.53
+94016,Cachan,94,Val-de-Marne,Métropole du Grand Paris,30884,1422,2.789,0.0,0.0,0.0,0.0,0.0,0.0,91.92
+94017,Champigny-sur-Marne,94,Val-de-Marne,Métropole du Grand Paris,77039,1078,11.31,5.08,3.888,1.158,0.035,2.54,0.45,89.79
+94018,Charenton-le-Pont,94,Val-de-Marne,Métropole du Grand Paris,30053,-355,1.851,0.0,0.0,0.0,0.0,0.0,0.0,89.59
+94019,Chennevières-sur-Marne,94,Val-de-Marne,Métropole du Grand Paris,18142,8,5.22,2.784,0.956,0.28,1.548,1.392,0.53,71.25
+94021,Chevilly-Larue,94,Val-de-Marne,Métropole du Grand Paris,19863,969,4.226,2.852,2.182,0.67,0.0,1.426,0.67,93.35
+94022,Choisy-le-Roi,94,Val-de-Marne,Métropole du Grand Paris,46154,3385,5.424,0.641,0.234,0.385,0.022,0.32,0.12,83.16
+94028,Créteil,94,Val-de-Marne,Métropole du Grand Paris,92265,2276,11.426,0.895,0.325,0.57,0.0,0.448,0.08,87.65
+94033,Fontenay-sous-Bois,94,Val-de-Marne,Métropole du Grand Paris,52256,-868,5.564,2.422,1.071,1.344,0.007,1.211,0.44,91.17
+94034,Fresnes,94,Val-de-Marne,Métropole du Grand Paris,28230,1585,3.553,0.0,0.0,0.0,0.0,0.0,0.0,81.76
+94037,Gentilly,94,Val-de-Marne,Métropole du Grand Paris,18577,2150,1.181,0.0,0.0,0.0,0.0,0.0,0.0,95.45
+94038,L'Haÿ-les-Roses,94,Val-de-Marne,Métropole du Grand Paris,31417,216,3.898,0.576,0.331,0.12,0.124,0.288,0.15,90.14
+94041,Ivry-sur-Seine,94,Val-de-Marne,Métropole du Grand Paris,63309,4376,6.118,0.0,0.0,0.0,0.0,0.0,0.0,91.22
+94042,Joinville-le-Pont,94,Val-de-Marne,Métropole du Grand Paris,19516,1392,2.287,0.0,0.0,0.0,0.0,0.0,0.0,83.08
+94043,Le Kremlin-Bicêtre,94,Val-de-Marne,Métropole du Grand Paris,24850,-1013,1.542,0.0,0.0,0.0,0.0,0.0,0.0,97.16
+94044,Limeil-Brévannes,94,Val-de-Marne,Métropole du Grand Paris,27684,4868,6.95,3.956,0.806,3.054,0.096,1.978,0.57,61.94
+94046,Maisons-Alfort,94,Val-de-Marne,Métropole du Grand Paris,55899,1429,5.351,0.139,0.0,0.139,0.0,0.07,0.03,89.75
+94047,Mandres-les-Roses,94,Val-de-Marne,Métropole du Grand Paris,4766,335,3.366,5.208,2.524,2.458,0.225,2.604,1.55,50.95
+94048,Marolles-en-Brie,94,Val-de-Marne,Métropole du Grand Paris,4839,33,4.598,1.596,1.596,0.0,0.0,0.798,0.35,49.89
+94052,Nogent-sur-Marne,94,Val-de-Marne,Métropole du Grand Paris,32922,1555,2.8,0.0,0.0,0.0,0.0,0.0,0.0,84.26
+94053,Noiseau,94,Val-de-Marne,Métropole du Grand Paris,4622,-77,4.59,9.684,1.438,0.114,7.883,4.842,2.11,26.33
+94054,Orly,94,Val-de-Marne,Métropole du Grand Paris,23853,1476,6.694,2.444,1.71,0.676,0.058,1.222,0.37,88.58
+94055,Ormesson-sur-Marne,94,Val-de-Marne,Métropole du Grand Paris,10403,387,3.435,1.294,0.532,0.761,0.0,0.647,0.38,77.02
+94056,Périgny,94,Val-de-Marne,Métropole du Grand Paris,2672,185,2.762,2.717,1.343,1.374,0.0,1.358,0.98,34.83
+94058,Le Perreux-sur-Marne,94,Val-de-Marne,Métropole du Grand Paris,33793,313,3.963,0.013,0.013,0.0,0.0,0.007,0.0,90.69
+94059,Le Plessis-Trévise,94,Val-de-Marne,Métropole du Grand Paris,20025,868,4.322,0.338,0.304,0.0,0.034,0.169,0.08,66.76
+94060,La Queue-en-Brie,94,Val-de-Marne,Métropole du Grand Paris,11909,-99,9.391,17.972,1.999,15.951,0.0,8.986,1.91,29.02
+94065,Rungis,94,Val-de-Marne,Métropole du Grand Paris,5705,84,4.199,4.135,3.245,0.255,0.635,2.068,0.98,80.76
+94067,Saint-Mandé,94,Val-de-Marne,Métropole du Grand Paris,22248,-150,0.906,0.0,0.0,0.0,0.0,0.0,0.0,99.14
+94068,Saint-Maur-des-Fossés,94,Val-de-Marne,Métropole du Grand Paris,75298,1165,11.262,0.0,0.0,0.0,0.0,0.0,0.0,92.89
+94069,Saint-Maurice,94,Val-de-Marne,Métropole du Grand Paris,14001,-926,1.449,0.0,0.0,0.0,0.0,0.0,0.0,73.34
+94070,Santeny,94,Val-de-Marne,Métropole du Grand Paris,4045,405,10.031,19.124,10.84,8.214,0.0,9.562,1.91,24.06
+94071,Sucy-en-Brie,94,Val-de-Marne,Métropole du Grand Paris,26974,1125,10.394,12.763,3.698,8.875,0.189,6.381,1.23,58.04
+94073,Thiais,94,Val-de-Marne,Métropole du Grand Paris,29806,526,6.428,2.403,0.903,1.478,0.022,1.202,0.37,87.67
+94074,Valenton,94,Val-de-Marne,Métropole du Grand Paris,14837,2018,5.316,9.124,1.021,5.362,0.002,4.562,1.72,77.08
+94075,Villecresnes,94,Val-de-Marne,Métropole du Grand Paris,11119,1445,5.623,10.532,8.431,2.083,0.018,5.266,1.87,58.73
+94076,Villejuif,94,Val-de-Marne,Métropole du Grand Paris,54964,-2220,5.282,0.924,0.0,0.0,0.924,0.462,0.17,91.63
+94077,Villeneuve-le-Roi,94,Val-de-Marne,Métropole du Grand Paris,21214,733,8.442,4.14,0.357,3.783,0.0,2.07,0.49,88.9
+94078,Villeneuve-Saint-Georges,94,Val-de-Marne,Métropole du Grand Paris,34607,2032,8.077,0.329,0.117,0.212,0.0,0.164,0.04,79.17
+94079,Villiers-sur-Marne,94,Val-de-Marne,Métropole du Grand Paris,28592,402,4.319,14.094,2.438,11.609,0.047,7.047,3.26,93.33
+94080,Vincennes,94,Val-de-Marne,Métropole du Grand Paris,49635,-60,1.905,0.0,0.0,0.0,0.0,0.0,0.0,99.54
+94081,Vitry-sur-Seine,94,Val-de-Marne,Métropole du Grand Paris,94649,4574,11.666,10.647,4.235,6.237,0.176,5.324,0.91,86.89
+95002,Ableiges,95,Val-d'Oise,CC Vexin Centre,1142,140,7.987,4.63,4.63,0.0,0.0,2.315,0.58,16.38
+95008,Aincourt,95,Val-d'Oise,CC du Vexin-Val de Seine,901,-38,10.101,0.324,0.0,0.324,0.0,0.162,0.03,6.04
+95011,Ambleville,95,Val-d'Oise,CC du Vexin-Val de Seine,379,-35,8.059,2.056,2.05,0.006,0.0,1.028,0.26,5.33
+95012,Amenucourt,95,Val-d'Oise,CC du Vexin-Val de Seine,208,0,8.79,0.023,0.023,0.0,0.0,0.012,0.0,3.18
+95014,Andilly,95,Val-d'Oise,CA Plaine Vallée,2581,24,2.736,2.757,2.724,0.033,0.0,1.378,1.01,34.14
+95018,Argenteuil,95,Val-d'Oise,Métropole du Grand Paris,110213,3396,17.404,11.502,10.913,0.354,0.235,5.751,0.66,81.43
+95019,Arnouville,95,Val-d'Oise,CA Roissy Pays de France,14329,207,2.846,0.706,0.0,0.706,0.0,0.353,0.25,89.52
+95023,Arronville,95,Val-d'Oise,CC Sausseron Impressionnistes,647,-16,15.907,5.679,5.244,0.324,0.007,2.84,0.36,4.11
+95024,Arthies,95,Val-d'Oise,CC du Vexin-Val de Seine,274,-17,7.508,6.824,3.794,1.063,0.7,3.412,0.91,3.77
+95026,Asnières-sur-Oise,95,Val-d'Oise,CC Carnelle Pays-De-France,2795,218,14.198,3.252,1.318,1.934,0.0,1.626,0.23,11.95
+95028,Attainville,95,Val-d'Oise,CA Plaine Vallée,1693,-90,7.247,12.412,2.026,8.756,1.563,6.206,1.71,12.88
+95039,Auvers-sur-Oise,95,Val-d'Oise,CC Sausseron Impressionnistes,6860,-34,12.797,25.705,5.311,2.079,0.003,12.852,2.01,20.1
+95040,Avernes,95,Val-d'Oise,CC Vexin Centre,855,-39,17.204,0.232,0.124,0.0,0.0,0.116,0.01,7.13
+95042,Baillet-en-France,95,Val-d'Oise,CC Carnelle Pays-De-France,1928,-98,8.035,5.576,1.429,3.897,0.0,2.788,0.69,20.73
+95046,Banthelu,95,Val-d'Oise,CC du Vexin-Val de Seine,151,13,8.233,0.0,0.0,0.0,0.0,0.0,0.0,3.26
+95051,Beauchamp,95,Val-d'Oise,CA Val Parisis,8675,-117,3.034,0.812,0.147,0.318,0.348,0.406,0.27,82.96
+95052,Beaumont-sur-Oise,95,Val-d'Oise,CC du Haut Val d'Oise,9555,-52,5.602,0.773,0.76,0.0,0.013,0.387,0.14,37.49
+95054,Le Bellay-en-Vexin,95,Val-d'Oise,CC Vexin Centre,223,-24,5.152,0.304,0.304,0.0,0.0,0.152,0.06,3.94
+95055,Bellefontaine,95,Val-d'Oise,CC Carnelle Pays-De-France,481,31,7.57,3.708,0.24,3.469,0.0,1.854,0.49,9.92
+95056,Belloy-en-France,95,Val-d'Oise,CC Carnelle Pays-De-France,2211,96,9.481,8.335,2.949,4.905,0.0,4.168,0.88,12.79
+95058,Bernes-sur-Oise,95,Val-d'Oise,CC du Haut Val d'Oise,2718,118,5.518,7.044,2.802,3.805,0.287,3.522,1.28,26.56
+95059,Berville,95,Val-d'Oise,CC Vexin Centre,351,8,8.526,0.464,0.464,0.0,0.0,0.232,0.05,4.04
+95060,Bessancourt,95,Val-d'Oise,CA Val Parisis,7528,937,6.385,18.67,6.563,7.971,0.77,9.335,2.92,33.8
+95061,Béthemont-la-Forêt,95,Val-d'Oise,CC de la Vallée de l'Oise et des Trois Forêts,413,-21,3.797,1.091,0.908,0.0,0.0,0.546,0.29,7.31
+95063,Bezons,95,Val-d'Oise,CA Saint-Germain Boucles de Seine,30484,2629,4.189,0.0,0.0,0.0,0.0,0.0,0.0,87.36
+95074,Boisemont,95,Val-d'Oise,CA de Cergy-Pontoise,782,9,2.01,8.894,7.821,0.074,0.005,4.447,4.42,22.28
+95078,Boissy-l'Aillerie,95,Val-d'Oise,CC Vexin Centre,1838,16,5.71,3.03,1.644,1.333,0.041,1.515,0.53,35.62
+95088,Bonneuil-en-France,95,Val-d'Oise,CA Roissy Pays de France,1101,276,4.759,1.255,0.0,1.255,0.0,0.627,0.26,76.56
+95091,Bouffémont,95,Val-d'Oise,CA Plaine Vallée,6453,354,4.562,8.849,6.232,2.494,0.111,4.424,1.94,31.43
+95094,Bouqueval,95,Val-d'Oise,CA Roissy Pays de France,304,-21,2.823,0.969,0.621,0.0,0.348,0.485,0.34,15.55
+95101,Bray-et-Lû,95,Val-d'Oise,CC du Vexin-Val de Seine,961,2,3.74,2.0,0.0,0.86,1.14,1.0,0.53,12.36
+95102,Bréançon,95,Val-d'Oise,CC Vexin Centre,389,24,10.694,1.188,1.178,0.0,0.0,0.594,0.11,3.66
+95110,Brignancourt,95,Val-d'Oise,CC Vexin Centre,210,12,3.072,0.733,0.733,0.0,0.0,0.366,0.24,6.61
+95116,Bruyères-sur-Oise,95,Val-d'Oise,CC du Haut Val d'Oise,4326,248,8.918,15.302,10.837,4.465,0.0,7.651,1.72,32.78
+95119,Buhy,95,Val-d'Oise,CC du Vexin-Val de Seine,323,6,6.951,0.318,0.318,0.0,0.0,0.159,0.05,4.43
+95120,Butry-sur-Oise,95,Val-d'Oise,CC Sausseron Impressionnistes,2274,33,2.786,1.58,1.436,0.144,0.0,0.79,0.57,29.13
+95127,Cergy,95,Val-d'Oise,CA de Cergy-Pontoise,66322,4614,14.567,18.009,7.676,10.333,0.0,9.004,1.24,61.62
+95134,Champagne-sur-Oise,95,Val-d'Oise,CC du Haut Val d'Oise,5024,307,9.492,18.829,0.343,13.974,0.0,9.414,1.98,23.2
+95139,La Chapelle-en-Vexin,95,Val-d'Oise,CC du Vexin-Val de Seine,324,-7,3.674,0.485,0.485,0.0,0.0,0.243,0.13,6.34
+95141,Charmont,95,Val-d'Oise,CC du Vexin-Val de Seine,36,9,3.596,0.0,0.0,0.0,0.0,0.0,0.0,3.76
+95142,Chars,95,Val-d'Oise,CC Vexin Centre,2078,70,16.896,6.91,6.91,0.0,0.0,3.455,0.41,6.06
+95144,Châtenay-en-France,95,Val-d'Oise,CC Carnelle Pays-De-France,76,1,3.075,0.18,0.0,0.0,0.0,0.09,0.06,4.48
+95149,Chaumontel,95,Val-d'Oise,CC Carnelle Pays-De-France,3251,-69,4.255,2.51,0.232,0.125,1.918,1.255,0.59,31.24
+95150,Chaussy,95,Val-d'Oise,CC du Vexin-Val de Seine,586,-30,14.805,0.0,0.0,0.0,0.0,0.0,0.0,8.73
+95151,Chauvry,95,Val-d'Oise,CC de la Vallée de l'Oise et des Trois Forêts,298,-9,5.02,3.709,0.519,0.0,0.0,1.854,0.74,4.79
+95154,Chennevières-lès-Louvres,95,Val-d'Oise,CA Roissy Pays de France,305,-16,4.591,0.359,0.008,0.351,0.0,0.18,0.08,14.11
+95157,Chérence,95,Val-d'Oise,CC du Vexin-Val de Seine,127,-35,8.624,0.105,0.0,0.0,0.0,0.052,0.01,5.73
+95166,Cléry-en-Vexin,95,Val-d'Oise,CC Vexin Centre,462,46,5.156,2.531,2.531,0.0,0.0,1.265,0.49,8.29
+95169,Commeny,95,Val-d'Oise,CC Vexin Centre,493,80,5.519,1.839,1.725,0.114,0.0,0.919,0.33,6.85
+95170,Condécourt,95,Val-d'Oise,CC Vexin Centre,551,-25,6.979,0.43,0.36,0.0,0.071,0.215,0.06,5.97
+95176,Cormeilles-en-Parisis,95,Val-d'Oise,CA Val Parisis,24681,1262,8.436,59.612,11.968,45.848,0.0,29.806,7.07,69.12
+95177,Cormeilles-en-Vexin,95,Val-d'Oise,CC Vexin Centre,1367,136,9.565,12.509,1.67,10.273,0.161,6.255,1.31,12.2
+95181,Courcelles-sur-Viosne,95,Val-d'Oise,CC Vexin Centre,278,-21,3.626,0.29,0.29,0.0,0.0,0.145,0.08,4.89
+95183,Courdimanche,95,Val-d'Oise,CA de Cergy-Pontoise,6650,40,5.645,11.597,9.918,1.278,0.0,5.799,2.05,30.95
+95197,Deuil-la-Barre,95,Val-d'Oise,CA Plaine Vallée,22165,134,3.756,4.618,1.532,3.085,0.0,2.309,1.23,83.8
+95199,Domont,95,Val-d'Oise,CA Plaine Vallée,15418,79,8.524,9.408,8.297,0.953,0.158,4.704,1.1,43.4
+95203,Eaubonne,95,Val-d'Oise,CA Val Parisis,25139,533,4.415,1.01,0.827,0.0,0.183,0.505,0.23,91.61
+95205,Écouen,95,Val-d'Oise,CA Roissy Pays de France,7145,-118,7.594,1.35,0.523,0.0,0.04,0.675,0.18,20.95
+95210,Enghien-les-Bains,95,Val-d'Oise,CA Plaine Vallée,11285,-47,1.75,0.048,0.048,0.0,0.0,0.024,0.03,74.61
+95211,Ennery,95,Val-d'Oise,CC Sausseron Impressionnistes,2426,49,7.475,6.932,0.384,2.357,0.0,3.466,0.93,19.4
+95212,Épiais-lès-Louvres,95,Val-d'Oise,CA Roissy Pays de France,107,-6,3.465,7.67,0.224,0.17,0.075,3.835,2.21,42.83
+95213,Épiais-Rhus,95,Val-d'Oise,CC Sausseron Impressionnistes,615,-29,10.47,1.634,1.497,0.0,0.0,0.817,0.16,5.41
+95214,Épinay-Champlâtreux,95,Val-d'Oise,CC Carnelle Pays-De-France,69,1,3.603,0.002,0.002,0.0,0.0,0.001,0.0,4.67
+95218,Éragny,95,Val-d'Oise,CA de Cergy-Pontoise,18162,1458,4.724,12.518,5.349,6.846,0.322,6.259,2.65,72.82
+95219,Ermont,95,Val-d'Oise,CA Val Parisis,29079,1058,4.158,0.103,0.103,0.0,0.0,0.052,0.02,95.3
+95229,Ézanville,95,Val-d'Oise,CA Plaine Vallée,9719,281,5.182,0.643,0.0,0.55,0.051,0.321,0.12,35.33
+95241,Fontenay-en-Parisis,95,Val-d'Oise,CA Roissy Pays de France,1988,67,11.042,1.716,0.261,1.244,0.0,0.858,0.16,10.38
+95250,Fosses,95,Val-d'Oise,CA Roissy Pays de France,9737,146,3.63,0.059,0.031,0.028,0.0,0.03,0.02,48.96
+95252,Franconville,95,Val-d'Oise,CA Val Parisis,37010,3635,6.231,1.978,1.384,0.594,0.0,0.989,0.32,70.06
+95253,Frémainville,95,Val-d'Oise,CC Vexin Centre,510,30,5.62,1.367,0.366,0.0,1.001,0.683,0.24,6.05
+95254,Frémécourt,95,Val-d'Oise,CC Vexin Centre,565,11,4.325,0.861,0.861,0.0,0.0,0.43,0.2,7.75
+95256,Frépillon,95,Val-d'Oise,CA Val Parisis,3339,323,3.38,35.2,23.48,5.991,0.0,17.6,10.41,34.52
+95257,La Frette-sur-Seine,95,Val-d'Oise,CA Val Parisis,4697,80,2.04,0.539,0.539,0.0,0.0,0.27,0.26,57.93
+95258,Frouville,95,Val-d'Oise,CC Sausseron Impressionnistes,354,-15,7.475,1.289,0.834,0.0,0.0,0.644,0.17,5.23
+95268,Garges-lès-Gonesse,95,Val-d'Oise,CA Roissy Pays de France,42956,1174,5.469,4.978,2.668,0.939,1.372,2.489,0.91,75.24
+95270,Genainville,95,Val-d'Oise,CC du Vexin-Val de Seine,542,-4,10.603,1.632,0.0,1.246,0.217,0.816,0.15,5.17
+95271,Génicourt,95,Val-d'Oise,CC Sausseron Impressionnistes,523,25,6.441,0.33,0.0,0.33,0.0,0.165,0.05,11.94
+95277,Gonesse,95,Val-d'Oise,CA Roissy Pays de France,26019,-56,20.316,37.092,0.665,31.061,4.078,18.546,1.83,41.45
+95280,Goussainville,95,Val-d'Oise,CA Roissy Pays de France,30642,-570,11.43,2.55,0.509,2.041,0.0,1.275,0.22,55.44
+95287,Grisy-les-Plâtres,95,Val-d'Oise,CC Vexin Centre,696,96,7.168,1.153,0.565,0.274,0.0,0.577,0.16,7.75
+95288,Groslay,95,Val-d'Oise,CA Plaine Vallée,8545,-161,3.085,7.76,4.056,3.704,0.0,3.88,2.52,72.19
+95295,Guiry-en-Vexin,95,Val-d'Oise,CC Vexin Centre,145,-26,6.196,0.455,0.455,0.0,0.0,0.227,0.07,4.45
+95298,Haravilliers,95,Val-d'Oise,CC Vexin Centre,555,3,11.039,2.5,0.602,0.8,0.625,1.25,0.23,5.08
+95301,Haute-Isle,95,Val-d'Oise,CC du Vexin-Val de Seine,282,-19,2.521,0.227,0.227,0.0,0.0,0.114,0.09,9.22
+95303,Le Heaulme,95,Val-d'Oise,CC Vexin Centre,208,8,1.968,0.006,0.006,0.0,0.0,0.003,0.0,8.87
+95304,Hédouville,95,Val-d'Oise,CC Sausseron Impressionnistes,282,29,5.342,0.977,0.977,0.0,0.0,0.489,0.18,4.72
+95306,Herblay-sur-Seine,95,Val-d'Oise,CA Val Parisis,30095,2717,12.598,35.389,21.217,7.256,6.653,17.694,2.81,57.74
+95308,Hérouville-en-Vexin,95,Val-d'Oise,CC Sausseron Impressionnistes,590,-20,8.492,10.185,1.08,0.0,0.0,5.093,1.2,5.18
+95309,Hodent,95,Val-d'Oise,CC du Vexin-Val de Seine,210,-25,4.433,0.629,0.348,0.0,0.0,0.314,0.14,5.84
+95313,L'Isle-Adam,95,Val-d'Oise,CC de la Vallée de l'Oise et des Trois Forêts,11986,10,15.687,19.112,13.334,5.778,0.0,9.556,1.22,25.58
+95316,Jagny-sous-Bois,95,Val-d'Oise,CC Carnelle Pays-De-France,267,18,4.24,1.266,0.531,0.003,0.0,0.633,0.3,5.46
+95323,Jouy-le-Moutier,95,Val-d'Oise,CA de Cergy-Pontoise,16214,-86,7.313,26.028,13.501,10.664,1.806,13.014,3.56,43.31
+95328,Labbeville,95,Val-d'Oise,CC Sausseron Impressionnistes,634,41,8.054,1.982,1.582,0.4,0.0,0.991,0.25,6.84
+95331,Lassy,95,Val-d'Oise,CC Carnelle Pays-De-France,183,5,1.963,0.164,0.164,0.0,0.0,0.082,0.08,7.97
+95341,Livilliers,95,Val-d'Oise,CC Sausseron Impressionnistes,385,-1,6.567,4.919,1.165,0.0,0.016,2.46,0.75,4.86
+95348,Longuesse,95,Val-d'Oise,CC Vexin Centre,551,20,8.528,1.22,1.22,0.0,0.0,0.61,0.14,5.16
+95351,Louvres,95,Val-d'Oise,CA Roissy Pays de France,10478,529,11.389,70.465,22.466,47.899,0.1,35.233,6.19,30.6
+95352,Luzarches,95,Val-d'Oise,CC Carnelle Pays-De-France,4637,188,20.509,13.902,11.575,2.28,0.032,6.951,0.68,14.39
+95353,Maffliers,95,Val-d'Oise,CC Carnelle Pays-De-France,1839,126,6.861,4.254,1.495,0.0,0.0,2.127,0.62,11.45
+95355,Magny-en-Vexin,95,Val-d'Oise,CC du Vexin-Val de Seine,5750,82,14.537,17.767,1.776,15.99,0.0,8.883,1.22,17.5
+95365,Mareil-en-France,95,Val-d'Oise,CC Carnelle Pays-De-France,702,7,6.99,1.851,0.497,1.354,0.0,0.926,0.26,9.46
+95369,Margency,95,Val-d'Oise,CA Plaine Vallée,2859,-54,0.725,0.268,0.268,0.0,0.0,0.134,0.37,83.76
+95370,Marines,95,Val-d'Oise,CC Vexin Centre,3459,26,8.231,6.715,5.788,0.746,0.17,3.357,0.82,19.96
+95371,Marly-la-Ville,95,Val-d'Oise,CA Roissy Pays de France,5657,96,8.782,35.215,29.371,4.459,1.385,17.608,4.01,33.63
+95379,Maudétour-en-Vexin,95,Val-d'Oise,CC du Vexin-Val de Seine,188,-13,6.665,0.047,0.047,0.0,0.0,0.024,0.01,9.25
+95387,Menouville,95,Val-d'Oise,CC Sausseron Impressionnistes,61,-30,2.801,0.0,0.0,0.0,0.0,0.0,0.0,3.94
+95388,Menucourt,95,Val-d'Oise,CA de Cergy-Pontoise,5753,414,3.715,9.371,9.332,0.039,0.0,4.686,2.52,34.23
+95392,Mériel,95,Val-d'Oise,CC de la Vallée de l'Oise et des Trois Forêts,5124,265,5.339,6.421,5.944,0.441,0.0,3.211,1.2,29.67
+95394,Méry-sur-Oise,95,Val-d'Oise,CC de la Vallée de l'Oise et des Trois Forêts,9900,663,9.887,8.951,8.082,0.814,0.0,4.475,0.91,29.63
+95395,Le Mesnil-Aubry,95,Val-d'Oise,CA Roissy Pays de France,910,-7,6.737,0.637,0.637,0.0,0.0,0.319,0.09,16.23
+95409,Moisselles,95,Val-d'Oise,CA Plaine Vallée,1308,49,1.486,0.491,0.0,0.491,0.0,0.246,0.33,31.92
+95422,Montgeroult,95,Val-d'Oise,CC Vexin Centre,356,-39,5.002,0.188,0.188,0.0,0.0,0.094,0.04,5.18
+95424,Montigny-lès-Cormeilles,95,Val-d'Oise,CA Val Parisis,21638,1331,4.06,2.408,1.959,0.449,0.0,1.204,0.59,75.73
+95426,Montlignon,95,Val-d'Oise,CA Plaine Vallée,2963,264,2.843,0.735,0.735,0.0,0.0,0.368,0.26,38.94
+95427,Montmagny,95,Val-d'Oise,CA Plaine Vallée,14145,281,2.917,2.902,1.316,1.586,0.0,1.451,0.99,68.47
+95428,Montmorency,95,Val-d'Oise,CA Plaine Vallée,21647,851,5.201,0.891,0.891,0.0,0.0,0.446,0.17,66.15
+95429,Montreuil-sur-Epte,95,Val-d'Oise,CC du Vexin-Val de Seine,411,-25,7.336,1.074,0.7,0.0,0.374,0.537,0.15,5.14
+95430,Montsoult,95,Val-d'Oise,CC Carnelle Pays-De-France,3558,144,3.864,6.626,1.665,4.325,0.202,3.313,1.71,40.86
+95436,Mours,95,Val-d'Oise,CC du Haut Val d'Oise,1609,255,2.482,23.35,3.019,20.229,0.103,11.675,9.41,24.67
+95438,Moussy,95,Val-d'Oise,CC Vexin Centre,125,-15,4.777,0.0,0.0,0.0,0.0,0.0,0.0,2.74
+95445,Nerville-la-Forêt,95,Val-d'Oise,CC de la Vallée de l'Oise et des Trois Forêts,705,22,6.704,1.849,0.814,0.0,0.034,0.924,0.28,7.45
+95446,Nesles-la-Vallée,95,Val-d'Oise,CC Sausseron Impressionnistes,1824,25,13.487,12.586,1.949,2.243,0.0,6.293,0.93,9.32
+95447,Neuilly-en-Vexin,95,Val-d'Oise,CC Vexin Centre,220,30,2.999,0.369,0.369,0.0,0.0,0.185,0.12,5.74
+95450,Neuville-sur-Oise,95,Val-d'Oise,CA de Cergy-Pontoise,2046,33,4.264,24.884,9.356,12.622,2.892,12.442,5.84,35.59
+95452,Nointel,95,Val-d'Oise,CC du Haut Val d'Oise,839,20,3.241,0.233,0.233,0.0,0.0,0.116,0.07,13.65
+95456,Noisy-sur-Oise,95,Val-d'Oise,CC du Haut Val d'Oise,659,-23,3.809,1.069,1.069,0.0,0.0,0.534,0.28,9.95
+95459,Nucourt,95,Val-d'Oise,CC Vexin Centre,704,-27,7.715,0.329,0.329,0.0,0.0,0.164,0.04,8.2
+95462,Omerville,95,Val-d'Oise,CC du Vexin-Val de Seine,324,15,12.324,1.698,1.683,0.0,0.009,0.849,0.14,3.68
+95476,Osny,95,Val-d'Oise,CA de Cergy-Pontoise,17402,961,12.32,20.208,3.485,12.425,2.618,10.104,1.64,42.9
+95480,Parmain,95,Val-d'Oise,CC de la Vallée de l'Oise et des Trois Forêts,5575,2,8.87,3.44,1.452,0.858,0.0,1.72,0.39,23.14
+95483,Le Perchay,95,Val-d'Oise,CC Vexin Centre,537,-26,5.473,0.0,0.0,0.0,0.0,0.0,0.0,5.39
+95487,Persan,95,Val-d'Oise,CC du Haut Val d'Oise,13386,1577,5.182,59.684,50.588,9.096,0.0,29.842,11.52,61.46
+95488,Pierrelaye,95,Val-d'Oise,CA Val Parisis,8908,722,8.974,16.501,8.985,5.55,0.448,8.25,1.84,34.38
+95489,Piscop,95,Val-d'Oise,CA Plaine Vallée,670,-54,4.151,0.227,0.186,0.0,0.0,0.113,0.05,15.74
+95491,Le Plessis-Bouchard,95,Val-d'Oise,CA Val Parisis,8488,448,2.661,1.564,1.564,0.0,0.0,0.782,0.59,55.59
+95492,Le Plessis-Gassot,95,Val-d'Oise,CA Roissy Pays de France,70,2,4.157,5.254,0.289,3.146,0.0,2.627,1.26,31.21
+95493,Le Plessis-Luzarches,95,Val-d'Oise,CC Carnelle Pays-De-France,130,-14,0.915,0.134,0.044,0.0,0.0,0.067,0.15,31.9
+95500,Pontoise,95,Val-d'Oise,CA de Cergy-Pontoise,31422,1596,7.17,0.716,0.716,0.0,0.0,0.358,0.1,70.48
+95504,Presles,95,Val-d'Oise,CC de la Vallée de l'Oise et des Trois Forêts,3921,208,10.191,13.69,1.364,11.922,0.0,6.845,1.34,22.83
+95509,Puiseux-en-France,95,Val-d'Oise,CA Roissy Pays de France,3543,238,5.208,6.87,6.87,0.0,0.0,3.435,1.32,20.12
+95510,Puiseux-Pontoise,95,Val-d'Oise,CA de Cergy-Pontoise,593,187,3.883,8.866,1.012,7.854,0.0,4.433,2.28,27.41
+95523,La Roche-Guyon,95,Val-d'Oise,CC du Vexin-Val de Seine,479,16,4.672,9.284,0.008,0.0,0.0,4.642,1.99,7.28
+95527,Roissy-en-France,95,Val-d'Oise,CA Roissy Pays de France,2858,25,14.198,26.241,0.012,25.948,0.0,13.12,1.85,76.16
+95529,Ronquerolles,95,Val-d'Oise,CC du Haut Val d'Oise,870,13,4.782,1.278,1.078,0.0,0.008,0.639,0.27,13.86
+95535,Sagy,95,Val-d'Oise,CC Vexin Centre,1106,-44,10.565,0.892,0.605,0.287,0.0,0.446,0.08,8.21
+95539,Saint-Brice-sous-Forêt,95,Val-d'Oise,CA Plaine Vallée,14875,482,6.001,8.585,1.942,6.643,0.0,4.292,1.43,44.96
+95541,Saint-Clair-sur-Epte,95,Val-d'Oise,CC du Vexin-Val de Seine,996,18,12.342,2.328,2.328,0.0,0.0,1.164,0.19,7.47
+95543,Saint-Cyr-en-Arthies,95,Val-d'Oise,CC du Vexin-Val de Seine,242,3,3.932,0.1,0.0,0.1,0.0,0.05,0.03,5.91
+95554,Saint-Gervais,95,Val-d'Oise,CC du Vexin-Val de Seine,908,-48,13.448,1.04,0.216,0.824,0.0,0.52,0.08,6.43
+95555,Saint-Gratien,95,Val-d'Oise,CA Plaine Vallée,20893,-40,2.725,0.504,0.404,0.101,0.0,0.252,0.18,93.59
+95563,Saint-Leu-la-Forêt,95,Val-d'Oise,CA Val Parisis,15829,747,5.229,3.623,2.02,0.7,0.0,1.812,0.69,59.41
+95566,Saint-Martin-du-Tertre,95,Val-d'Oise,CC Carnelle Pays-De-France,2737,49,11.734,0.707,0.224,0.0,0.0,0.354,0.06,7.92
+95572,Saint-Ouen-l'Aumône,95,Val-d'Oise,CA de Cergy-Pontoise,24385,683,14.006,65.643,7.528,57.274,0.31,32.822,4.69,69.44
+95574,Saint-Prix,95,Val-d'Oise,CA Plaine Vallée,7123,-48,7.92,5.897,5.754,0.143,0.0,2.949,0.74,28.48
+95580,Saint-Witz,95,Val-d'Oise,CA Roissy Pays de France,2381,-116,7.647,18.034,11.658,6.196,0.0,9.017,2.36,33.43
+95582,Sannois,95,Val-d'Oise,CA Val Parisis,26484,-73,4.777,1.596,1.45,0.039,0.107,0.798,0.33,78.81
+95584,Santeuil,95,Val-d'Oise,CC Vexin Centre,664,15,5.379,0.482,0.482,0.0,0.0,0.241,0.09,7.07
+95585,Sarcelles,95,Val-d'Oise,CA Roissy Pays de France,58811,1278,8.427,7.122,1.029,5.946,0.089,3.561,0.85,74.64
+95592,Seraincourt,95,Val-d'Oise,CC Vexin Centre,1295,-11,11.387,1.288,0.822,0.466,0.0,0.644,0.11,12.35
+95594,Seugy,95,Val-d'Oise,CC Carnelle Pays-De-France,1012,-3,1.716,5.569,5.569,0.0,0.0,2.785,3.25,25.05
+95598,Soisy-sous-Montmorency,95,Val-d'Oise,CA Plaine Vallée,18243,606,3.958,1.601,0.643,0.958,0.0,0.801,0.4,87.13
+95604,Survilliers,95,Val-d'Oise,CA Roissy Pays de France,4198,161,5.45,0.484,0.374,0.11,0.0,0.242,0.09,22.72
+95607,Taverny,95,Val-d'Oise,CA Val Parisis,26576,578,10.432,16.451,8.17,8.281,0.0,8.225,1.58,51.84
+95610,Théméricourt,95,Val-d'Oise,CC Vexin Centre,298,20,7.56,0.0,0.0,0.0,0.0,0.0,0.0,6.11
+95611,Theuville,95,Val-d'Oise,CC Vexin Centre,47,23,5.004,0.028,0.028,0.0,0.0,0.014,0.01,2.15
+95612,Le Thillay,95,Val-d'Oise,CA Roissy Pays de France,4534,368,3.994,26.87,0.787,25.698,0.0,13.435,6.73,42.3
+95625,Us,95,Val-d'Oise,CC Vexin Centre,1331,8,10.988,0.32,0.156,0.164,0.0,0.16,0.03,7.45
+95627,Vallangoujard,95,Val-d'Oise,CC Sausseron Impressionnistes,605,-38,7.572,0.488,0.281,0.207,0.0,0.244,0.06,6.51
+95628,Valmondois,95,Val-d'Oise,CC Sausseron Impressionnistes,1205,5,4.605,0.569,0.548,0.0,0.0,0.284,0.12,12.78
+95633,Vaudherland,95,Val-d'Oise,CA Roissy Pays de France,99,21,0.097,0.17,0.17,0.0,0.0,0.085,1.75,55.65
+95637,Vauréal,95,Val-d'Oise,CA de Cergy-Pontoise,16575,870,3.747,8.029,5.902,1.277,0.509,4.014,2.14,67.31
+95641,Vémars,95,Val-d'Oise,CA Roissy Pays de France,2684,363,8.242,13.855,9.164,4.69,0.0,6.927,1.68,22.01
+95651,Vétheuil,95,Val-d'Oise,CC du Vexin-Val de Seine,871,5,4.392,0.79,0.386,0.0,0.404,0.395,0.18,14.04
+95652,Viarmes,95,Val-d'Oise,CC Carnelle Pays-De-France,5220,-49,8.286,18.85,5.976,7.608,5.267,9.425,2.27,26.52
+95656,Vienne-en-Arthies,95,Val-d'Oise,CC du Vexin-Val de Seine,397,-35,3.783,0.351,0.351,0.0,0.0,0.175,0.09,11.7
+95658,Vigny,95,Val-d'Oise,CC Vexin Centre,1087,7,6.804,1.425,0.239,0.664,0.0,0.713,0.21,13.45
+95660,Villaines-sous-Bois,95,Val-d'Oise,CC Carnelle Pays-De-France,782,79,1.89,2.314,1.168,0.966,0.0,1.157,1.22,20.43
+95675,Villeron,95,Val-d'Oise,CA Roissy Pays de France,1253,466,5.627,15.61,12.405,2.996,0.044,7.805,2.77,12.44
+95676,Villers-en-Arthies,95,Val-d'Oise,CC du Vexin-Val de Seine,497,5,8.327,1.094,1.094,0.0,0.0,0.547,0.13,6.34
+95678,Villiers-Adam,95,Val-d'Oise,CC de la Vallée de l'Oise et des Trois Forêts,861,18,9.858,1.313,0.258,0.05,0.0,0.657,0.13,7.08
+95680,Villiers-le-Bel,95,Val-d'Oise,CA Roissy Pays de France,28041,729,7.319,11.852,0.299,9.827,1.715,5.926,1.62,45.69
+95682,Villiers-le-Sec,95,Val-d'Oise,CC Carnelle Pays-De-France,187,8,3.245,0.078,0.078,0.0,0.0,0.039,0.02,6.66
+95690,Wy-dit-Joli-Village,95,Val-d'Oise,CC du Vexin-Val de Seine,332,23,8.482,0.08,0.08,0.0,0.0,0.04,0.01,4.63
